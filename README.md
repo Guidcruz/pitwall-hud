@@ -6,7 +6,7 @@ Inputs, Sessão e clima, Delta, Radar e Mapa da pista.
 **Site:** https://guiracing.app/pitwall-hud/ · **Download:** [última versão](https://github.com/Guidcruz/pitwall-hud/releases/latest)
 
 Este repositório publica só os instaladores e as atualizações. O app confere cada atualização pelo SHA-256 publicado
-junto (`.sha256`) antes de instalar.
+junto (`.sha256`) e pela assinatura do projeto (`.sig`) antes de instalar; sem a assinatura, não instala.
 
 ## Como instalar
 
