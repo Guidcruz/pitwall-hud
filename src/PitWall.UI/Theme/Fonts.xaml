@@ -1,0 +1,8 @@
+<!-- Gerado por tools/gen-theme.py a partir de design/tokens.json. Não editar à mão. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <FontFamily x:Key="FontDisplay">pack://application:,,,/PitWall.UI;component/Resources/Fonts/BarlowCondensed/#Barlow Condensed</FontFamily>
+    <FontFamily x:Key="FontUi">pack://application:,,,/PitWall.UI;component/Resources/Fonts/Barlow/#Barlow</FontFamily>
+    <FontFamily x:Key="FontMono">pack://application:,,,/PitWall.UI;component/Resources/Fonts/JetBrainsMono/#JetBrains Mono</FontFamily>
+</ResourceDictionary>

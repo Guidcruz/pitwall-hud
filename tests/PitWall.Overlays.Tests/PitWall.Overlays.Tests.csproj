@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="FluentAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PitWall.Overlays\PitWall.Overlays.csproj" />
+  </ItemGroup>
+
+  <!-- A mesma medição de alocação dos testes do Core (regra 6), para os ViewModels dos overlays. -->
+  <ItemGroup>
+    <Compile Include="..\PitWall.Core.Tests\AllocationProbe.cs" Link="AllocationProbe.cs" />
+  </ItemGroup>
+
+</Project>

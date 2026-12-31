@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configuração do Relative</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0F13}
+a{color:#F5A524}a:hover{color:#FFC35C}
+button{font:inherit}
+</style>
+</helmet>
+<div style="min-height: 1060px; background: #0D0F13; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px solid #2A2F3A; background: #12151B">
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-weight: 600">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      Overlays
+    </a>
+    <span style="color: #5A6170">/</span>
+    <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px">Relative</h1>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #16241D; color: #3DD68C">Ativo</span>
+    <button type="button" onClick="{{toggleSup}}" aria-expanded="{{supOpen}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px dashed #5A4520; background: #1A1710; color: #F5A524; font-size: 13px; font-weight: 600; cursor: pointer">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{supChev}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      Recursos de apoiador · 2
+    </button>
+    <div style="flex: 1 1 0"></div>
+    <span style="font-size: 13px; color: #9AA1AD">Perfil: <strong style="color: #E8EAEE">Endurance multiclasse</strong></span>
+    <button type="button" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">Restaurar padrão</button>
+  </header>
+
+  <sc-if value="{{supOpen}}" hint-placeholder-val="{{false}}">
+    <section aria-label="Recursos de apoiador" style="padding: 16px 24px; border-bottom: 1px solid #2A2F3A; background: #15130E">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #1A1710; border: 1px solid #3A2F18">
+          <span style="font-size: 14px; font-weight: 600">Tendência de ritmo</span>
+          <span style="font-size: 12px; line-height: 1.45; color: #9AA1AD">Seta e valor mostrando se o carro está se aproximando ou se afastando de você, em segundos por volta. O mesmo recurso do Standings.</span>
+          <span style="font-size: 11px; color: #F5A524">Grupo "Colunas" › Tendência de ritmo</span>
+        </div>
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #1A1710; border: 1px solid #3A2F18">
+          <span style="font-size: 14px; font-weight: 600">iR/Lic diferente do Standings</span>
+          <span style="font-size: 12px; line-height: 1.45; color: #9AA1AD">Usar uma configuração própria de iRating, ±iR e licença só no Relative. Sem apoio, o Relative sempre segue o Standings.</span>
+          <span style="font-size: 11px; color: #F5A524">Grupo "Colunas" › iRating · ±iR · Licença</span>
+        </div>
+        <p style="flex: 1 1 320px; margin: 0; font-size: 13px; line-height: 1.5; color: #C9CED6">Todo o resto do Relative é grátis, incluindo as cores por volta, o aviso de classe mais rápida, iRating e licença. O Relative é um overlay de segurança, então ele nunca fica limitado. <a href="Main.dc.html" style="font-weight: 600">Como apoiar →</a></p>
+      </div>
+    </section>
+  </sc-if>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1 1 auto">
+
+    <aside aria-label="Opções" style="flex: 1 1 420px; max-width: 480px; border-right: 1px solid #2A2F3A; background: #12151B; display: flex; flex-direction: column">
+      <div style="padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 960px; overflow-y: auto; scrollbar-color: #3A404C #12151B">
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Opções</h2>
+          <div style="display: flex; gap: 6px">
+            <button type="button" onClick="{{openAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Abrir tudo</button>
+            <button type="button" onClick="{{closeAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Fechar tudo</button>
+          </div>
+        </div>
+
+        <!-- CARROS -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkCars.toggle}}" aria-expanded="{{bkCars.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkCars.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Carros exibidos</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkCars.count}}</span>
+          </button>
+          <sc-if value="{{bkCars.open}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px">
+              <sc-for list="{{carRows}}" as="g" hint-placeholder-count="2">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-for list="{{carSw}}" as="w" hint-placeholder-count="2">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- COLUNAS -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkCols.toggle}}" aria-expanded="{{bkCols.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkCols.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Colunas</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkCols.count}}</span>
+          </button>
+          <sc-if value="{{bkCols.open}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{colSw}}" as="w" hint-placeholder-count="1">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 4px; border: 0; border-bottom: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+              <sc-for list="{{colRows}}" as="c" hint-placeholder-count="8">
+                <div style="border: 1px solid #262B35; border-radius: 8px; background: #12151B">
+                  <div style="display: flex; align-items: center; gap: 4px; padding-right: 4px">
+                    <button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" title="{{c.desc}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                      <span style="{{c.boxStyle}}">
+                        <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                        </sc-if>
+                      </span>
+                      <span style="font-size: 14px">{{c.label}}</span>
+                      <sc-if value="{{c.sup}}" hint-placeholder-val="{{false}}"><span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></sc-if>
+                      <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{c.sample}}</span>
+                    </button>
+                    <button type="button" onClick="{{c.toggleHelp}}" aria-expanded="{{c.helpOpen}}" aria-label="{{c.helpLabel}}" title="{{c.desc}}" style="{{c.helpBtnStyle}}">?</button>
+                  </div>
+                  <sc-if value="{{c.helpOpen}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 0; padding: 0 12px 10px 38px; font-size: 13px; line-height: 1.5; color: #B6BCC7">{{c.desc}}</p>
+                  </sc-if>
+                  <sc-if value="{{c.isRating}}" hint-placeholder-val="{{false}}">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 8px 8px 36px; padding: 8px 10px; border-radius: 8px; background: #0F1116; border: 1px solid #2A2F3A; font-size: 12px; color: #C9CED6">
+                      <sc-if value="{{c.ratingShared}}" hint-placeholder-val="{{true}}">
+                        <span style="flex: 1 1 200px">Segue a configuração do <strong>Standings</strong>: quais itens aparecem, formatos e, para apoiadores, ordem e pílula personalizadas.</span>
+                        <a href="Standings.dc.html" style="font-weight: 600">Editar no Standings →</a>
+                        <button type="button" onClick="{{ratingOwnOn}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 12px; font-weight: 600; cursor: pointer">Usar configuração própria <span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></button>
+                      </sc-if>
+                      <sc-if value="{{c.ratingOwn}}" hint-placeholder-val="{{false}}">
+                        <span style="flex: 1 1 200px; color: #F5A524">Configuração própria neste overlay (ignora o Standings).</span>
+                        <button type="button" onClick="{{ratingOwnOff}}" style="min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F5A524; font-size: 12px; font-weight: 600; cursor: pointer">Voltar a seguir o Standings</button>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{c.showFmt}}" hint-placeholder-val="{{false}}">
+                    <div role="group" aria-label="{{c.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; margin: 0 8px 8px 36px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                      <sc-for list="{{c.fmtOpts}}" as="o" hint-placeholder-count="3">
+                        <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- ORDEM DAS COLUNAS -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkOrd.toggle}}" aria-expanded="{{bkOrd.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkOrd.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Ordem das colunas</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkOrd.count}}</span>
+          </button>
+          <sc-if value="{{bkOrd.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px 14px">
+              <p style="margin: 0 2px 2px; font-size: 13px; color: #9AA1AD; line-height: 1.45">Só as colunas ligadas, da esquerda para a direita. A faixa da cor da classe fica sempre no início.</p>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 8px; background: #0F1116; border: 1px solid #262B35">
+                <sc-for list="{{ordChips}}" as="oc" hint-placeholder-count="5">
+                  <span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #241F14; color: #F5A524; white-space: nowrap">{{oc}}</span>
+                </sc-for>
+              </div>
+              <sc-for list="{{ordRows}}" as="orw" hint-placeholder-count="5">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 2px; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                  <div style="display: flex; flex-direction: column">
+                    <button type="button" onClick="{{orw.up}}" aria-label="{{orw.upLabel}}" style="{{orw.upStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                    </button>
+                    <button type="button" onClick="{{orw.down}}" aria-label="{{orw.downLabel}}" style="{{orw.downStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                    </button>
+                  </div>
+                  <span style="width: 22px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6C7380">{{orw.n}}</span>
+                  <span style="flex: 1 1 auto; font-size: 14px">{{orw.label}}</span>
+                  <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{orw.head}}</span>
+                </div>
+              </sc-for>
+              <button type="button" onClick="{{resetOrder}}" style="align-self: flex-start; margin-top: 4px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Restaurar ordem padrão</button>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- CORES E AVISOS -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkColors.toggle}}" aria-expanded="{{bkColors.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkColors.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Cores e avisos</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkColors.count}}</span>
+          </button>
+          <sc-if value="{{bkColors.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px">
+              <sc-for list="{{colorSw}}" as="w" hint-placeholder-count="4">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+              <sc-for list="{{colorRows}}" as="g" hint-placeholder-count="1">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- INFORMAÇÕES -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkInfo.toggle}}" aria-expanded="{{bkInfo.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkInfo.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Informações da sessão</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkInfo.count}}</span>
+          </button>
+          <sc-if value="{{bkInfo.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px 14px">
+              <p style="margin: 0 2px 4px; font-size: 13px; color: #9AA1AD; line-height: 1.45">Os mesmos itens do Standings. Coloque no topo ou no rodapé do Relative se preferir ver aqui; dá para ter nos dois ao mesmo tempo.</p>
+              <sc-for list="{{titleSw}}" as="w" hint-placeholder-count="1">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 4px; border: 0; border-bottom: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+              <sc-for list="{{infoRows}}" as="i" hint-placeholder-count="12">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 2px; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                  <div style="display: flex; flex-direction: column">
+                    <button type="button" onClick="{{i.up}}" aria-label="Mover para cima" style="{{i.upStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                    </button>
+                    <button type="button" onClick="{{i.down}}" aria-label="Mover para baixo" style="{{i.downStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                    </button>
+                  </div>
+                  <span style="flex: 1 1 auto; font-size: 14px">{{i.label}}</span>
+                  <div role="group" aria-label="{{i.label}}" style="display: flex; gap: 2px; padding: 2px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 7px">
+                    <sc-for list="{{i.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- APARÊNCIA -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkLook.toggle}}" aria-expanded="{{bkLook.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkLook.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Aparência</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkLook.count}}</span>
+          </button>
+          <sc-if value="{{bkLook.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px">
+              <sc-if value="{{opNotice}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; margin: 4px 0; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                  <span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 14px">Opacidade do fundo: <strong>85%</strong> (geral)</span>
+                    <span style="font-size: 12px; color: #9AA1AD">Vem de Overlays › Aparência geral, igual para todos os overlays.</span>
+                  </span>
+                  <button type="button" onClick="{{opOverrideOn}}" style="min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Ajustar só neste overlay</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{opOverridden}}" hint-placeholder-val="{{false}}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 2px; font-size: 12px; color: #F5A524">
+                  <span style="flex: 1 1 auto">Este overlay usa opacidade própria (ignora a geral).</span>
+                  <button type="button" onClick="{{opOverrideOff}}" style="min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F5A524; font-size: 12px; font-weight: 600; cursor: pointer">Voltar a usar a geral</button>
+                </div>
+              </sc-if>
+              <sc-for list="{{lookRows}}" as="g" hint-placeholder-count="2">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-top: 1px solid #222731; font-size: 14px"><span>Atalho</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9CED6">Ctrl+Shift+2</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-top: 1px solid #222731; font-size: 14px"><span>Mostrar em</span><span style="color: #C9CED6">Sempre no carro</span></div>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 600px; min-width: 0; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+        <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Prévia ao vivo</h2>
+        <span style="font-size: 13px; color: #9AA1AD">Você: #27 GT3 · P6 da classe · Interlagos</span>
+      </div>
+
+      <div style="flex: 1 1 auto; overflow-x: auto; border-radius: 14px; background: #39414F; padding: 28px; min-height: 520px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+        <div style="{{overlayStyle}}">
+          <sc-if value="{{hasTopBar}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em 1em; padding: 0.5em 0.8em; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Barlow', sans-serif; font-size: 0.92em">
+              <sc-if value="{{showTitle}}" hint-placeholder-val="{{true}}"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1em; letter-spacing: 0.06em; color: #E8EAEE">RELATIVE</span></sc-if>
+              <sc-for list="{{topItems}}" as="ti" hint-placeholder-count="3">
+                <span style="color: #B6BCC7; white-space: nowrap">{{ti.pre}} <strong style="{{ti.valStyle}}">{{ti.val}}</strong></span>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showColNames}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; align-items: center; gap: 0.5em; padding: 0.3em 0.8em 0.3em 0; font-family: 'Barlow', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA1AD">
+              <span style="flex: 0 0 auto; width: 0.3em"></span>
+              <sc-if value="{{c.pos}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 2.6em; text-align: center; order: {{ord.pos}}"><span style="font-size: 0.75em">Cl</span></span></sc-if>
+              <sc-if value="{{c.num}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 3em; text-align: center; order: {{ord.num}}"><span style="font-size: 0.75em">Nº</span></span></sc-if>
+              <span style="order: {{ord.name}}; {{nameHeadStyle}}"><span style="font-size: 0.75em">Piloto</span></span>
+              <sc-if value="{{c.rating}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.rating}}; {{ratingHeadStyle}}"><span style="font-size: 0.75em">{{ratingHead}}</span></span></sc-if>
+              <sc-if value="{{c.trend}}" hint-placeholder-val="{{false}}"><span style="flex: 0 0 auto; width: 4.2em; text-align: center; order: {{ord.trend}}"><span style="font-size: 0.75em">Ritmo</span></span></sc-if>
+              <sc-if value="{{c.gap}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 4.4em; text-align: center; order: {{ord.gap}}"><span style="font-size: 0.75em">Gap</span></span></sc-if>
+            </div>
+          </sc-if>
+
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+            <div style="{{r.rowStyle}}">
+              <span style="{{r.barStyle}}"></span>
+              <sc-if value="{{r.c.pos}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.pos}}; {{r.posStyle}}">{{r.posTxt}}</span></sc-if>
+              <sc-if value="{{r.c.num}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.num}}; {{r.numStyle}}"><span style="font-size: 0.9em">{{r.num}}</span></span></sc-if>
+              <span style="order: {{r.ord.name}}; {{r.nameStyle}}"><span style="{{r.nameTxtStyle}}">{{r.nameTxt}}</span><sc-if value="{{r.isPit}}" hint-placeholder-val="{{false}}"><span style="margin-left: 0.4em; font-size: 0.72em; font-weight: 700; padding: 0.1em 0.4em; border-radius: 0.25em; background: #5A6170; color: #FFFFFF; vertical-align: middle">PIT</span></sc-if></span>
+              <sc-if value="{{r.c.rating}}" hint-placeholder-val="{{true}}">
+                <span style="order: {{r.ord.rating}}; {{ratingCellStyle}}">
+                  <sc-for list="{{r.segs}}" as="sg" hint-placeholder-count="2">
+                    <span style="{{sg.style}}">
+                      <sc-for list="{{sg.parts}}" as="pt" hint-placeholder-count="2">
+                        <span style="display: inline-flex; align-items: center; gap: 0.3em"><sc-if value="{{pt.dot}}" hint-placeholder-val="{{false}}"><span style="opacity: 0.55">·</span></sc-if><span style="{{pt.style}}">{{pt.txt}}</span></span>
+                      </sc-for>
+                    </span>
+                  </sc-for>
+                </span>
+              </sc-if>
+              <sc-if value="{{r.c.trend}}" hint-placeholder-val="{{false}}"><span style="order: {{r.ord.trend}}; {{r.trendStyle}}">{{r.trendTxt}}</span></sc-if>
+              <sc-if value="{{r.c.gap}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.gap}}; {{r.gapStyle}}">{{r.gapTxt}}</span></sc-if>
+            </div>
+          </sc-for>
+
+          <sc-if value="{{hasBottomBar}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em 1em; padding: 0.45em 0.8em; border-top: 1px solid rgba(255,255,255,0.08); font-family: 'Barlow', sans-serif; font-size: 0.88em">
+              <sc-for list="{{bottomItems}}" as="ti" hint-placeholder-count="2">
+                <span style="color: #B6BCC7; white-space: nowrap">{{ti.pre}} <strong style="{{ti.valStyle}}">{{ti.val}}</strong></span>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{fasterOn}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; align-items: center; gap: 0.6em; padding: 0.45em 0.8em; background: #E8C547; color: #241C02; font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 0.9em">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+              {{fasterTxt}}
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #E8EAEE">
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #FF8F8F"></span>Volta(s) à sua frente</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #8FC4FF"></span>Volta(s) atrás de você</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #E8EAEE"></span>Mesma volta</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F5A524"></span>Você</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #9AA1AD">Relative ordena os carros pela posição na pista, não pela classificação: o de cima está fisicamente à sua frente. O gap é o tempo até você chegar nele (−) ou ele chegar em você (+).</p>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      ahead: 3, behind: 3, showPitCars: true, hideOffline: true,
+      cols: { pos: true, num: true, rating: true, trend: false, gap: true },
+      ratingOwn: false, ratingPreset: 'all',
+      nameFmt: 'initial', gapFmt: 'sec',
+      lapColors: true, fasterWarn: true, warnSecs: '3', dimPit: true, colNames: true, title: true,
+      info: [{ k: 'lap', pos: 'top' }, { k: 'time', pos: 'top' }, { k: 'ttemp', pos: 'top' }, { k: 'track', pos: 'off' }, { k: 'stype', pos: 'off' }, { k: 'laps', pos: 'off' }, { k: 'atemp', pos: 'off' }, { k: 'wet', pos: 'off' }, { k: 'tod', pos: 'off' }, { k: 'sof', pos: 'off' }, { k: 'inc', pos: 'bottom' }, { k: 'myir', pos: 'bottom' }, { k: 'pitproj', pos: 'off' }],
+      scale: 100, opOverride: false, opacity: 85,
+      help: null, supOpen: false,
+      colOrder: ['pos', 'num', 'name', 'rating', 'trend', 'gap'],
+      open: { cars: true, cols: true, ord: true, colors: false, info: false, look: false }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const c = s.cols;
+    const pill = (sel) => 'min-height: 36px; min-width: 44px; padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ' + (sel ? 'background: #F5A524; color: #1A1204' : 'background: transparent; color: #B6BCC7');
+    const mk = (key, label, desc, opts) => ({ label: label, desc: desc, opts: opts.map((o) => ({ label: o.label, sel: s[key] === o.v, pick: () => this.setState({ [key]: o.v }), style: pill(s[key] === o.v) })) });
+    const sw = (on) => ({ track: 'flex: 0 0 auto; position: relative; width: 44px; height: 24px; border-radius: 999px; background: ' + (on ? '#F5A524' : '#3A404C'), knob: 'position: absolute; top: 3px; left: ' + (on ? '23px' : '3px') + '; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: left .15s' });
+    const swList = (defs) => defs.map((d) => { const on = !!s[d.k]; const st = sw(on); return { label: d.label, desc: d.desc, on: on, track: st.track, knob: st.knob, toggle: () => this.setState({ [d.k]: !this.state[d.k] }) }; });
+    const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+
+    /* carros perto de você na pista (ordem física, de cima = à frente) */
+    const cls = { gtp: ['GTP', '#E8C547', '#241C02'], lmp2: ['LMP2', '#4DA3FF', '#04172B'], gt3: ['GT3', '#FF5C8A', '#2B0612'] };
+    const licBg = { A: '#2B6BE0', B: '#2BB34A', C: '#E8C547' }, licFg = { A: '#FFFFFF', B: '#06210E', C: '#241C02' };
+    const cars = [
+      { side: 'ahead', d: 4, cl: 'lmp2', cp: 1, num: '22', first: 'Pedro', last: 'Costa', ir: 3410, lic: 'A', sr: '3.10', ird: 21, gap: -6.8, laps: 1, trend: 0.18 },
+      { side: 'ahead', d: 3, cl: 'gt3', cp: 10, num: '68', first: 'Carlos', last: 'Duarte', ir: 1930, lic: 'C', sr: '3.02', ird: 2, gap: -3.4, laps: -1, trend: -0.52 },
+      { side: 'ahead', d: 2, cl: 'gt3', cp: 9, num: '91', first: 'Felix', last: 'Weber', ir: 2110, lic: 'B', sr: '2.40', ird: -11, gap: -2.6, laps: -1, trend: -0.31, pit: true },
+      { side: 'ahead', d: 1, cl: 'gt3', cp: 5, num: '3', first: 'Tim', last: 'van Dijk', ir: 2511, lic: 'B', sr: '3.40', ird: -2, gap: -1.256, laps: 0, trend: -0.05 },
+      { side: 'me', d: 0, cl: 'gt3', cp: 6, num: '27', first: 'Lucas', last: 'Pereira', ir: 2412, lic: 'B', sr: '3.21', ird: 27, gap: 0, laps: 0 },
+      { side: 'behind', d: 1, cl: 'gt3', cp: 7, num: '55', first: 'Emilio', last: 'Rossi', ir: 2380, lic: 'B', sr: '2.87', ird: -6, gap: 0.921, laps: 0, trend: -0.35 },
+      { side: 'behind', d: 2, cl: 'gtp', cp: 1, num: '01', first: 'Rafael', last: 'Almeida', ir: 4310, lic: 'A', sr: '4.12', ird: 12, gap: 2.1, laps: 1, trend: -2.9 },
+      { side: 'behind', d: 3, cl: 'gt3', cp: 8, num: '12', first: 'Henryk', last: 'Kowalski', ir: 2205, lic: 'C', sr: '3.95', ird: -19, gap: 5.8, laps: 0, trend: 0.12 },
+      { side: 'behind', d: 4, cl: 'lmp2', cp: 2, num: '31', first: 'Julien', last: 'Dupont', ir: 3002, lic: 'B', sr: '3.77', ird: 5, gap: 8.4, laps: 1, trend: -1.4 }
+    ];
+    const visible = cars.filter((x) => {
+      if (x.pit && !s.showPitCars) return false;
+      if (x.side === 'ahead') return x.d <= s.ahead + (s.showPitCars ? 0 : 0);
+      if (x.side === 'behind') return x.d <= s.behind;
+      return true;
+    });
+    const nameOf = (x) => s.nameFmt === 'full' ? x.first + ' ' + x.last : (s.nameFmt === 'last' ? x.last : (s.nameFmt === 'abbr' ? x.last.split(' ').pop().slice(0, 3).toUpperCase() : x.first[0] + '. ' + x.last));
+    const nameW = { full: '11.5em', initial: '10em', last: '8.5em', abbr: '5.6em' }[s.nameFmt];
+    const lapCol = (x) => !s.lapColors || x.side === 'me' ? null : (x.laps > 0 ? '#FF8F8F' : (x.laps < 0 ? '#8FC4FF' : null));
+    /* iRating · ±iR · Licença: mesma configuração do Standings (ou própria) */
+    const shared = { order: ['lic', 'ir', 'irGain'], show: { lic: true, ir: true, irGain: true }, inPill: { lic: true, ir: true, irGain: true }, licFmt: 'full', irFmt: 'short', pillColor: 'lic' };
+    const presets = {
+      all: { show: { lic: true, ir: true, irGain: true }, inPill: { lic: true, ir: true, irGain: true }, label: 'Tudo na pílula' },
+      out: { show: { lic: true, ir: true, irGain: true }, inPill: { lic: true, ir: true, irGain: false }, label: 'Pílula + ±iR fora' },
+      ir: { show: { lic: false, ir: true, irGain: false }, inPill: { lic: false, ir: false, irGain: false }, label: 'Só iR' },
+      lic: { show: { lic: true, ir: false, irGain: false }, inPill: { lic: true, ir: false, irGain: false }, label: 'Só Lic' },
+      ird: { show: { lic: false, ir: false, irGain: true }, inPill: { lic: false, ir: false, irGain: false }, label: 'Só ±iR' }
+    };
+    const rc = s.ratingOwn ? Object.assign({}, shared, presets[s.ratingPreset]) : shared;
+    const ratingKeys = rc.order.filter((k) => rc.show[k]);
+    const irdCol = (v) => v > 0 ? '#3DD68C' : (v < 0 ? '#FF7A7A' : '#9AA1AD');
+    const buildSegs = (x) => {
+      const segs = []; let cur = null;
+      ratingKeys.forEach((k) => {
+        const txt = k === 'lic' ? (rc.licFmt === 'full' ? x.lic + ' ' + x.sr : x.lic) : (k === 'ir' ? (x.ir / 1000).toFixed(1) + 'k' : (x.ird > 0 ? '+' : '') + x.ird);
+        if (rc.inPill[k]) {
+          if (!cur) { cur = { parts: [], style: 'display: inline-flex; align-items: center; gap: 0.3em; height: 1.45em; padding: 0 0.45em; border-radius: 0.3em; white-space: nowrap; font-size: 0.82em; font-weight: 700; background: ' + licBg[x.lic] + '; color: ' + licFg[x.lic] }; segs.push(cur); }
+          cur.parts.push({ txt: txt, dot: cur.parts.length > 0, style: k === 'irGain' ? 'display: inline-block; min-width: 3ch; text-align: center; padding: 0 0.3em; border-radius: 0.2em; background: rgba(8,10,14,0.55); color: ' + irdCol(x.ird) : '' });
+        } else {
+          cur = null;
+          segs.push({ parts: [{ txt: txt, dot: false, style: k === 'irGain' ? 'display: inline-block; min-width: 3ch; text-align: center; font-weight: 700; font-size: 0.9em; color: ' + irdCol(x.ird) : (k === 'ir' ? 'color: #C9CED6' : 'font-size: 0.82em; font-weight: 700; padding: 0.1em 0.4em; border-radius: 0.25em; background: ' + licBg[x.lic] + '; color: ' + licFg[x.lic]) }], style: 'display: inline-flex; align-items: center; white-space: nowrap' });
+        }
+      });
+      return segs;
+    };
+    const ratingW = { all: '11em', out: '11em', ir: '4em', lic: '5em', ird: '3.4em' }[s.ratingOwn ? s.ratingPreset : 'all'];
+    const ORD_DEFAULT = ['pos', 'num', 'name', 'rating', 'trend', 'gap'];
+    const order = s.colOrder || ORD_DEFAULT;
+    const ord = {}; order.forEach((k, i) => { ord[k] = String(i + 1); });
+    const rows = visible.map((x) => {
+      const me = x.side === 'me';
+      const k = cls[x.cl];
+      const lc = lapCol(x);
+      const dim = x.pit && s.dimPit;
+      const txtCol = me ? '#FFC35C' : (lc || '#E8EAEE');
+      const gapTxt = me ? '—' : (s.gapFmt === 'sec' ? (x.gap < 0 ? '−' : '+') + fmt(Math.abs(x.gap), 1) : (x.gap < 0 ? '−' : '+') + fmt(Math.abs(x.gap), 3));
+      const tr = x.trend;
+      const closing = tr != null && ((x.side === 'ahead' && tr < -0.05) || (x.side === 'behind' && tr < -0.05));
+      const trendTxt = me || tr == null ? '' : (Math.abs(tr) < 0.06 ? '=' : (closing ? '▲ ' : '▼ ') + fmt(Math.abs(tr), 2));
+      return {
+        c: c, ord: ord, num: x.num, nameTxt: nameOf(x), isPit: !!x.pit,
+        posTxt: 'P' + x.cp,
+        segs: buildSegs(x),
+        irdTxt: (x.ird > 0 ? '+' : '') + x.ird,
+        gapTxt: gapTxt, trendTxt: trendTxt,
+        rowStyle: 'display: flex; align-items: center; gap: 0.5em; padding: 0 0.8em 0 0; height: ' + (me ? '2.4em' : '2.2em') + '; ' + (me ? 'background: rgba(245,165,36,0.20); box-shadow: inset 0 0 0 1px rgba(245,165,36,0.55)' : '') + (dim ? '; opacity: 0.5' : ''),
+        barStyle: 'flex: 0 0 auto; width: 0.3em; align-self: stretch; background: ' + k[1],
+        posStyle: 'flex: 0 0 auto; width: 2.6em; text-align: center; font-weight: 700; color: ' + txtCol,
+        numStyle: 'flex: 0 0 auto; width: 3em; height: 1.45em; display: flex; align-items: center; justify-content: center; border-radius: 0.25em; font-weight: 700; background: ' + k[1] + '; color: ' + k[2],
+        nameStyle: 'flex: 0 0 auto; width: ' + nameW + '; overflow: hidden; white-space: nowrap; text-overflow: ellipsis',
+        nameTxtStyle: 'font-family: \'Barlow\', sans-serif; font-weight: 600; font-size: 1.05em; color: ' + txtCol,
+        pillStyle: 'display: inline-flex; align-items: center; height: 1.45em; padding: 0 0.45em; border-radius: 0.3em; font-weight: 700; white-space: nowrap; background: ' + licBg[x.lic] + '; color: ' + licFg[x.lic],
+        irdStyle: 'flex: 0 0 auto; width: 3em; text-align: center; font-weight: 700; font-size: 0.9em; color: ' + (x.ird > 0 ? '#3DD68C' : (x.ird < 0 ? '#FF7A7A' : '#9AA1AD')),
+        trendStyle: 'flex: 0 0 auto; width: 4.2em; text-align: center; font-weight: 700; font-size: 0.9em; color: ' + (trendTxt === '=' ? '#9AA1AD' : (closing ? '#3DD68C' : '#FF7A7A')),
+        gapStyle: 'flex: 0 0 auto; width: 4.4em; text-align: center; font-weight: 700; color: ' + (me ? '#9AA1AD' : txtCol)
+      };
+    });
+
+    /* aviso de classe mais rápida chegando */
+    const fast = cars.find((x) => x.side === 'behind' && x.cl !== 'gt3' && x.gap <= parseFloat(s.warnSecs) && x.laps >= 0);
+    const fasterOn = s.fasterWarn && !!fast;
+    const fasterTxt = fast ? cls[fast.cl][0] + ' #' + fast.num + ' chegando · ' + fmt(fast.gap, 1) + 's atrás · ganhando ' + fmt(Math.abs(fast.trend), 1) + 's/volta' : '';
+
+    /* opções */
+    const carRows = [
+      mk('ahead', 'Carros à frente', 'Quantos carros mostrar acima de você', [2, 3, 4].map((v) => ({ v: v, label: String(v) }))),
+      mk('behind', 'Carros atrás', 'Quantos carros mostrar abaixo de você', [2, 3, 4].map((v) => ({ v: v, label: String(v) })))
+    ];
+    const carSw = swList([
+      { k: 'showPitCars', label: 'Mostrar carros no pit', desc: 'Carros no pit lane aparecem com o selo PIT' },
+      { k: 'hideOffline', label: 'Esconder carros desconectados', desc: 'Some com quem caiu da sessão ou está na garagem' }
+    ]);
+    const colDefs = [
+      { k: 'pos', label: 'Posição na classe', sample: 'P5', desc: 'Posição do carro dentro da classe dele, não a posição na pista.' },
+      { k: 'num', label: 'Número do carro', sample: '#3', desc: 'Número com a cor da classe, para reconhecer o carro no retrovisor.' },
+      { k: 'rating', label: 'iRating · ±iR · Licença', sample: 'B 3.40 · 2.5k · −2', desc: 'A mesma coluna do Standings: licença, iRating e ganho de iR ao vivo, no mesmo formato e na mesma ordem que você montou lá. Ajuda a saber com que tipo de piloto você vai dividir a curva.' },
+      { k: 'trend', label: 'Tendência de ritmo', sample: '▲ 0,35', sup: true, desc: 'Se o carro está se aproximando (▲ verde) ou se afastando (▼ vermelho) de você, em segundos por volta.' },
+      { k: 'gap', label: 'Gap', sample: '−1,3', desc: 'Tempo até você chegar no carro da frente (−) ou o de trás chegar em você (+).' }
+    ];
+    const fmtByCol = {
+      gap: mk('gapFmt', '', '', [{ v: 'sec', label: '1 casa (−1,3)' }, { v: 'ms', label: '3 casas (−1,256)' }]).opts
+    };
+    const ratingPresetOpts = Object.keys(presets).map((k) => ({ label: presets[k].label, sel: s.ratingPreset === k, pick: () => this.setState({ ratingPreset: k }), style: pill(s.ratingPreset === k) }));
+    const colRows = colDefs.map((d) => {
+      const on = !!c[d.k];
+      const helpOpen = s.help === d.k;
+      return Object.assign({}, d, { on: on, sup: !!d.sup, helpOpen: helpOpen, helpLabel: 'O que é ' + d.label + '?',
+        showFmt: on && (!!fmtByCol[d.k] || (d.k === 'rating' && s.ratingOwn)), fmtOpts: d.k === 'rating' ? ratingPresetOpts : (fmtByCol[d.k] || []),
+        isRating: d.k === 'rating' && on, ratingShared: !s.ratingOwn, ratingOwn: !!s.ratingOwn,
+        toggle: () => this.setState({ cols: Object.assign({}, this.state.cols, { [d.k]: !this.state.cols[d.k] }) }),
+        toggleHelp: () => this.setState({ help: this.state.help === d.k ? null : d.k }),
+        helpBtnStyle: 'flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: 700; font-size: 14px; ' + (helpOpen ? 'background: #F5A524; color: #1A1204; border: 1px solid #F5A524' : 'background: transparent; color: #B6BCC7; border: 1px solid #3A404C'),
+        boxStyle: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: #F5A524; border: 1px solid #F5A524' : 'border: 1.5px solid #5A6170') });
+    });
+    colRows.splice(2, 0, Object.assign({}, { k: 'name', label: 'Nome do piloto', sample: 'T. van Dijk', desc: 'Sempre visível. Escolha o formato do nome.', on: true, sup: false, helpOpen: s.help === 'name', helpLabel: 'O que é Nome do piloto?',
+      showFmt: true, fmtOpts: mk('nameFmt', '', '', [{ v: 'full', label: 'Nome completo' }, { v: 'initial', label: 'T. van Dijk' }, { v: 'last', label: 'Sobrenome' }, { v: 'abbr', label: 'DIJ' }]).opts,
+      toggle: () => {}, toggleHelp: () => this.setState({ help: this.state.help === 'name' ? null : 'name' }),
+      helpBtnStyle: 'flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: 700; font-size: 14px; ' + (s.help === 'name' ? 'background: #F5A524; color: #1A1204; border: 1px solid #F5A524' : 'background: transparent; color: #B6BCC7; border: 1px solid #3A404C'),
+      boxStyle: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #5A4520; border: 1px solid #5A4520' }));
+    const colorSw = swList([
+      { k: 'lapColors', label: 'Cores por volta', desc: 'Vermelho: está voltas à sua frente. Azul: está voltas atrás (você vai colocar volta). Branco: mesma volta' },
+      { k: 'fasterWarn', label: 'Aviso de classe mais rápida', desc: 'Faixa embaixo quando um carro de classe mais rápida está chegando' },
+      { k: 'dimPit', label: 'Esmaecer carros no pit', desc: 'Deixa mais apagado quem está no pit lane' }
+    ]);
+    const colorRows = [mk('warnSecs', 'Avisar a partir de', 'Distância do carro mais rápido para o aviso aparecer', [{ v: '2', label: '2 s' }, { v: '3', label: '3 s' }, { v: '5', label: '5 s' }])];
+    const lookRows = [mk('scale', 'Escala', '', [{ v: 90, label: '90%' }, { v: 100, label: '100%' }, { v: 115, label: '115%' }])]
+      .concat(s.opOverride ? [mk('opacity', 'Opacidade do fundo (só este)', '', [{ v: 60, label: '60%' }, { v: 75, label: '75%' }, { v: 85, label: '85%' }, { v: 100, label: '100%' }])] : []);
+
+
+    /* nomes das colunas e informações da sessão (mesmos itens do Standings) */
+    const colSw = swList([{ k: 'colNames', label: 'Nomes das colunas', desc: 'Linha com o título de cada coluna acima dos carros' }]);
+    const titleSw = swList([{ k: 'title', label: 'Título "RELATIVE"', desc: 'Mostra o nome do overlay no topo' }]);
+    const infoDefs = {
+      track: { label: 'Pista e configuração', pre: '', val: 'Interlagos · GP', vs: 'color: #E8EAEE' },
+      stype: { label: 'Tipo de sessão', pre: '', val: 'CORRIDA', vs: 'color: #F5A524' },
+      time: { label: 'Tempo restante', pre: '', val: '1:12:40', vs: 'color: #E8EAEE; font-family: \'JetBrains Mono\', monospace; font-weight: 500' },
+      laps: { label: 'Voltas restantes (estimado)', pre: 'Faltam', val: '~49 voltas', vs: 'color: #E8EAEE' },
+      lap: { label: 'Volta atual', pre: 'Volta', val: '41', vs: 'color: #E8EAEE' },
+      ttemp: { label: 'Temperatura da pista', pre: 'Pista', val: '38°C', vs: 'color: #E8EAEE' },
+      atemp: { label: 'Temperatura do ar', pre: 'Ar', val: '24°C', vs: 'color: #E8EAEE' },
+      wet: { label: 'Condição da pista / chuva', pre: 'Pista', val: 'Seca', vs: 'color: #E8EAEE' },
+      tod: { label: 'Hora no jogo', pre: 'Hora', val: '14:32', vs: 'color: #E8EAEE' },
+      sof: { label: 'SOF (força do grid)', pre: 'SOF', val: '2.9k', vs: 'color: #E8EAEE' },
+      inc: { label: 'Seus incidentes', pre: 'Inc', val: '2x / 25x', vs: 'color: #E8EAEE' },
+      myir: { label: 'Seu ganho de iR estimado', pre: 'Seu iR', val: '+27', vs: 'color: #3DD68C' },
+      pitproj: { label: 'Posição após o pit (apoiador)', pre: 'Após pit', val: 'P9 (−3)', vs: 'color: #FFC35C' }
+    };
+    const neighbor = (arr, idx, dir) => { for (let j = idx + dir; j >= 0 && j < arr.length; j += dir) if (arr[j].pos === arr[idx].pos) return j; return -1; };
+    const moveInfo = (idx, dir) => { const arr = this.state.info.slice(); const j = neighbor(arr, idx, dir); if (j < 0) return; const t = arr[idx]; arr[idx] = arr[j]; arr[j] = t; this.setState({ info: arr }); };
+    const setPos = (k, pos) => this.setState({ info: this.state.info.map((x) => x.k === k ? { k: x.k, pos: pos } : x) });
+    const arrowStyle = (en) => 'display: flex; align-items: center; justify-content: center; width: 28px; height: 22px; border: 0; background: transparent; cursor: pointer; padding: 0; color: ' + (en ? '#C9CED6' : '#3A404C');
+    const posOpts = [{ v: 'top', label: 'Topo' }, { v: 'bottom', label: 'Rodapé' }, { v: 'off', label: 'Ocultar' }];
+    const infoRows = s.info.map((it, idx) => ({
+      label: infoDefs[it.k].label,
+      up: () => moveInfo(idx, -1), down: () => moveInfo(idx, 1),
+      upStyle: arrowStyle(it.pos !== 'off' && neighbor(s.info, idx, -1) >= 0), downStyle: arrowStyle(it.pos !== 'off' && neighbor(s.info, idx, 1) >= 0),
+      opts: posOpts.map((o) => ({ label: o.label, sel: it.pos === o.v, pick: () => setPos(it.k, o.v), style: 'min-height: 34px; padding: 4px 8px; border: 0; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 12px; ' + (it.pos === o.v ? 'background: #F5A524; color: #1A1204' : 'background: transparent; color: #9AA1AD') }))
+    }));
+    const toItem = (it) => ({ pre: infoDefs[it.k].pre, val: infoDefs[it.k].val, valStyle: infoDefs[it.k].vs });
+    const topItems = s.info.filter((x) => x.pos === 'top').map(toItem);
+    const bottomItems = s.info.filter((x) => x.pos === 'bottom').map(toItem);
+    const ordLabels = { pos: ['Posição na classe', 'Cl'], num: ['Número', 'Nº'], name: ['Piloto', 'Piloto'], rating: ['iRating · ±iR · Licença', 'Lic·iR'], trend: ['Tendência de ritmo', 'Ritmo'], gap: ['Gap', 'Gap'] };
+    const isOn = (k) => k === 'name' ? true : !!c[k];
+    const activeOrder = order.filter(isOn);
+    const moveCol = (k, dir) => {
+      const arr = (this.state.colOrder || ORD_DEFAULT).slice();
+      const act = arr.filter(isOn); const ai = act.indexOf(k), bj = ai + dir;
+      if (ai < 0 || bj < 0 || bj >= act.length) return;
+      const a = arr.indexOf(k), b = arr.indexOf(act[bj]); arr[a] = act[bj]; arr[b] = k;
+      this.setState({ colOrder: arr });
+    };
+    const arrowO = (en) => 'display: flex; align-items: center; justify-content: center; width: 28px; height: 22px; border: 0; background: transparent; cursor: pointer; padding: 0; color: ' + (en ? '#C9CED6' : '#3A404C');
+    const ordRows = activeOrder.map((k, i) => ({ n: String(i + 1), label: ordLabels[k][0], head: ordLabels[k][1],
+      up: () => moveCol(k, -1), down: () => moveCol(k, 1),
+      upLabel: 'Mover ' + ordLabels[k][0] + ' para a esquerda', downLabel: 'Mover ' + ordLabels[k][0] + ' para a direita',
+      upStyle: arrowO(i > 0), downStyle: arrowO(i < activeOrder.length - 1) }));
+    const ordChips = activeOrder.map((k) => ordLabels[k][1]);
+    const blk = (id, count) => { const open = !!s.open[id]; return { open: open, count: count, toggle: () => this.setState({ open: Object.assign({}, this.state.open, { [id]: !this.state.open[id] }) }), chevStyle: 'flex: 0 0 auto; transition: transform .15s; transform: rotate(' + (open ? '90deg' : '0deg') + ')' }; };
+    const setAll = (v) => { const o = {}; Object.keys(this.state.open).forEach((k) => { o[k] = v; }); this.setState({ open: o }); };
+    const activeCols = colDefs.filter((d) => c[d.k]).length;
+    const colorOn = ['lapColors', 'fasterWarn', 'dimPit'].filter((k) => s[k]).length;
+    const op = (s.opOverride ? s.opacity : 85) / 100;
+
+    return {
+      toggleSup: () => this.setState({ supOpen: !this.state.supOpen }), supOpen: s.supOpen,
+      supChev: 'transition: transform .15s; transform: rotate(' + (s.supOpen ? '90deg' : '0deg') + ')',
+      openAll: () => setAll(true), closeAll: () => setAll(false),
+      bkCars: blk('cars', s.ahead + ' à frente · ' + s.behind + ' atrás'),
+      ord: ord, ordRows: ordRows, ordChips: ordChips, resetOrder: () => this.setState({ colOrder: ORD_DEFAULT.slice() }),
+      bkOrd: blk('ord', activeOrder.length + ' colunas · ' + (order.join() === ORD_DEFAULT.join() ? 'ordem padrão' : 'ordem personalizada')),
+      bkCols: blk('cols', activeCols + ' de ' + colDefs.length + ' ativas' + (s.colNames ? ' · com nomes' : '')),
+      bkColors: blk('colors', colorOn + ' de 3 ligados'),
+      bkLook: blk('look', (s.opOverride ? s.opacity + '%' : 'opac. geral') + ' · ' + s.scale + '%'),
+      carRows: carRows, carSw: carSw, colRows: colRows, colorSw: colorSw, colorRows: colorRows, lookRows: lookRows,
+      opNotice: !s.opOverride, opOverridden: !!s.opOverride,
+      opOverrideOn: () => this.setState({ opOverride: true }), opOverrideOff: () => this.setState({ opOverride: false }),
+      c: c, rows: rows,
+      ratingOwnOn: () => this.setState({ ratingOwn: true }), ratingOwnOff: () => this.setState({ ratingOwn: false }),
+      ratingHead: ratingKeys.map((k) => ({ lic: 'Lic', ir: 'iR', irGain: '±iR' })[k]).join(' · '),
+      ratingHeadStyle: 'flex: 0 0 auto; width: ' + ratingW + '; text-align: center',
+      ratingCellStyle: 'flex: 0 0 auto; width: ' + ratingW + '; display: flex; align-items: center; justify-content: center; gap: 0.4em',
+      colSw: colSw, titleSw: titleSw, infoRows: infoRows, topItems: topItems, bottomItems: bottomItems,
+      showTitle: s.title, hasTopBar: s.title || topItems.length > 0, hasBottomBar: bottomItems.length > 0,
+      showColNames: s.colNames, nameHeadStyle: 'flex: 0 0 auto; width: ' + nameW,
+      bkInfo: blk('info', topItems.length + ' no topo · ' + bottomItems.length + ' no rodapé'),
+      fasterOn: fasterOn, fasterTxt: fasterTxt,
+      overlayStyle: 'display: inline-block; min-width: 26em; font-family: \'JetBrains Mono\', monospace; font-weight: 500; font-size: ' + (13 * s.scale / 100).toFixed(2) + 'px; color: #E8EAEE; border-radius: 0.6em; overflow: hidden; background: rgba(13,15,19,' + op + '); box-shadow: 0 10px 30px rgba(0,0,0,0.35)'
+    };
+  }
+}
+</script>
+</body>
+</html>

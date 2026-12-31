@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configuração: Inputs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0F13}
+a{color:#F5A524}a:hover{color:#FFC35C}
+button{font:inherit}
+</style>
+</helmet>
+<div style="min-height: 1000px; background: #0D0F13; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px solid #2A2F3A; background: #12151B">
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-weight: 600">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      Overlays
+    </a>
+    <span style="color: #5A6170">/</span>
+    <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px">Inputs</h1>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #16241D; color: #3DD68C">Ativo</span>
+    <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid #1F5A3B; color: #3DD68C">100% grátis</span>
+    <div style="flex: 1 1 0"></div>
+    <span style="font-size: 13px; color: #9AA1AD">Perfil: <strong style="color: #E8EAEE">Endurance multiclasse</strong></span>
+    <button type="button" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">Restaurar padrão</button>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1 1 auto">
+    <aside aria-label="Opções" style="flex: 1 1 420px; max-width: 480px; border-right: 1px solid #2A2F3A; background: #12151B; display: flex; flex-direction: column">
+      <div style="padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 900px; overflow-y: auto; scrollbar-color: #3A404C #12151B">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Opções</h2>
+          <div style="display: flex; gap: 6px">
+            <button type="button" onClick="{{openAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Abrir tudo</button>
+            <button type="button" onClick="{{closeAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Fechar tudo</button>
+          </div>
+        </div>
+
+        <sc-for list="{{blocks}}" as="bk" hint-placeholder-count="3">
+          <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+            <button type="button" onClick="{{bk.toggle}}" aria-expanded="{{bk.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bk.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+              <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">{{bk.title}}</span>
+              <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bk.count}}</span>
+            </button>
+            <sc-if value="{{bk.open}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px 14px">
+                <sc-if value="{{bk.opNotice}}" hint-placeholder-val="{{false}}">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                    <span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px">
+                      <span style="font-size: 14px">Opacidade do fundo: <strong>85%</strong> (geral)</span>
+                      <span style="font-size: 12px; color: #9AA1AD">Vem de Overlays › Aparência geral, igual para todos os overlays.</span>
+                    </span>
+                    <button type="button" onClick="{{bk.opOn}}" style="min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Ajustar só neste overlay</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{bk.opOwn}}" hint-placeholder-val="{{false}}">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 2px; font-size: 12px; color: #F5A524">
+                    <span style="flex: 1 1 auto">Este overlay usa opacidade própria (ignora a geral).</span>
+                    <button type="button" onClick="{{bk.opOff}}" style="min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F5A524; font-size: 12px; font-weight: 600; cursor: pointer">Voltar a usar a geral</button>
+                  </div>
+                </sc-if>
+                <sc-for list="{{bk.rows}}" as="rw" hint-placeholder-count="4">
+                  <div>
+                    <sc-if value="{{rw.isItem}}" hint-placeholder-val="{{true}}">
+                      <div style="border: 1px solid #262B35; border-radius: 8px; background: #12151B">
+                        <div style="display: flex; align-items: center; gap: 4px; padding-right: 4px">
+                          <button type="button" onClick="{{rw.toggle}}" aria-pressed="{{rw.on}}" title="{{rw.desc}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                            <span style="{{rw.boxStyle}}">
+                              <sc-if value="{{rw.on}}" hint-placeholder-val="{{true}}">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                              </sc-if>
+                            </span>
+                            <span style="font-size: 14px">{{rw.label}}</span>
+                            <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{rw.sample}}</span>
+                          </button>
+                          <button type="button" onClick="{{rw.toggleHelp}}" aria-expanded="{{rw.helpOpen}}" aria-label="{{rw.helpLabel}}" title="{{rw.desc}}" style="{{rw.helpBtnStyle}}">?</button>
+                        </div>
+                        <sc-if value="{{rw.helpOpen}}" hint-placeholder-val="{{false}}">
+                          <p style="margin: 0; padding: 0 12px 10px 38px; font-size: 13px; line-height: 1.5; color: #B6BCC7">{{rw.desc}}</p>
+                        </sc-if>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{rw.isSw}}" hint-placeholder-val="{{false}}">
+                      <button type="button" onClick="{{rw.toggle}}" aria-pressed="{{rw.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 4px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                        <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                          <span style="font-size: 15px">{{rw.label}}</span>
+                          <span style="font-size: 12px; color: #9AA1AD">{{rw.desc}}</span>
+                        </span>
+                        <span style="{{rw.track}}"><span style="{{rw.knob}}"></span></span>
+                      </button>
+                    </sc-if>
+                    <sc-if value="{{rw.isPills}}" hint-placeholder-val="{{false}}">
+                      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 4px; border-top: 1px solid #222731">
+                        <span style="display: flex; flex-direction: column; gap: 2px">
+                          <span style="font-size: 15px">{{rw.label}}</span>
+                          <span style="font-size: 12px; color: #9AA1AD">{{rw.desc}}</span>
+                        </span>
+                        <div role="group" aria-label="{{rw.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                          <sc-for list="{{rw.opts}}" as="o" hint-placeholder-count="3">
+                            <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{rw.isInfo}}" hint-placeholder-val="{{false}}">
+                      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 4px; border-top: 1px solid #222731; font-size: 14px"><span>{{rw.label}}</span><span style="color: #C9CED6">{{rw.value}}</span></div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 600px; min-width: 0; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+        <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Prévia ao vivo</h2>
+        <div role="group" aria-label="Cenário da prévia" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #161920; border: 1px solid #2A2F3A; border-radius: 9px">
+          <sc-for list="{{scenarioOpts}}" as="o" hint-placeholder-count="3">
+            <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 auto; overflow-x: auto; border-radius: 14px; background: #39414F; padding: 28px; min-height: 520px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+        <div style="{{pv.boxStyle}}">
+          <div style="display: flex; align-items: stretch; gap: 0.8em; padding: 0.7em 0.8em">
+            <sc-if value="{{pv.showTrace}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; flex-direction: column; gap: 0.3em">
+                <svg viewBox="0 0 200 80" style="width: 16em; height: 6.4em; display: block; background: rgba(255,255,255,0.04); border-radius: 0.3em" role="img" aria-label="Gráfico de acelerador e freio">
+                  <line x1="0" y1="20" x2="200" y2="20" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
+                  <line x1="0" y1="40" x2="200" y2="40" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
+                  <line x1="0" y1="60" x2="200" y2="60" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
+                  <polyline points="{{pv.cluPts}}" fill="none" stroke="{{pv.cluCol}}" stroke-width="{{pv.lw}}" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                  <polyline points="{{pv.thrPts}}" fill="none" stroke="{{pv.thrCol}}" stroke-width="{{pv.lw}}" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                  <polyline points="{{pv.brkPts}}" fill="none" stroke="{{pv.brkCol}}" stroke-width="{{pv.lw}}" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                </svg>
+                <span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD">{{pv.traceLbl}}</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{pv.showBars}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; align-items: flex-end; gap: 0.4em">
+                <sc-for list="{{pv.bars}}" as="b" hint-placeholder-count="3">
+                  <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25em">
+                    <span style="font-size: 0.75em; color: #C9CED6">{{b.pct}}</span>
+                    <div style="position: relative; width: 1.1em; height: 6.4em; border-radius: 0.25em; background: rgba(255,255,255,0.08); overflow: hidden">
+                      <div style="{{b.fill}}"></div>
+                    </div>
+                    <span style="font-family: 'Barlow', sans-serif; font-size: 0.7em; color: #9AA1AD">{{b.lbl}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; min-width: 5em">
+              <sc-if value="{{pv.f.steer}}" hint-placeholder-val="{{true}}">
+                <svg viewBox="0 0 40 40" style="width: 3em; height: 3em" role="img" aria-label="Volante">
+                  <circle cx="20" cy="20" r="16" fill="none" stroke="#C9CED6" stroke-width="3"></circle>
+                  <g transform="{{pv.steerRot}}"><line x1="20" y1="4" x2="20" y2="11" stroke="#F5A524" stroke-width="3.5" stroke-linecap="round"></line><line x1="6" y1="22" x2="34" y2="22" stroke="#C9CED6" stroke-width="2.5"></line></g>
+                </svg>
+              </sc-if>
+              <sc-if value="{{pv.f.gear}}" hint-placeholder-val="{{true}}"><span style="font-weight: 700; font-size: 2em; line-height: 1">{{pv.gear}}</span></sc-if>
+              <sc-if value="{{pv.f.speed}}" hint-placeholder-val="{{true}}"><span style="font-size: 0.85em; color: #C9CED6">{{pv.speed}}</span></sc-if>
+              <sc-if value="{{pv.f.abs}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; gap: 0.3em">
+                  <span style="{{pv.absStyle}}">ABS</span>
+                  <span style="{{pv.tcStyle}}">TC</span>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #9AA1AD">Os valores seguem o cenário escolhido acima. A velocidade usa a unidade de Configurações › Unidades.</p>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ help: null, opOverride: false, opacity: 85, scale: 100, scenario: 'brake', open: { items: true, graph: false, look: false } }, { items: { thr: true, brk: true, clu: false, steer: true, trace: true, gear: true, speed: true, abs: true }, layout: 'both', traceLen: '5', lineW: 'normal', showPct: true, rate: '60', speedUnit: 'kmh' });
+  }
+  renderVals() {
+    const s = this.state;
+    const pill = (sel) => 'min-height: 36px; min-width: 44px; padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ' + (sel ? 'background: #F5A524; color: #1A1204' : 'background: transparent; color: #B6BCC7');
+    const sw = (on) => ({ track: 'flex: 0 0 auto; position: relative; width: 44px; height: 24px; border-radius: 999px; background: ' + (on ? '#F5A524' : '#3A404C'), knob: 'position: absolute; top: 3px; left: ' + (on ? '23px' : '3px') + '; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: left .15s' });
+    const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+    const SPEC = [
+      { id: 'items', title: 'Itens exibidos', rows: [
+        { t: 'item', k: 'thr', label: 'Acelerador', sample: '72%', desc: 'Quanto você está acelerando, em barra e na linha verde do gráfico.' },
+        { t: 'item', k: 'brk', label: 'Freio', sample: '86%', desc: 'Pressão no pedal de freio, em barra e na linha vermelha do gráfico. Ótimo para treinar a frenagem com alívio progressivo (trail braking).' },
+        { t: 'item', k: 'clu', label: 'Embreagem', sample: '0%', desc: 'Posição da embreagem. Útil em carros com câmbio em H ou largadas manuais.' },
+        { t: 'item', k: 'steer', label: 'Volante', sample: '−18°', desc: 'Ângulo do volante, desenhado como um volante girando.' },
+        { t: 'item', k: 'trace', label: 'Gráfico de histórico', sample: '5 s', desc: 'Linhas com os últimos segundos de acelerador, freio e embreagem. Mostra como você dosa os pedais na entrada e na saída das curvas.' },
+        { t: 'item', k: 'gear', label: 'Marcha', sample: '3', desc: 'Marcha engatada.' },
+        { t: 'item', k: 'speed', label: 'Velocidade', sample: '142 km/h', desc: 'Velocidade atual, na unidade escolhida em Configurações.' },
+        { t: 'item', k: 'abs', label: 'ABS e controle de tração', sample: 'ABS · TC', desc: 'Acendem quando o ABS ou o controle de tração estão agindo. Só em carros que têm esses sistemas.' }
+      ] },
+      { id: 'graph', title: 'Gráfico e barras', count: (s) => s.traceLen + ' s · linha ' + ({ thin: 'fina', normal: 'normal', thick: 'grossa' })[s.lineW], rows: [
+        { t: 'pills', k: 'layout', label: 'Layout', desc: 'O que aparecer no overlay', opts: [['both', 'Barras + gráfico'], ['bars', 'Só barras'], ['trace', 'Só gráfico']] },
+        { t: 'pills', k: 'traceLen', label: 'Duração do gráfico', desc: 'Quantos segundos o histórico mostra', opts: [['3', '3 s'], ['5', '5 s'], ['10', '10 s']] },
+        { t: 'pills', k: 'lineW', label: 'Espessura da linha', opts: [['thin', 'Fina'], ['normal', 'Normal'], ['thick', 'Grossa']] },
+        { t: 'sw', k: 'showPct', label: 'Mostrar porcentagem nas barras', desc: 'Número em cima de cada barra' }
+      ] },
+      { id: 'look', title: 'Aparência', look: true, rows: [
+        { t: 'pills', k: 'rate', label: 'Atualização', desc: 'Inputs ficam mais suaves a 60 Hz', opts: [['30', '30 Hz'], ['60', '60 Hz']] },
+        { t: 'info', label: 'Atalho', value: 'Ctrl+Shift+3' },
+        { t: 'info', label: 'Mostrar em', value: 'Sempre no carro' }
+      ] }
+    ];
+    const SCEN = [['brake', 'Frenagem'], ['exit', 'Saída de curva'], ['straight', 'Reta']];
+    const row = (r) => {
+      if (r.t === 'item') {
+        const on = !!(s.items || {})[r.k]; const ho = s.help === r.k;
+        return { isItem: true, label: r.label, sample: r.sample || '', desc: r.desc, on: on, helpOpen: ho, helpLabel: 'O que é ' + r.label + '?',
+          toggle: () => this.setState({ items: Object.assign({}, this.state.items, { [r.k]: !this.state.items[r.k] }) }),
+          toggleHelp: () => this.setState({ help: this.state.help === r.k ? null : r.k }),
+          helpBtnStyle: 'flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: 700; font-size: 14px; ' + (ho ? 'background: #F5A524; color: #1A1204; border: 1px solid #F5A524' : 'background: transparent; color: #B6BCC7; border: 1px solid #3A404C'),
+          boxStyle: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: #F5A524; border: 1px solid #F5A524' : 'border: 1.5px solid #5A6170') };
+      }
+      if (r.t === 'sw') { const on = !!s[r.k]; const st = sw(on); return { isSw: true, label: r.label, desc: r.desc || '', on: on, track: st.track, knob: st.knob, toggle: () => this.setState({ [r.k]: !this.state[r.k] }) }; }
+      if (r.t === 'pills') return { isPills: true, label: r.label, desc: r.desc || '', opts: r.opts.map((o) => ({ label: o[1], sel: s[r.k] === o[0], pick: () => this.setState({ [r.k]: o[0] }), style: pill(s[r.k] === o[0]) })) };
+      return { isInfo: true, label: r.label, value: r.value };
+    };
+    const blocks = SPEC.map((b) => {
+      const open = !!s.open[b.id];
+      let rows = b.rows.slice();
+      if (b.look) {
+        rows = [{ t: 'pills', k: 'scale', label: 'Escala', opts: [[90, '90%'], [100, '100%'], [115, '115%']] }].concat(rows);
+        if (s.opOverride) rows = [{ t: 'pills', k: 'opacity', label: 'Opacidade do fundo (só este)', opts: [[60, '60%'], [75, '75%'], [85, '85%'], [100, '100%']] }].concat(rows);
+      }
+      const itemRows = b.rows.filter((r) => r.t === 'item');
+      const swRows = b.rows.filter((r) => r.t === 'sw');
+      let count = b.count ? b.count(s) : '';
+      if (!count && itemRows.length) count = itemRows.filter((r) => (s.items || {})[r.k]).length + ' de ' + itemRows.length + ' ativos';
+      if (!count && swRows.length) count = swRows.filter((r) => s[r.k]).length + ' de ' + swRows.length + ' ligados';
+      if (b.look) count = (s.opOverride ? s.opacity + '%' : 'opac. geral') + ' · ' + s.scale + '%';
+      return { title: b.title, open: open, count: count, rows: rows.map(row),
+        opNotice: !!b.look && !s.opOverride, opOwn: !!b.look && !!s.opOverride,
+        opOn: () => this.setState({ opOverride: true }), opOff: () => this.setState({ opOverride: false }),
+        toggle: () => this.setState({ open: Object.assign({}, this.state.open, { [b.id]: !this.state.open[b.id] }) }),
+        chevStyle: 'flex: 0 0 auto; transition: transform .15s; transform: rotate(' + (open ? '90deg' : '0deg') + ')' };
+    });
+    const setAll = (v) => { const o = {}; Object.keys(this.state.open).forEach((k) => { o[k] = v; }); this.setState({ open: o }); };
+    const scenarioOpts = SCEN.map((o) => ({ label: o[1], sel: s.scenario === o[0], pick: () => this.setState({ scenario: o[0] }), style: pill(s.scenario === o[0]) }));
+    const em = (13 * s.scale / 100).toFixed(2) + 'px';
+    const bg = 'rgba(13,15,19,' + ((s.opOverride ? s.opacity : 85) / 100) + ')';
+    const box = 'font-family: \'JetBrains Mono\', monospace; font-weight: 500; font-size: ' + em + '; color: #E8EAEE; border-radius: 0.6em; overflow: hidden; background: ' + bg + '; box-shadow: 0 10px 30px rgba(0,0,0,0.35)';
+    const f = s.items || {};
+
+    const D = {
+      brake: { thr: 0, brk: 86, clu: 0, steer: -18, gear: '3', speed: 142, abs: true, tc: false },
+      exit: { thr: 72, brk: 0, clu: 0, steer: 34, gear: '3', speed: 118, abs: false, tc: true },
+      straight: { thr: 100, brk: 0, clu: 0, steer: 0, gear: '6', speed: 268, abs: false, tc: false }
+    }[s.scenario];
+    const N = 40;
+    const curve = (fn) => { const p = []; for (let i = 0; i <= N; i++) { const x = i / N; p.push((x * 200).toFixed(1) + ',' + (78 - Math.max(0, Math.min(1, fn(x))) * 74).toFixed(1)); } return p.join(' '); };
+    const shapes = {
+      brake: { thr: (x) => x < 0.55 ? 1 : 0, brk: (x) => x < 0.55 ? 0 : (x < 0.62 ? (x - 0.55) / 0.07 * 0.95 : 0.95 - (x - 0.62) * 0.4), clu: (x) => 0 },
+      exit: { thr: (x) => x < 0.3 ? 0 : Math.min(1, (x - 0.3) * 1.25), brk: (x) => x < 0.25 ? 0.6 - x * 2.4 : 0, clu: (x) => 0 },
+      straight: { thr: (x) => x < 0.1 ? 0.6 + x * 4 : 1, brk: (x) => 0, clu: (x) => (x > 0.48 && x < 0.52) ? 1 : 0 }
+    }[s.scenario];
+    const unit = s.speedUnit === 'mph' ? 'mph' : 'km/h';
+    const spd = s.speedUnit === 'mph' ? Math.round(D.speed / 1.609) : D.speed;
+    const bar = (v, col, lbl) => ({ pct: s.showPct ? v + '%' : '', lbl: lbl, fill: 'position: absolute; left: 0; right: 0; bottom: 0; height: ' + v + '%; background: ' + col });
+    const bars = [];
+    if (f.clu) bars.push(bar(D.clu, '#4DA3FF', 'EMB'));
+    if (f.brk) bars.push(bar(D.brk, '#FF6B6B', 'FRE'));
+    if (f.thr) bars.push(bar(D.thr, '#3DD68C', 'ACE'));
+    const chip = (on, col) => 'font-family: \'Barlow\', sans-serif; font-size: 0.7em; font-weight: 700; padding: 0.1em 0.4em; border-radius: 0.25em; ' + (on ? 'background: ' + col + '; color: #12151B' : 'background: rgba(255,255,255,0.08); color: #6C7380');
+    const pv = {
+      f: f, boxStyle: box,
+      showTrace: (s.layout !== 'bars') && f.trace, showBars: s.layout !== 'trace' && bars.length > 0,
+      thrCol: f.thr ? '#3DD68C' : 'transparent', brkCol: f.brk ? '#FF6B6B' : 'transparent', cluCol: f.clu ? '#4DA3FF' : 'transparent',
+      thrPts: curve(shapes.thr), brkPts: curve(shapes.brk), cluPts: curve(shapes.clu),
+      lw: { thin: '1.4', normal: '2.2', thick: '3.2' }[s.lineW],
+      traceLbl: 'últimos ' + s.traceLen + ' s',
+      bars: bars, steerRot: 'rotate(' + D.steer + ' 20 20)',
+      gear: D.gear, speed: spd + ' ' + unit,
+      absStyle: chip(D.abs, '#E8C547'), tcStyle: chip(D.tc, '#4DA3FF')
+    };
+
+    return { blocks: blocks, openAll: () => setAll(true), closeAll: () => setAll(false), scenarioOpts: scenarioOpts, pv: pv };
+  }
+}
+</script>
+</body>
+</html>

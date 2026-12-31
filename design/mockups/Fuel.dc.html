@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configuração do Combustível</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0F13}
+a{color:#F5A524}a:hover{color:#FFC35C}
+button{font:inherit}
+</style>
+</helmet>
+<div style="min-height: 1240px; background: #0D0F13; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px solid #2A2F3A; background: #12151B">
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-weight: 600">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      Overlays
+    </a>
+    <span style="color: #5A6170">/</span>
+    <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px">Combustível</h1>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #16241D; color: #3DD68C">Ativo</span>
+    <button type="button" onClick="{{toggleSup}}" aria-expanded="{{supOpen}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px dashed #5A4520; background: #1A1710; color: #F5A524; font-size: 13px; font-weight: 600; cursor: pointer">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{supChev}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      Recursos de apoiador · 2
+    </button>
+    <div style="flex: 1 1 0"></div>
+    <span style="font-size: 13px; color: #9AA1AD">Perfil: <strong style="color: #E8EAEE">Endurance multiclasse</strong></span>
+    <button type="button" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">Restaurar padrão</button>
+  </header>
+
+  <sc-if value="{{supOpen}}" hint-placeholder-val="{{false}}">
+    <section aria-label="Recursos de apoiador" style="padding: 16px 24px; border-bottom: 1px solid #2A2F3A; background: #15130E">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #1A1710; border: 1px solid #3A2F18">
+          <span style="font-size: 14px; font-weight: 600">Planejador pré-corrida</span>
+          <span style="font-size: 12px; line-height: 1.45; color: #9AA1AD">Guarda o consumo de cada combinação de carro e pista das suas corridas e, antes da largada, já sugere quanto combustível colocar.</span>
+          <span style="font-size: 11px; color: #F5A524">Grupo "Planejador pré-corrida", no fim das opções</span>
+        </div>
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #1A1710; border: 1px solid #3A2F18">
+          <span style="font-size: 14px; font-weight: 600">Estratégia</span>
+          <span style="font-size: 12px; line-height: 1.45; color: #9AA1AD">Compara parar cedo, parar tarde e poupar combustível, com posição estimada após o pit. Pode ficar ao lado ou abaixo do overlay.</span>
+          <span style="font-size: 11px; color: #F5A524">Grupo "Estratégia"</span>
+        </div>
+        <p style="flex: 1 1 320px; margin: 0; font-size: 13px; line-height: 1.5; color: #C9CED6">Todo o resto do Combustível é grátis: consumo, voltas restantes, quanto abastecer, janela de pit, posição após o pit, meta de economia e alertas. Aqui na prévia você pode testar os dois recursos. <a href="Main.dc.html" style="font-weight: 600">Como apoiar →</a></p>
+      </div>
+    </section>
+  </sc-if>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1 1 auto">
+
+    <aside aria-label="Opções" style="flex: 1 1 420px; max-width: 480px; border-right: 1px solid #2A2F3A; background: #12151B; display: flex; flex-direction: column">
+      <div style="padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 960px; overflow-y: auto; scrollbar-color: #3A404C #12151B">
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Opções</h2>
+          <div style="display: flex; gap: 6px">
+            <button type="button" onClick="{{openAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Abrir tudo</button>
+            <button type="button" onClick="{{closeAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Fechar tudo</button>
+          </div>
+        </div>
+
+        <!-- ITENS -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkItems.toggle}}" aria-expanded="{{bkItems.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkItems.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Itens exibidos</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkItems.count}}</span>
+          </button>
+          <sc-if value="{{bkItems.open}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{itemRows}}" as="c" hint-placeholder-count="9">
+                <div style="border: 1px solid #262B35; border-radius: 8px; background: #12151B">
+                  <div style="display: flex; align-items: center; gap: 4px; padding-right: 4px">
+                    <button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" title="{{c.desc}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                      <span style="{{c.boxStyle}}">
+                        <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                        </sc-if>
+                      </span>
+                      <span style="font-size: 14px">{{c.label}}</span>
+                      <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{c.sample}}</span>
+                    </button>
+                    <button type="button" onClick="{{c.toggleHelp}}" aria-expanded="{{c.helpOpen}}" aria-label="{{c.helpLabel}}" title="{{c.desc}}" style="{{c.helpBtnStyle}}">?</button>
+                  </div>
+                  <sc-if value="{{c.helpOpen}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 0; padding: 0 12px 10px 38px; font-size: 13px; line-height: 1.5; color: #B6BCC7">{{c.desc}}</p>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- CÁLCULO -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkCalc.toggle}}" aria-expanded="{{bkCalc.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkCalc.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Cálculo</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkCalc.count}}</span>
+          </button>
+          <sc-if value="{{bkCalc.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px">
+              <sc-for list="{{calcRows}}" as="g" hint-placeholder-count="2">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-for list="{{calcSw}}" as="w" hint-placeholder-count="1">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+              <p style="margin: 8px 2px 0; font-size: 12px; color: #9AA1AD; line-height: 1.45">Unidade (litros ou galões) segue o que está em Configurações › Unidades.</p>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- ESTRATÉGIA -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkStrat.toggle}}" aria-expanded="{{bkStrat.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkStrat.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; display: flex; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Estratégia <span style="flex: 0 0 auto; font-family: 'Barlow', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkStrat.count}}</span>
+          </button>
+          <sc-if value="{{bkStrat.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px">
+              <p style="margin: 0 2px 6px; font-size: 13px; color: #9AA1AD; line-height: 1.45">Compara as opções de parada com o consumo atual, a janela de pit e a posição estimada depois do pit (cruzada com o Standings).</p>
+              <sc-for list="{{stratSw}}" as="w" hint-placeholder-count="3">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+              <sc-for list="{{stratRows}}" as="g" hint-placeholder-count="1">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- ALERTAS -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkAlert.toggle}}" aria-expanded="{{bkAlert.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkAlert.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Alertas</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkAlert.count}}</span>
+          </button>
+          <sc-if value="{{bkAlert.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px">
+              <sc-for list="{{alertRows}}" as="g" hint-placeholder-count="1">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-for list="{{alertSw}}" as="w" hint-placeholder-count="3">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- APARÊNCIA -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkLook.toggle}}" aria-expanded="{{bkLook.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkLook.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Aparência</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkLook.count}}</span>
+          </button>
+          <sc-if value="{{bkLook.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px">
+              <sc-if value="{{opNotice}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; margin: 4px 0; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                  <span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 14px">Opacidade do fundo: <strong>{{opGlobalTxt}}</strong> (geral)</span>
+                    <span style="font-size: 12px; color: #9AA1AD">Vem de Overlays › Aparência geral, igual para todos os overlays.</span>
+                  </span>
+                  <button type="button" onClick="{{opOverrideOn}}" style="min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Ajustar só neste overlay</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{opOverridden}}" hint-placeholder-val="{{false}}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 2px; font-size: 12px; color: #F5A524">
+                  <span style="flex: 1 1 auto">Este overlay usa opacidade própria (ignora a geral).</span>
+                  <button type="button" onClick="{{opOverrideOff}}" style="min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F5A524; font-size: 12px; font-weight: 600; cursor: pointer">Voltar a usar a geral</button>
+                </div>
+              </sc-if>
+              <sc-for list="{{lookRows}}" as="g" hint-placeholder-count="3">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-top: 1px solid #222731; font-size: 14px"><span>Atalho</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9CED6">Ctrl+Shift+4</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-top: 1px solid #222731; font-size: 14px"><span>Mostrar em</span><span style="color: #C9CED6">Só em corrida</span></div>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- PLANEJADOR (APOIADOR) -->
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px dashed #5A4520">
+          <button type="button" onClick="{{bkPlan.toggle}}" aria-expanded="{{bkPlan.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkPlan.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; display: flex; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px">Planejador pré-corrida <span style="font-family: 'Barlow', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkPlan.count}}</span>
+          </button>
+          <sc-if value="{{bkPlan.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 14px 14px">
+              <sc-for list="{{planSw}}" as="w" hint-placeholder-count="2">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+              <h3 style="margin: 12px 2px 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA1AD">Consumo salvo</h3>
+              <sc-for list="{{saved}}" as="sv" hint-placeholder-count="4">
+                <div style="{{sv.rowStyle}}">
+                  <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px">
+                    <span style="font-size: 14px; font-weight: 600">{{sv.combo}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{sv.meta}}</span>
+                  </span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700">{{sv.cons}}</span>
+                </div>
+              </sc-for>
+              <p style="margin: 8px 2px 0; font-size: 12px; color: #9AA1AD; line-height: 1.45">Voltas com pit, bandeira amarela ou incidente não entram na média salva. Dá para apagar uma combinação a qualquer momento.</p>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 600px; min-width: 0; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+        <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Prévia ao vivo</h2>
+        <div role="group" aria-label="Cenário da prévia" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #161920; border: 1px solid #2A2F3A; border-radius: 9px">
+          <sc-for list="{{scenarioOpts}}" as="o" hint-placeholder-count="3">
+            <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin: -4px 0 0; font-size: 13px; color: #9AA1AD">{{scenarioDesc}}</p>
+
+      <div style="flex: 1 1 auto; overflow-x: auto; border-radius: 14px; background: #39414F; padding: 28px; min-height: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+
+        <!-- PLANEJADOR (card pré-corrida) -->
+        <sc-if value="{{showPlanner}}" hint-placeholder-val="{{false}}">
+          <div style="{{planCardStyle}}">
+            <div style="display: flex; align-items: center; gap: 0.6em; padding: 0.55em 0.9em; border-bottom: 1px solid rgba(255,255,255,0.08)">
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1em; letter-spacing: 0.06em">PLANEJADOR</span>
+              <span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; font-weight: 700; padding: 0.1em 0.5em; border-radius: 999px; background: #241F14; color: #F5A524">APOIADOR</span>
+              <span style="flex: 1 1 auto"></span>
+              <span style="font-family: 'Barlow', sans-serif; font-size: 0.85em; color: #9AA1AD">Ferrari 296 GT3 · Interlagos GP</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4em 1em; padding: 0.8em 0.9em">
+              <div style="display: flex; flex-direction: column; gap: 0.15em"><span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD; text-transform: uppercase; letter-spacing: 0.06em">Consumo salvo</span><span style="font-weight: 700; font-size: 1.15em">{{plan.cons}}</span><span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD">4 corridas</span></div>
+              <div style="display: flex; flex-direction: column; gap: 0.15em"><span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD; text-transform: uppercase; letter-spacing: 0.06em">Corrida</span><span style="font-weight: 700; font-size: 1.15em">90 voltas</span><span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD">2h · estimado</span></div>
+              <div style="display: flex; flex-direction: column; gap: 0.15em"><span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD; text-transform: uppercase; letter-spacing: 0.06em">Paradas</span><span style="font-weight: 700; font-size: 1.15em">{{plan.stops}}</span><span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD">tanque 100 L</span></div>
+            </div>
+            <div style="margin: 0 0.9em 0.9em; padding: 0.6em 0.8em; border-radius: 0.4em; background: rgba(245,165,36,0.14); border: 1px solid rgba(245,165,36,0.5); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em 0.8em">
+              <span style="font-family: 'Barlow', sans-serif; font-weight: 600; color: #FFC35C">Largar com</span>
+              <span style="font-weight: 700; font-size: 1.35em; color: #FFFFFF">{{plan.start}}</span>
+              <span style="font-family: 'Barlow', sans-serif; font-size: 0.85em; color: #D9C08F">{{plan.startNote}}</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- OVERLAY: COMPLETO -->
+        <sc-if value="{{layoutFull}}" hint-placeholder-val="{{true}}">
+          <div style="{{overlayStyle}}">
+          <div style="{{innerWrap}}">
+          <div style="{{mainCol}}">
+            <div style="display: flex; align-items: center; gap: 0.6em; padding: 0.55em 0.9em; border-bottom: 1px solid rgba(255,255,255,0.08)">
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1em; letter-spacing: 0.06em">COMBUSTÍVEL</span>
+              <span style="flex: 1 1 auto"></span>
+              <span style="font-family: 'Barlow', sans-serif; font-size: 0.85em; color: #9AA1AD">{{lapLine}}</span>
+            </div>
+
+            <sc-if value="{{alertActive}}" hint-placeholder-val="{{false}}">
+              <div style="{{alertStyle}}">{{alertTxt}}</div>
+            </sc-if>
+
+            <sc-if value="{{f.bar}}" hint-placeholder-val="{{true}}">
+              <div style="padding: 0.75em 0.9em 0.3em">
+                <div style="display: flex; align-items: baseline; gap: 0.4em">
+                  <span style="{{fuelBigStyle}}">{{fuelTxt}}</span>
+                  <span style="color: #9AA1AD">/ {{capTxt}}</span>
+                  <span style="flex: 1 1 auto"></span>
+                  <span style="font-family: 'Barlow', sans-serif; font-size: 0.85em; color: #9AA1AD">{{pctTxt}}</span>
+                </div>
+                <div style="position: relative; height: 0.55em; margin-top: 0.4em; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden">
+                  <div style="{{barFillStyle}}"></div>
+                </div>
+              </div>
+            </sc-if>
+
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2em 1em; padding: 0.5em 0.9em 0.7em">
+              <sc-for list="{{stats}}" as="st" hint-placeholder-count="6">
+                <div style="display: flex; flex-direction: column; gap: 0.1em; padding: 0.35em 0; border-top: 1px solid rgba(255,255,255,0.06)">
+                  <span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD; text-transform: uppercase; letter-spacing: 0.06em">{{st.label}}</span>
+                  <span style="{{st.valStyle}}">{{st.val}}</span>
+                  <span style="{{st.subStyle}}">{{st.sub}}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{showPitBox}}" hint-placeholder-val="{{true}}">
+              <div style="margin: 0 0.9em 0.9em; padding: 0.6em 0.8em; border-radius: 0.4em; background: rgba(245,165,36,0.14); border: 1px solid rgba(245,165,36,0.5)">
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em 0.8em">
+                  <span style="font-family: 'Barlow', sans-serif; font-weight: 600; color: #FFC35C">{{pitHead}}</span>
+                  <sc-if value="{{f.add}}" hint-placeholder-val="{{true}}"><span style="font-weight: 700; font-size: 1.35em; color: #FFFFFF">{{addTxt}}</span></sc-if>
+                </div>
+                <sc-if value="{{f.window}}" hint-placeholder-val="{{true}}">
+                  <div style="margin-top: 0.25em; font-family: 'Barlow', sans-serif; font-size: 0.9em; color: #D9C08F">{{windowTxt}}</div>
+                </sc-if>
+                <sc-if value="{{showProj}}" hint-placeholder-val="{{true}}">
+                  <div style="margin-top: 0.5em; padding-top: 0.45em; border-top: 1px solid rgba(245,165,36,0.3); display: flex; flex-direction: column; gap: 0.2em">
+                    <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em 0.6em">
+                      <span style="font-family: 'Barlow', sans-serif; font-size: 0.9em; color: #FFC35C">Volta em</span>
+                      <span style="font-weight: 700; color: #FFFFFF">{{projTxt}}</span>
+                      <span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; font-weight: 700; padding: 0.05em 0.45em; border-radius: 999px; background: rgba(245,165,36,0.22); color: #FFC35C">cruzado com o Standings</span>
+                    </div>
+                    <span style="font-family: 'Barlow', sans-serif; font-size: 0.8em; color: #D9C08F">{{projBreak}}</span>
+                    <span style="font-family: 'Barlow', sans-serif; font-size: 0.8em; color: #D9C08F">{{projAlt}}</span>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+            <sc-if value="{{showStrat}}" hint-placeholder-val="{{true}}">
+              <div style="{{stratColStyle}}">
+                <span style="display: flex; align-items: center; gap: 0.5em"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.08em; color: #9AA1AD">ESTRATÉGIA</span><span style="font-family: 'Barlow', sans-serif; font-size: 0.7em; font-weight: 700; padding: 0.1em 0.5em; border-radius: 999px; background: #241F14; color: #F5A524">APOIADOR</span></span>
+                <sc-for list="{{strats}}" as="st" hint-placeholder-count="3">
+                  <div style="{{st.boxStyle}}">
+                    <div style="display: flex; align-items: baseline; gap: 0.5em">
+                      <span style="font-family: 'Barlow', sans-serif; font-weight: 700; color: #E8EAEE">{{st.title}}</span>
+                      <span style="flex: 1 1 auto"></span>
+                      <span style="{{st.headStyle}}">{{st.head}}</span>
+                    </div>
+                    <span style="font-size: 0.85em; color: #C9CED6">{{st.line}}</span>
+                    <span style="font-family: 'Barlow', sans-serif; font-size: 0.78em; color: #9AA1AD">{{st.note}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          </div>
+        </sc-if>
+
+        <!-- OVERLAY: COMPACTO -->
+        <sc-if value="{{layoutCompact}}" hint-placeholder-val="{{false}}">
+          <div style="{{compactStyle}}">
+            <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.06em; color: #9AA1AD">COMB</span>
+            <sc-for list="{{compactItems}}" as="ci" hint-placeholder-count="4">
+              <span style="display: inline-flex; align-items: baseline; gap: 0.35em; padding-left: 0.8em; border-left: 1px solid rgba(255,255,255,0.12)">
+                <span style="font-family: 'Barlow', sans-serif; font-size: 0.75em; color: #9AA1AD; text-transform: uppercase">{{ci.label}}</span>
+                <span style="{{ci.valStyle}}">{{ci.val}}</span>
+              </span>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <p style="margin: 0; font-size: 13px; color: #9AA1AD">Os números da prévia são calculados de verdade a partir de um cenário de exemplo (corrida de 90 voltas, tanque de 100 L, volta 41).</p>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      items: { bar: true, avg: true, last: true, lapsTank: true, lapsRace: true, add: true, window: true, proj: true, stops: true, target: true, strategy: true },
+      stEarly: true, stLate: true, stSave: true, saveX: '0.15', stratPos: 'side', mandatory: false, autoHideStrat: true, service: 'seq',
+      avgWin: '5', margin: '1', ignoreSlow: true,
+      lowAt: '3', blinkPit: true, sound: false, flashBar: true,
+      layout: 'full', opacity: 85, scale: 100,
+      planAuto: true, planShow: true,
+      scenario: 'normal',
+      help: null, supOpen: false, opOverride: false,
+      open: { items: true, calc: false, strat: true, alert: false, look: false, plan: false }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const f = s.items;
+    const pill = (sel) => 'min-height: 36px; min-width: 44px; padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ' + (sel ? 'background: #F5A524; color: #1A1204' : 'background: transparent; color: #B6BCC7');
+    const mk = (key, label, desc, opts) => ({ label: label, desc: desc, opts: opts.map((o) => ({ label: o.label, sel: s[key] === o.v, pick: () => this.setState({ [key]: o.v }), style: pill(s[key] === o.v) })) });
+    const sw = (on) => ({
+      track: 'flex: 0 0 auto; position: relative; width: 44px; height: 24px; border-radius: 999px; background: ' + (on ? '#F5A524' : '#3A404C'),
+      knob: 'position: absolute; top: 3px; left: ' + (on ? '23px' : '3px') + '; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: left .15s'
+    });
+    const swList = (defs) => defs.map((d) => { const on = !!s[d.k]; const st = sw(on); return { label: d.label, desc: d.desc, on: on, track: st.track, knob: st.knob, toggle: () => this.setState({ [d.k]: !this.state[d.k] }) }; });
+    const fmtL = (v) => v.toFixed(1).replace('.', ',') + ' L';
+    const fmt2 = (v) => v.toFixed(2).replace('.', ',');
+    const voltas = (n) => n + (n === 1 ? ' volta' : ' voltas');
+
+    /* cenário de exemplo e cálculo */
+    const sprint = s.scenario === 'sprint' || s.scenario === 'tight';
+    const totalLaps = sprint ? 30 : 90, cap = 100;
+    const lap = s.scenario === 'low' ? 59 : (sprint ? 12 : 41);
+    const lapPct = 0.4;                                    /* quanto da volta atual já foi feito */
+    const avgBy = { '3': 2.88, '5': 2.84, '10': 2.86, 'all': 2.90 };
+    const avg = avgBy[s.avgWin];
+    const lastLap = 2.91;
+    const fuel = s.scenario === 'low' ? 5.2 : (s.scenario === 'sprint' ? 60.2 : (s.scenario === 'tight' ? 51.0 : 61.4));
+    const marginLaps = parseFloat(s.margin);
+    const reserve = 0.3;                                   /* folga mínima para chegar ao pit */
+    const lapsTank = fuel / avg;
+    const lapsLeft = totalLaps - lap + (1 - lapPct);       /* voltas que faltam, contando o resto desta */
+    const need = lapsLeft * avg + marginLaps * avg - fuel; /* combustível que falta para terminar, com margem */
+    const add = Math.max(0, need);
+    const stops = add <= 0 ? 0 : Math.ceil(add / cap);
+    const needStopFuel = need > 0;
+    const mand = !!s.mandatory && !needStopFuel;          /* parada obrigatória numa corrida que daria sem parar */
+    /* janela de pit (parar ao fim da volta L): a 1ª parada mais cedo que ainda termina com o mínimo de paradas, e a mais tarde antes de secar */
+    const lapsUntilEmpty = lapsTank - (1 - lapPct);
+    const winStartRaw = Math.ceil(totalLaps - (stops * cap - marginLaps * avg) / avg);
+    const winStart = mand ? lap + 1 : Math.max(lap, winStartRaw);
+    const winEnd = mand ? totalLaps - 1 : lap + Math.floor(lapsUntilEmpty - reserve);
+    const stretch = fuel / (Math.floor(lapsTank) + 2);
+    const finishes = lapsTank >= lapsLeft;
+    const low = lapsTank <= parseFloat(s.lowAt) && !finishes;
+    const lowCol = '#FF7A7A';
+    /* itens e ajuda */
+    const itemDefs = [
+      { k: 'bar', label: 'Barra do tanque', sample: '61,4 L', desc: 'Quanto combustível tem no tanque, em litros e em porcentagem da capacidade.' },
+      { k: 'lapsTank', label: 'Voltas no tanque', sample: '21,6', desc: 'Quantas voltas dá para fazer com o combustível atual, no consumo médio.' },
+      { k: 'avg', label: 'Consumo médio', sample: '2,84 L/v', desc: 'Média de consumo por volta, calculada sobre o número de voltas escolhido em Cálculo. É a base de todos os outros números.' },
+      { k: 'last', label: 'Consumo da última volta', sample: '2,91', desc: 'Quanto você gastou na última volta, com a diferença para a média (vermelho = gastou mais, verde = menos).' },
+      { k: 'lapsRace', label: 'Voltas restantes na corrida', sample: '49,6', desc: 'Quantas voltas faltam, contando o que resta da volta atual. Em corrida por tempo, é estimado pelo seu ritmo e o do líder.' },
+      { k: 'stops', label: 'Paradas restantes', sample: '1', desc: 'Quantas paradas para combustível ainda são necessárias, considerando o tamanho do tanque. Em corridas que dão sem parar, mostra "chega sem parar".' },
+      { k: 'add', label: 'Quanto abastecer', sample: '+82,3 L', desc: 'Quanto colocar no próximo pit para terminar a corrida, já com a margem de segurança. Com mais de uma parada, indica encher o tanque.' },
+      { k: 'window', label: 'Janela de pit', sample: 'V56–61', desc: 'A primeira e a última volta em que dá para parar e ainda terminar com o número mínimo de paradas. Com várias paradas, é a janela da próxima.' },
+      { k: 'proj', label: 'Posição após o pit', sample: 'P9 (−3)', desc: 'Onde você volta se parar agora, com o tempo total da parada: pit lane + o combustível a abastecer + a troca de pneus marcada no menu de pit. É o mesmo cálculo da linha "Você após o pit" do Standings.' },
+      { k: 'target', label: 'Esticar o stint', sample: '2,61 L/v', desc: 'Consumo por volta para fazer 2 voltas a mais com o combustível atual. Ajuda a alcançar a janela de pit ou a fugir de uma parada.' },
+      { k: 'strategy', label: 'Estratégia (apoiador)', sample: 'cedo · tarde · poupar', desc: 'Recurso de apoiador. Compara parar no começo da janela, parar no fim da janela e poupar combustível até lá: quanto abastecer, tempo parado, posição estimada e quando cada opção vale a pena. Pode ficar ao lado ou abaixo do overlay.' }
+    ];
+    const itemRows = itemDefs.map((d) => {
+      const on = !!f[d.k];
+      const helpOpen = s.help === d.k;
+      return Object.assign({}, d, { on: on, helpOpen: helpOpen, helpLabel: 'O que é ' + d.label + '?',
+        toggle: () => this.setState({ items: Object.assign({}, this.state.items, { [d.k]: !this.state.items[d.k] }) }),
+        toggleHelp: () => this.setState({ help: this.state.help === d.k ? null : d.k }),
+        helpBtnStyle: 'flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: 700; font-size: 14px; ' + (helpOpen ? 'background: #F5A524; color: #1A1204; border: 1px solid #F5A524' : 'background: transparent; color: #B6BCC7; border: 1px solid #3A404C'),
+        boxStyle: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: #F5A524; border: 1px solid #F5A524' : 'border: 1.5px solid #5A6170') });
+    });
+
+    const calcRows = [
+      mk('avgWin', 'Média de consumo', 'Sobre quantas voltas a média é calculada', [{ v: '3', label: '3 voltas' }, { v: '5', label: '5 voltas' }, { v: '10', label: '10 voltas' }, { v: 'all', label: 'Corrida toda' }]),
+      mk('margin', 'Margem de segurança', 'Combustível extra somado ao "quanto abastecer"', [{ v: '0.5', label: '½ volta' }, { v: '1', label: '1 volta' }, { v: '2', label: '2 voltas' }]),
+      mk('service', 'Pneus e combustível no pit', 'Depende do carro e da série. O app confirma pelo tempo real das suas paradas', [{ v: 'seq', label: 'Um depois do outro' }, { v: 'par', label: 'Ao mesmo tempo' }])
+    ];
+    const calcSw = swList([{ k: 'mandatory', label: 'Parada obrigatória nesta série', desc: 'Para ligas e séries que exigem uma parada. O overlay sempre mostra a janela e a estratégia, mesmo quando o combustível daria. Fica salvo por série' }, { k: 'ignoreSlow', label: 'Ignorar voltas atípicas', desc: 'Voltas com pit, bandeira amarela, safety car ou incidente não entram na média' }]);
+    const alertRows = [mk('lowAt', 'Aviso de combustível baixo', 'Quando restar esta quantidade de voltas no tanque', [{ v: '2', label: '2 voltas' }, { v: '3', label: '3 voltas' }, { v: '5', label: '5 voltas' }])];
+    const alertSw = swList([
+      { k: 'flashBar', label: 'Barra em vermelho', desc: 'A barra do tanque e o número ficam vermelhos no aviso' },
+      { k: 'blinkPit', label: 'Faixa "entre no box"', desc: 'Faixa no topo do overlay na última volta possível para parar' },
+      { k: 'sound', label: 'Aviso sonoro', desc: 'Um bipe curto quando o aviso aparece' }
+    ]);
+    const lookRows = [
+      mk('layout', 'Layout', 'Completo mostra tudo; compacto é uma linha só', [{ v: 'full', label: 'Completo' }, { v: 'compact', label: 'Compacto' }]),
+      mk('scale', 'Escala', '', [{ v: 90, label: '90%' }, { v: 100, label: '100%' }, { v: 115, label: '115%' }])
+    ].concat(s.opOverride ? [mk('opacity', 'Opacidade do fundo (só este)', '', [{ v: 60, label: '60%' }, { v: 75, label: '75%' }, { v: 85, label: '85%' }, { v: 100, label: '100%' }])] : []);
+    const planSw = swList([
+      { k: 'planAuto', label: 'Salvar consumo automaticamente', desc: 'Ao fim de cada corrida, atualiza a média daquela combinação de carro e pista' },
+      { k: 'planShow', label: 'Mostrar o planejador antes da largada', desc: 'Aparece no grid e na volta de apresentação, e some quando a corrida começa' }
+    ]);
+    const savedDefs = [
+      ['Ferrari 296 GT3 · Interlagos GP', '4 corridas · última há 3 dias', '2,81 L/v', true],
+      ['Ferrari 296 GT3 · Spa-Francorchamps', '6 corridas · última há 1 semana', '3,42 L/v', false],
+      ['Porsche 911 GT3 R · Interlagos GP', '2 corridas · última há 1 mês', '2,74 L/v', false],
+      ['BMW M4 GT3 · Monza', '3 corridas · última há 2 meses', '3,05 L/v', false]
+    ];
+    const saved = savedDefs.map((x) => ({ combo: x[0], meta: x[1], cons: x[2], rowStyle: 'display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-top: 4px; border-radius: 8px; background: #12151B; border: 1px solid ' + (x[3] ? '#5A4520' : '#262B35') }));
+
+    /* blocos recolhíveis */
+    const blk = (id, count) => {
+      const open = !!s.open[id];
+      return { open: open, count: count, toggle: () => this.setState({ open: Object.assign({}, this.state.open, { [id]: !this.state.open[id] }) }), chevStyle: 'flex: 0 0 auto; transition: transform .15s; transform: rotate(' + (open ? '90deg' : '0deg') + ')' };
+    };
+    const setAll = (v) => { const o = {}; Object.keys(this.state.open).forEach((k) => { o[k] = v; }); this.setState({ open: o }); };
+    const activeItems = itemDefs.filter((d) => f[d.k]).length;
+
+    /* cenário da prévia */
+    const scenarioOpts = [{ v: 'normal', label: 'Na corrida' }, { v: 'low', label: 'Combustível baixo' }, { v: 'sprint', label: 'Sem parada' }, { v: 'tight', label: 'Sem parada, no limite' }, { v: 'pre', label: 'Antes da largada' }].map((o) => ({ label: o.label, sel: s.scenario === o.v, pick: () => this.setState({ scenario: o.v }), style: pill(s.scenario === o.v) }));
+    const scenarioDesc = s.scenario === 'sprint' ? 'Corrida de 30 voltas, volta 12: o combustível dá para chegar, então o overlay mostra quanto sobra na bandeirada.' : s.scenario === 'tight' ? 'Corrida de 30 voltas, volta 12: falta um pouco para chegar sem parar, então o overlay mostra a meta de consumo para conseguir.' : s.scenario === 'low' ? 'Volta 59, 5,2 L no tanque: é a última volta para parar, então aparecem a faixa "entre no box" e os alertas.' : (s.scenario === 'pre' ? 'Grid de largada: aparece o planejador (apoiador) com a sugestão de combustível para largar.' : 'Volta 41 de 90 (40% da volta feita), consumo estável.');
+
+    /* estatísticas visíveis */
+    const lastDiff = lastLap - avg;
+    const needSaveEarly = needStopFuel && sprint && (lapsLeft * avg - fuel) < 0.08 * lapsLeft * avg;
+    const statDefs = [
+      { k: 'lapsTank', label: 'Voltas no tanque', val: lapsTank.toFixed(1).replace('.', ','), sub: finishes ? 'dá até a bandeirada' : (low ? 'abaixo do aviso' : 'no consumo médio'), warn: low },
+      { k: 'avg', label: 'Média', val: fmt2(avg) + ' L/v', sub: 'últimas ' + (s.avgWin === 'all' ? 'todas' : s.avgWin) + ' voltas' },
+      { k: 'last', label: 'Última volta', val: fmt2(lastLap) + ' L', sub: (lastDiff >= 0 ? '+' : '−') + fmt2(Math.abs(lastDiff)) + ' vs média', subCol: lastDiff > 0 ? lowCol : '#3DD68C' },
+      { k: 'lapsRace', label: 'Voltas restantes', val: lapsLeft.toFixed(1).replace('.', ','), sub: 'até a bandeirada' },
+      { k: 'stops', label: 'Paradas', val: mand ? '1' : String(stops), sub: mand ? 'obrigatória' : (needSaveEarly ? 'ou nenhuma, poupando' : stops === 0 ? 'chega sem parar' : (stops === 1 ? 'parada restante' : 'paradas restantes')) },
+      { k: 'target', label: 'Esticar o stint', val: (avg - stretch > 0.35 || finishes) ? '—' : fmt2(stretch) + ' L/v', sub: finishes ? 'não precisa' : (avg - stretch > 0.35 ? 'fora de alcance' : '+2 voltas (−' + fmt2(avg - stretch) + ' por volta)') }
+    ];
+    const stats = statDefs.filter((d) => f[d.k]).map((d) => ({ label: d.label, val: d.val, sub: d.sub,
+      valStyle: 'font-weight: 700; font-size: 1.2em; color: ' + (d.warn && s.flashBar ? lowCol : '#E8EAEE'),
+      subStyle: 'font-family: \'Barlow\', sans-serif; font-size: 0.75em; color: ' + (d.subCol || '#9AA1AD') }));
+
+    const em = (13 * s.scale / 100).toFixed(2) + 'px';
+    const bg = 'rgba(13,15,19,' + ((s.opOverride ? s.opacity : 85) / 100) + ')';
+    const lowStyled = low && s.flashBar;
+    const overlayStyle = 'width: fit-content; font-family: \'JetBrains Mono\', monospace; font-weight: 500; font-size: ' + em + '; color: #E8EAEE; border-radius: 0.6em; overflow: hidden; background: ' + bg + '; box-shadow: 0 10px 30px rgba(0,0,0,0.35)' + (lowStyled ? '; outline: 2px solid ' + lowCol : '');
+    const pct = Math.round(fuel / cap * 100);
+    const alertActive = s.blinkPit && needStopFuel && winEnd <= lap;
+    /* corrida sem parada: dá para chegar com o combustível atual? */
+    const finishSpare = fuel - (lapsLeft * avg);              /* sobra na bandeirada, sem margem */
+    const multi = stops > 1;
+    const noStopPossible = need <= 0;
+    const needSave = !noStopPossible && sprint && (lapsLeft * avg - fuel) < 0.08 * lapsLeft * avg;
+    const targetToFinish = fuel / lapsLeft;
+    const winTxt = winEnd < winStart ? 'Pare o quanto antes: o tanque não chega à janela ideal · ' + stops + (stops === 1 ? ' parada' : ' paradas') : (multi ? 'Janela da próxima parada: V' + winStart + '–' + winEnd + ' · ' + stops + ' paradas' : '') || (winEnd === winStart ? 'Última volta possível: pare nesta volta (V' + winStart + ')' : 'Janela: voltas ' + winStart + '–' + winEnd) + ' · ' + stops + (stops === 1 ? ' parada' : ' paradas');
+
+    const compactDefs = [
+      { k: 'bar', label: 'Tanque', val: fmtL(fuel), warn: low },
+      { k: 'lapsTank', label: 'Voltas', val: lapsTank.toFixed(1).replace('.', ','), warn: low },
+      { k: 'avg', label: 'Média', val: fmt2(avg) },
+      { k: 'add', label: needStopFuel ? 'Abastecer' : 'Bandeirada', val: needStopFuel ? (multi ? 'encher' : '+' + fmtL(add)) : 'sobra ' + fmtL(Math.max(0, finishSpare)), accent: true }
+    ];
+    const compactItems = compactDefs.filter((d) => f[d.k]).map((d) => ({ label: d.label, val: d.val, valStyle: 'font-weight: 700; color: ' + (d.warn && s.flashBar ? lowCol : (d.accent ? '#FFC35C' : '#E8EAEE')) }));
+
+    /* projeção após o pit (mesmo cálculo do Standings) */
+    const myGap = 12.46, myPos = 6;
+    const rivalGaps = [0, 1.902, 5.33, 8.019, 11.204, 13.381, 19.77, 55.115];
+    const pitLane = 18, fuelRate = 4.0, tireTime = 8;
+    const nextAdd = multi ? Math.min(add, cap - Math.max(0, fuel - lapsUntilEmpty * avg)) : add;
+    const fuelTime = nextAdd / fuelRate;
+    const svc = (ft, tt) => s.service === 'par' ? Math.max(ft, tt) : ft + tt;
+    const loss = pitLane + svc(fuelTime, tireTime), lossNT = pitLane + fuelTime;
+    const posAfter = (l) => rivalGaps.filter((g) => g < myGap + l).length + 1;
+    const dTxt = (n) => 'P' + n + ' (' + (n > myPos ? '−' + (n - myPos) : (n < myPos ? '+' + (myPos - n) : '=')) + ')';
+    /* estratégia: parar cedo, parar tarde, poupar */
+    const stratOk = winEnd >= winStart && (add > 0 || mand) && !multi;
+    const stopAt = (L) => {
+      const tankAt = Math.max(0, fuel - ((1 - lapPct) + (L - lap)) * avg);
+      const addAt = Math.max(0, (totalLaps - L) * avg + marginLaps * avg - tankAt);
+      const lossAt = pitLane + svc(Math.min(addAt, cap - tankAt) / fuelRate, tireTime);
+      return { tank: tankAt, add: addAt, loss: lossAt, after: totalLaps - L };
+    };
+    const saveX = parseFloat(s.saveX);
+    const strats = [];
+    const sBox = (hl) => 'display: flex; flex-direction: column; gap: 0.15em; padding: 0.45em 0.6em; border-radius: 0.35em; background: rgba(255,255,255,0.04); border: 1px solid ' + (hl ? 'rgba(61,214,140,0.6)' : 'rgba(255,255,255,0.08)');
+    const sHead = (col) => 'font-weight: 700; font-size: 0.9em; color: ' + col;
+    if (stratOk && s.stEarly) {
+      const e = stopAt(winStart);
+      strats.push({ title: 'Parar cedo · V' + winStart, head: dTxt(posAfter(e.loss)), headStyle: sHead('#FFC35C'), boxStyle: sBox(false),
+        line: (e.add > 0 ? '+' + fmtL(Math.min(e.add, cap - e.tank)) : 'sem abastecer') + ' · ~' + Math.round(e.loss) + 's parado · stint final de ' + voltas(e.after),
+        note: 'Vale se seus pneus estão gastos ou se dá para passar alguém que ainda não parou (undercut).' });
+    }
+    if (stratOk && s.stLate) {
+      const l = stopAt(winEnd);
+      strats.push({ title: 'Parar tarde · V' + winEnd, head: dTxt(posAfter(l.loss)), headStyle: sHead('#FFC35C'), boxStyle: sBox(false),
+        line: (l.add > 0 ? '+' + fmtL(Math.min(l.add, cap - l.tank)) : 'sem abastecer') + ' · ~' + Math.round(l.loss) + 's parado · stint final de ' + voltas(l.after),
+        note: 'Mais flexível: se vier amarela ou safety car antes, a parada fica mais barata. Pneus mais novos no fim.' });
+    }
+    if (stratOk && s.stSave && !mand) {
+      const canSkip = stops === 1 && (avg - saveX) * lapsLeft <= fuel;
+      if (canSkip) {
+        const trackCost = saveX * 2.0 * lapsLeft;
+        const net = loss - trackCost;
+        strats.push({ title: 'Poupar ' + fmt2(saveX) + ' L/v', head: net > 0 ? 'compensa' : 'não compensa', headStyle: sHead(net > 0 ? '#3DD68C' : '#FF8F8F'), boxStyle: sBox(net > 0),
+          line: 'Meta ' + fmt2(avg - saveX) + ' L/v até o fim · evita a parada (−~' + Math.round(loss) + 's)',
+          note: 'Custa ~' + Math.round(trackCost) + 's na pista tirando o pé antes das frenagens. Ganho estimado: ~' + Math.round(net) + 's.' });
+      } else {
+        const lapsToStop = Math.max(1, winEnd - lap);
+        const savedL = saveX * lapsToStop;
+        const pitSaved = savedL / fuelRate;
+        const trackCost = saveX * 2.0 * lapsToStop;
+        const net = pitSaved - trackCost;
+        const extra = Math.floor(fuel / (avg - saveX)) - Math.floor(lapsTank);
+        strats.push({ title: 'Poupar ' + fmt2(saveX) + ' L/v', head: net > 0 ? 'compensa' : 'não compensa', headStyle: sHead(net > 0 ? '#3DD68C' : '#FF8F8F'), boxStyle: sBox(net > 0),
+          line: 'Meta ' + fmt2(avg - saveX) + ' L/v até a V' + winEnd + ' · ' + fmtL(savedL) + ' a menos (−' + fmt2(pitSaved) + 's no pit)',
+          note: 'Custa ~' + Math.round(trackCost) + 's na pista. Só vale para esticar o stint em +' + voltas(extra) + ' se a janela estiver apertada.' });
+      }
+    }
+    const planCons = 2.81;
+    const planNeed = totalLaps * planCons + marginLaps * planCons;
+    const planStops = Math.max(0, Math.ceil(planNeed / cap) - 1);
+    const startEven = planNeed / (planStops + 1);
+
+    return {
+      toggleSup: () => this.setState({ supOpen: !this.state.supOpen }), supOpen: s.supOpen,
+      opNotice: !s.opOverride, opOverridden: !!s.opOverride, opGlobalTxt: '85%',
+      opOverrideOn: () => this.setState({ opOverride: true }), opOverrideOff: () => this.setState({ opOverride: false }),
+      supChev: 'transition: transform .15s; transform: rotate(' + (s.supOpen ? '90deg' : '0deg') + ')',
+      openAll: () => setAll(true), closeAll: () => setAll(false),
+      bkItems: blk('items', activeItems + ' de ' + itemDefs.length + ' ativos'),
+      bkCalc: blk('calc', 'média ' + (s.avgWin === 'all' ? 'corrida' : s.avgWin + 'v') + ' · margem ' + s.margin.replace('0.5', '½') + 'v' + (s.mandatory ? ' · parada obrigatória' : '')),
+      bkAlert: blk('alert', 'aviso com ' + s.lowAt + ' voltas'),
+      bkLook: blk('look', (s.layout === 'full' ? 'Completo' : 'Compacto') + ' · ' + (s.opOverride ? s.opacity + '%' : 'opac. geral') + ' · ' + s.scale + '%'),
+      bkPlan: blk('plan', s.planShow ? 'ligado' : 'desligado'),
+      itemRows: itemRows, calcRows: calcRows, calcSw: calcSw, alertRows: alertRows, alertSw: alertSw, lookRows: lookRows, planSw: planSw, saved: saved,
+      scenarioOpts: scenarioOpts, scenarioDesc: scenarioDesc,
+      showPlanner: s.scenario === 'pre' && s.planShow,
+      layoutFull: s.layout === 'full' && s.scenario !== 'pre', layoutCompact: s.layout === 'compact' && s.scenario !== 'pre',
+      f: f, stats: stats, overlayStyle: overlayStyle,
+      lapLine: 'Volta ' + lap + ' / ' + totalLaps,
+      fuelTxt: fmtL(fuel), capTxt: cap + ' L', pctTxt: pct + '%',
+      fuelBigStyle: 'font-weight: 700; font-size: 1.7em; color: ' + (lowStyled ? lowCol : '#FFFFFF'),
+      barFillStyle: 'position: absolute; left: 0; top: 0; bottom: 0; width: ' + pct + '%; border-radius: 999px; background: ' + (lowStyled ? lowCol : '#F5A524'),
+      alertActive: alertActive,
+      alertTxt: 'ENTRE NO BOX NESTA VOLTA · ' + lapsTank.toFixed(1).replace('.', ',') + ' voltas no tanque',
+      alertStyle: 'padding: 0.45em 0.9em; background: ' + lowCol + '; color: #2B0606; font-family: \'Barlow\', sans-serif; font-weight: 700; font-size: 0.9em; letter-spacing: 0.03em',
+      showPitBox: f.add || f.window || f.proj,
+      pitHead: (needStopFuel || mand) ? 'Próximo pit' : 'Até a bandeirada',
+      innerWrap: 'display: flex; flex-direction: ' + (s.stratPos === 'side' ? 'row' : 'column') + '; align-items: stretch',
+      mainCol: 'width: 22em; flex: 0 0 auto',
+      stratColStyle: s.stratPos === 'side'
+        ? 'width: 20em; flex: 0 0 auto; display: flex; flex-direction: column; gap: 0.4em; padding: 0.6em 0.9em 0.9em; border-left: 1px solid rgba(255,255,255,0.08)'
+        : 'width: 22em; box-sizing: border-box; display: flex; flex-direction: column; gap: 0.4em; padding: 0.6em 0.9em 0.9em; border-top: 1px solid rgba(255,255,255,0.08)',
+      showStrat: !!f.strategy && strats.length > 0 && s.scenario !== 'low' && (mand || !(sprint && s.autoHideStrat) || needStopFuel), strats: strats,
+      bkStrat: blk('strat', ([s.stEarly ? 'cedo' : '', s.stLate ? 'tarde' : '', s.stSave ? 'poupar' : ''].filter(Boolean).join(' · ') || 'nenhuma') + ' · ' + (s.stratPos === 'side' ? 'ao lado' : 'abaixo')),
+      stratSw: swList([
+        { k: 'autoHideStrat', label: 'Esconder quando não precisar parar', desc: 'Some sozinha em corridas que dão sem parada. Volta se a série tiver parada obrigatória ou se o consumo subir' },
+        { k: 'stEarly', label: 'Parar cedo', desc: 'Parar na primeira volta da janela de pit' },
+        { k: 'stLate', label: 'Parar tarde', desc: 'Parar na última volta possível da janela' },
+        { k: 'stSave', label: 'Poupar combustível', desc: 'Meta de consumo menor até a parada e quanto isso custa na pista' }
+      ]),
+      stratRows: [mk('stratPos', 'Posição', 'Onde a estratégia aparece em relação ao overlay', [{ v: 'side', label: 'Ao lado' }, { v: 'below', label: 'Abaixo' }]), mk('saveX', 'Quanto poupar', 'Redução de consumo por volta usada na comparação', [{ v: '0.1', label: '0,10 L/v' }, { v: '0.15', label: '0,15 L/v' }, { v: '0.2', label: '0,20 L/v' }])],
+      showProj: !!f.proj && (mand || (!noStopPossible && !needSave)),
+      projTxt: dTxt(posAfter(loss)) + ' da classe',
+      projBreak: 'pit lane ' + pitLane + 's + ' + (nextAdd > 0 ? fmtL(nextAdd) + ' (~' + Math.round(fuelTime) + 's)' : 'sem combustível') + (s.service === 'par' ? ' com ' : ' + ') + '4 pneus (~' + tireTime + 's)' + (s.service === 'par' ? ' ao mesmo tempo' : '') + ' = ~' + Math.round(loss) + 's parado',
+      projAlt: 'Sem trocar pneus: ' + dTxt(posAfter(lossNT)) + ' · ~' + Math.round(lossNT) + 's',
+      addTxt: mand ? (noStopPossible ? 'Parada obrigatória · sem abastecer' : 'Parada obrigatória · splash de ' + fmtL(add)) : noStopPossible ? 'Sem parada necessária' : (needSave ? 'Dá para chegar poupando' : (multi ? 'Encher o tanque (+' + fmtL(nextAdd) + ')' : 'Abastecer ' + fmtL(add))),
+      windowTxt: mand ? 'Pare quando quiser até a V' + winEnd + ' · combustível já dá para chegar' + (noStopPossible ? ' (sobra ~' + fmtL(Math.max(0, finishSpare)) + ')' : '') : noStopPossible ? 'Sobra ~' + fmtL(Math.max(0, finishSpare)) + ' na bandeirada (' + (finishSpare / avg).toFixed(1).replace('.', ',') + ' volta' + (finishSpare / avg >= 2 ? 's' : '') + ' de folga)' : (needSave ? 'Meta: ' + fmt2(targetToFinish) + ' L/v até o fim (−' + fmt2(avg - targetToFinish) + ' por volta) · ou parar para um splash de ~' + fmtL(Math.max(1, add)) : winTxt),
+      compactStyle: 'display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.6em 0.8em; padding: 0.55em 0.9em; font-family: \'JetBrains Mono\', monospace; font-weight: 500; font-size: ' + em + '; color: #E8EAEE; border-radius: 0.6em; background: ' + bg + '; box-shadow: 0 10px 30px rgba(0,0,0,0.35)' + (lowStyled ? '; outline: 2px solid ' + lowCol : ''),
+      compactItems: compactItems,
+      planCardStyle: 'width: 26em; font-family: \'JetBrains Mono\', monospace; font-weight: 500; font-size: ' + em + '; color: #E8EAEE; border-radius: 0.6em; overflow: hidden; background: ' + bg + '; box-shadow: 0 10px 30px rgba(0,0,0,0.35); outline: 1px dashed rgba(245,165,36,0.6)',
+      plan: {
+        cons: fmt2(planCons) + ' L/v',
+        stops: planStops === 0 ? 'Nenhuma' : String(planStops),
+        start: fmtL(Math.min(cap, startEven)),
+        startNote: planStops === 0 ? 'dá a corrida toda, com margem de ' + s.margin.replace('0.5', '½') + ' volta' : 'divide igual entre ' + (planStops + 1) + ' stints · margem de ' + s.margin.replace('0.5', '½') + ' volta'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

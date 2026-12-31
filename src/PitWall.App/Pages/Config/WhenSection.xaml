@@ -1,0 +1,156 @@
+<!-- "Quando aparece" (docs/03 §9), igual nos 9: no Radar, a caixa Resultado e o passo 2; nos outros, só o passo 1 (Mostrar em),
+     a linha das regras automáticas e o atalho. Os passos são o componente 16 do docs/02. -->
+<UserControl x:Class="PitWall.App.Pages.Config.WhenSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:cfg="clr-namespace:PitWall.App.Pages.Config"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=cfg:OverlayConfigViewModel}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="StepTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="StepDigit" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource FontMono}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- Só no Radar: a caixa Resultado, uma frase com o que vai acontecer -->
+        <Border x:Name="ResultBox" Background="{DynamicResource Surface2}" BorderBrush="{DynamicResource Border}" BorderThickness="1"
+                CornerRadius="8" Padding="12,10" Margin="0,0,0,14"
+                Visibility="{Binding HasAppearStep, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <TextBlock Text="{ui:Tr When.Result}" Style="{StaticResource Text.SectionLabel}" FontSize="11" Margin="0" />
+                <TextBlock x:Name="ResultText" ui:Emphasis.Text="{Binding AppearStep.Result}" FontSize="15" LineHeight="21"
+                           TextWrapping="Wrap" Margin="0,3,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Passo 1 · Mostrar em, em quais sessões -->
+        <DockPanel>
+            <ToggleButton DockPanel.Dock="Right" Style="{StaticResource HelpButton}" IsChecked="{Binding ShowIn.IsHelpOpen}"
+                          ToolTip="{Binding ShowIn.Description}" AutomationProperties.Name="{Binding ShowIn.Description}" />
+            <ui:ChangedMark DockPanel.Dock="Right" Margin="8,0" On="{Binding ShowInChanged}" />
+            <Border DockPanel.Dock="Left" Style="{StaticResource StepNumber}" Margin="0,0,10,0">
+                <TextBlock Text="1" Style="{StaticResource StepDigit}" />
+            </Border>
+            <TextBlock Style="{StaticResource StepTitle}">
+                <Run Text="{ui:Tr Cfg.ShowIn}" /><Run Text=" · " FontWeight="Normal" Foreground="{DynamicResource TextMuted}" /><Run
+                    Text="{ui:Tr When.Step1Suffix}" FontWeight="Normal" Foreground="{DynamicResource TextMuted}" />
+            </TextBlock>
+        </DockPanel>
+        <TextBlock Text="{Binding ShowIn.Description}" FontSize="13" LineHeight="18" Foreground="{DynamicResource Text2}"
+                   TextWrapping="Wrap" Margin="32,6,0,0"
+                   Visibility="{Binding ShowIn.IsHelpOpen, Converter={StaticResource BoolToVisibility}}" />
+        <ItemsControl ItemsSource="{Binding ShowIn.Marks}" Focusable="False" Margin="32,8,0,0">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type cfg:ShowInMark}">
+                    <CheckBox Style="{StaticResource MarkCard}" Content="{Binding Label}" IsChecked="{Binding IsChecked}"
+                              IsEnabled="{Binding CanChange}" Margin="0,0,6,0" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{ui:Tr When.WarmupNote}" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="32,6,0,0" TextWrapping="Wrap" />
+
+        <!-- Passo 2, só no Radar · Aparecer, dentro dessas sessões -->
+        <StackPanel Margin="0,14,0,0" Visibility="{Binding HasAppearStep, Converter={StaticResource BoolToVisibility}}">
+            <DockPanel>
+                <ToggleButton x:Name="AppearHelp" DockPanel.Dock="Right" Style="{StaticResource HelpButton}" IsChecked="{Binding AppearStep.IsHelpOpen}"
+                              ToolTip="{ui:Tr Rad.Cfg.Appear.Desc}" AutomationProperties.Name="{ui:Tr Rad.Cfg.Appear.Desc}" />
+                <!-- O Aparecer e a Distância são uma linha só (a Distância fica dentro do cartão marcado; L.24) -->
+                <ui:ChangedMark DockPanel.Dock="Right" Margin="8,0" On="{Binding Changes[radar.appear]}" />
+                <Border DockPanel.Dock="Left" Style="{StaticResource StepNumber}" Margin="0,0,10,0">
+                    <TextBlock Text="2" Style="{StaticResource StepDigit}" />
+                </Border>
+                <TextBlock Style="{StaticResource StepTitle}">
+                    <Run Text="{ui:Tr Rad.Cfg.Appear}" /><Run Text=" · " FontWeight="Normal" Foreground="{DynamicResource TextMuted}" /><Run
+                        Text="{ui:Tr When.Step2Suffix}" FontWeight="Normal" Foreground="{DynamicResource TextMuted}" />
+                </TextBlock>
+            </DockPanel>
+            <TextBlock Text="{ui:Tr Rad.Cfg.Appear.Desc}" FontSize="13" LineHeight="18" Foreground="{DynamicResource Text2}"
+                       TextWrapping="Wrap" Margin="32,6,0,0"
+                       Visibility="{Binding IsChecked, ElementName=AppearHelp, Converter={StaticResource BoolToVisibility}}" />
+            <ItemsControl ItemsSource="{Binding AppearStep.Cards}" Focusable="False" Margin="32,8,0,0"
+                          AutomationProperties.Name="{ui:Tr Rad.Cfg.Appear}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type cfg:AppearCard}">
+                        <Border x:Name="Card" CornerRadius="8" BorderThickness="1" Margin="0,0,0,6"
+                                BorderBrush="{DynamicResource Border}" Background="{DynamicResource Surface1}">
+                            <StackPanel>
+                                <RadioButton Style="{StaticResource RadioOption}" Content="{Binding Label}"
+                                             ui:Ui.Description="{Binding Description}" IsChecked="{Binding IsSelected}"
+                                             GroupName="RadarAppear" />
+                                <!-- A Distância, dentro do cartão "Com carro chegando" marcado -->
+                                <DockPanel x:Name="DistanceRow" Visibility="Collapsed" Margin="38,0,12,10">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding DataContext.AppearStep.Meters, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                               FontFamily="{StaticResource FontMono}" FontSize="12" Foreground="{DynamicResource Text2}"
+                                               VerticalAlignment="Center" Margin="10,0,0,0" />
+                                    <ItemsControl DockPanel.Dock="Right" Style="{StaticResource Pills}"
+                                                  ItemsSource="{Binding DataContext.AppearStep.Distance, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                  AutomationProperties.Name="{ui:Tr Rad.Cfg.Distance}" />
+                                    <TextBlock Text="{ui:Tr Rad.Cfg.Distance}" FontSize="13" VerticalAlignment="Center" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource AppAccBd2}" />
+                                <Setter TargetName="Card" Property="Background" Value="{DynamicResource AppAccBg}" />
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected}" Value="True" />
+                                    <Condition Binding="{Binding IsApproaching}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter TargetName="DistanceRow" Property="Visibility" Value="Visible" />
+                            </MultiDataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <!-- As regras automáticas valem por cima (vão para a tela Overlays) -->
+        <Border Background="{DynamicResource Surface1}" BorderBrush="{DynamicResource BorderSoft}" BorderThickness="1"
+                CornerRadius="8" Padding="12,10" Margin="0,14,0,0">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="{ui:Tr When.SeeRules}"
+                        Command="{Binding SeeRulesCommand}" VerticalAlignment="Top" Margin="10,0,0,0" />
+                <TextBlock Text="{ui:Tr When.AutoRules}" FontSize="13" LineHeight="18" Foreground="{DynamicResource Text2}" TextWrapping="Wrap" />
+            </DockPanel>
+        </Border>
+
+        <!-- Atalho para ligar e desligar: clique para regravar -->
+        <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,14,0,0">
+            <StackPanel>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource KeyChip}" Content="{Binding Hotkey}"
+                            Command="{Binding RecordHotkeyCommand}" AutomationProperties.Name="{Binding HotkeyName}" />
+                    <TextBlock Text="{ui:Tr When.HotkeyToggle}" FontSize="15" VerticalAlignment="Center" TextWrapping="Wrap" />
+                </DockPanel>
+                <TextBlock Text="{Binding HotkeyHint}" FontSize="12" Foreground="{DynamicResource AppAccText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Visibility="{Binding IsRecordingHotkey, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

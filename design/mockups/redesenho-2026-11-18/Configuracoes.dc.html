@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font:inherit}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+</helmet>
+<div style="width: 1440px; height: 810px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #0D0F13; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 14px; line-height: 1.35">
+
+  <header style="flex: 0 0 56px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: #12151B; border-bottom: 1px solid #2A2F3A">
+    <div style="display: flex; align-items: center; gap: 9px">
+      <span style="width: 28px; height: 28px; border-radius: 7px; background: #FF6A2B; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B0E04" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14"></path><path d="M5 12h9"></path><path d="M5 17h12"></path></svg>
+      </span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em">PITWALL<span style="color: #FF6A2B">HUD</span></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; background: #16241D; border: 1px solid #1F5A3B; font-size: 13px; color: #3DD68C; font-weight: 600">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span>
+      <span>Jogo conectado · 60 Hz</span>
+    </div>
+    <span style="font-size: 13px; color: #9AA1AD">Interlagos GP · Corrida · 15 pilotos</span>
+    <div style="flex: 1 1 auto"></div>
+    <button type="button" aria-haspopup="menu" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; cursor: pointer">
+      <span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Perfil</span>
+      <span style="font-weight: 600">GT3 Sprint</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <button type="button" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #343A46; background: transparent; color: #E8EAEE; font-weight: 600; cursor: pointer">Versão gratuita · Apoiar</button>
+    <button type="button" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: 8px; border: 0; background: #FF6A2B; color: #2B0E04; font-weight: 600; cursor: pointer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B0E04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 12h18"></path><path d="M9 6l3-3 3 3"></path><path d="M9 18l3 3 3-3"></path><path d="M6 9l-3 3 3 3"></path><path d="M18 9l3 3-3 3"></path></svg>
+      <span>Modo edição</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500">Ctrl+Shift+E</span>
+    </button>
+  </header>
+
+  <div style="flex: 1 1 auto; display: flex; min-height: 0">
+
+    <nav aria-label="Principal" style="flex: 0 0 208px; box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 12px 12px; background: #12151B; border-right: 1px solid #2A2F3A">
+      <button type="button" style="display: flex; align-items: center; gap: 12px; height: 36px; margin-top: 2px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #C9CED6; font-size: 15px; text-align: left; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Overlays</span></button>
+      <button type="button" aria-expanded="false" style="display: flex; align-items: center; gap: 12px; height: 36px; margin-top: 2px; padding: 0 8px 0 10px; border: 0; border-radius: 8px; background: transparent; color: #9AA1AD; font-size: 15px; text-align: left; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"></path><path d="M4 20h16"></path><path d="M8 15l4-5 3 3 4-6"></path></svg><span style="flex: 1 1 auto">Análise</span><span style="font-size: 11px; color: #6F7684; white-space: nowrap">em breve</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      <div style="flex: 1 1 auto"></div>
+      <span style="display: block; height: 1px; margin: 0 10px 8px; background: #222731"></span>
+      <button type="button" style="display: flex; align-items: center; gap: 12px; height: 36px; margin-top: 2px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #C9CED6; font-size: 15px; text-align: left; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9"></path><path d="M16 7l3 3"></path></svg><span>Ativação</span></button>
+      <button type="button" style="display: flex; align-items: center; gap: 12px; height: 36px; margin-top: 2px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #C9CED6; font-size: 15px; text-align: left; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg><span>Backup</span></button>
+      <button type="button" aria-current="page" style="display: flex; align-items: center; gap: 12px; height: 36px; margin-top: 2px; padding: 0 10px; border: 0; border-radius: 8px; background: #1F2430; color: #E8EAEE; font-weight: 600; font-size: 15px; text-align: left; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10"></path><path d="M18 6h2"></path><circle cx="16" cy="6" r="2"></circle><path d="M4 12h2"></path><path d="M10 12h10"></path><circle cx="8" cy="12" r="2"></circle><path d="M4 18h10"></path><path d="M18 18h2"></path><circle cx="16" cy="18" r="2"></circle></svg><span>Configurações</span></button>
+      <button type="button" style="display: flex; align-items: center; gap: 12px; height: 36px; margin-top: 2px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #C9CED6; font-size: 15px; text-align: left; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"></path><path d="M12 17h.01"></path></svg><span>Ajuda</span></button>
+      <button type="button" style="display: flex; align-items: center; gap: 12px; height: 36px; margin-top: 2px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #C9CED6; font-size: 15px; text-align: left; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7h.01"></path></svg><span>Sobre</span></button>
+      <span style="display: block; margin-top: 10px; padding: 0 10px; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 11px; color: #6F7684">CPU 0,4% · RAM 38 MB</span>
+    </nav>
+
+    <main style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+
+      <div style="flex: 0 0 68px; box-sizing: border-box; padding: 16px 24px 0; border-bottom: 1px solid #2A2F3A">
+        <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 32px">Configurações</h1>
+        <p style="margin: 2px 0 0; font-size: 13px; color: #9AA1AD">Valem para o app inteiro, em todos os perfis</p>
+      </div>
+
+      <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+        <nav aria-label="Seções das configurações" style="flex: 0 0 252px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; background: #12151B; border-right: 1px solid #2A2F3A">
+          <span style="padding: 2px 8px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9AA1AD">Seções</span>
+          <sc-for list="{{sections}}" as="s" hint-placeholder-count="8">
+            <button type="button" aria-current="{{s.current}}" style="{{s.style}}">
+              <span style="{{s.titleStyle}}">{{s.title}}</span>
+              <span style="display: block; margin-top: 1px; font-size: 12px; line-height: 15px; color: #9AA1AD">{{s.sum}}</span>
+            </button>
+          </sc-for>
+        </nav>
+
+        <section aria-label="Tela dos overlays" style="flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 18px 28px; display: flex; flex-direction: column">
+
+          <div style="display: flex; align-items: center; gap: 10px">
+            <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px">Tela dos overlays</h2>
+            <div style="flex: 1 1 auto"></div>
+            <button type="button" aria-expanded="false" aria-label="O que é a Tela dos overlays?" style="width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid #3A404C; background: transparent; color: #C9CED6; font-size: 13px; font-weight: 600; cursor: pointer">?</button>
+          </div>
+          <p style="margin: 4px 0 0; max-width: 760px; font-size: 14px; line-height: 20px; color: #C9CED6">Em qual tela os overlays nascem: num perfil novo, no "Restaurar padrões" e nos pacotes da introdução. Os que já têm lugar ficam onde estão.</p>
+
+          <div style="margin-top: 14px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #16241D; border: 1px solid #1F5A3B">
+            <span style="flex: 0 0 10px; height: 10px; border-radius: 50%; background: #3DD68C"></span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #3DD68C">Agora</span>
+            <span style="font-size: 15px">O jogo está na <strong style="font-weight: 600">Tela 2</strong>: os overlays nascem nela.</span>
+            <div style="flex: 1 1 auto"></div>
+            <span style="font-size: 13px; color: #C9CED6">Escala inicial <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #E8EAEE">115%</span> · a tela tem <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #E8EAEE">1440</span> px de altura</span>
+          </div>
+
+          <div style="margin-top: 16px; display: flex; gap: 24px">
+
+            <div role="radiogroup" aria-label="Tela dos overlays" style="flex: 1 1 0; display: flex; flex-direction: column; gap: 8px">
+              <label style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 14px; border-radius: 12px; border: 1px solid #FF6A2B; background: #261916; cursor: pointer">
+                <input type="radio" name="screen" checked="checked" style="width: 16px; height: 16px; margin: 0; accent-color: #FF6A2B" />
+                <span style="flex: 1 1 auto">
+                  <span style="display: block; font-size: 15px; font-weight: 600">Na tela do jogo</span>
+                  <span style="display: block; font-size: 13px; color: #C9CED6">O app acha a tela quando o jogo abre. Com o jogo fechado, vale a principal (Tela 1).</span>
+                </span>
+                <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: #262B35; color: #C9CED6">Padrão</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #2A2F3A; background: #161920; cursor: pointer">
+                <input type="radio" name="screen" style="width: 16px; height: 16px; margin: 0; accent-color: #FF6A2B" />
+                <span style="font-size: 15px; font-weight: 600">Tela 1</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #C9CED6">2560×1440</span>
+                <span style="font-size: 13px; color: #9AA1AD">principal</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #2A2F3A; background: #161920; cursor: pointer">
+                <input type="radio" name="screen" style="width: 16px; height: 16px; margin: 0; accent-color: #FF6A2B" />
+                <span style="font-size: 15px; font-weight: 600">Tela 2</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #C9CED6">5120×1440</span>
+                <span style="flex: 1 1 auto"></span>
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #3DD68C"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span>o jogo está aqui</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #2A2F3A; background: #161920; cursor: pointer">
+                <input type="radio" name="screen" style="width: 16px; height: 16px; margin: 0; accent-color: #FF6A2B" />
+                <span style="font-size: 15px; font-weight: 600">Tela 3</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #C9CED6">1920×1080</span>
+              </label>
+            </div>
+
+            <div style="flex: 0 0 458px; box-sizing: border-box; padding: 16px 24px 12px; border-radius: 12px; background: #0F1116; border: 1px solid #2A2F3A">
+              <div role="group" aria-label="Disposição das telas" style="position: relative; width: 410px; height: 230px">
+                <button type="button" aria-label="Escolher a Tela 1, 2560×1440, principal" style="position: absolute; left: 27px; top: 0; width: 205px; height: 115px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 6px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; cursor: pointer">
+                  <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; line-height: 24px">1</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: #C9CED6">2560×1440 · principal</span>
+                </button>
+                <button type="button" aria-label="Escolher a Tela 3, 1920×1080" style="position: absolute; left: 232px; top: 29px; width: 154px; height: 86px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 6px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; cursor: pointer">
+                  <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; line-height: 24px">3</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: #C9CED6">1920×1080</span>
+                </button>
+                <button type="button" aria-label="Escolher a Tela 2, 5120×1440, onde o jogo está e os overlays nascem" style="position: absolute; left: 0; top: 115px; width: 410px; height: 115px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 6px; border: 2px solid #FF6A2B; background: #261916; color: #E8EAEE; cursor: pointer">
+                  <span style="display: flex; align-items: center; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; line-height: 24px; color: #FF8A57">2</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span></span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: #C9CED6">5120×1440</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #FF8A57">os overlays nascem aqui</span>
+                </button>
+              </div>
+              <div style="margin-top: 10px; display: flex; align-items: center; gap: 16px; font-size: 12px; color: #9AA1AD">
+                <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; box-sizing: border-box; border-radius: 3px; border: 2px solid #FF6A2B; background: #261916"></span>tela que vale agora</span>
+                <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span>tela do jogo</span>
+                <span style="flex: 1 1 auto"></span>
+                <span>Clique numa tela para escolher</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #222731; display: flex; align-items: center; gap: 20px">
+            <div style="flex: 1 1 auto">
+              <h3 style="margin: 0; font-size: 15px; font-weight: 600">Trazer todos para esta tela</h3>
+              <p style="margin: 3px 0 0; max-width: 640px; font-size: 13px; line-height: 18px; color: #C9CED6">Leva os overlays do perfil para a Tela 2. Cada um fica à mesma distância da borda mais perto, e os do meio continuam no meio. Antes, o app grava um backup dos perfis.</p>
+            </div>
+            <button type="button" style="flex: 0 0 auto; height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">Trazer todos para a Tela 2</button>
+          </div>
+
+          <div style="flex: 1 1 auto"></div>
+          <p style="margin: 0; font-size: 13px; color: #9AA1AD">A Tela 1 é a principal do Windows; as outras são numeradas da esquerda para a direita.</p>
+
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":810}}'>
+class Component extends DCLogic {
+renderVals() {
+  var SECTIONS = [
+    ['Aparência do app', 'Escuro · Laranja · 1440×810', false],
+    ['Tela dos overlays', 'Na tela do jogo · agora na Tela 2', true],
+    ['Inicialização e bandeja', '1 de 4 ligados', false],
+    ['Idioma e região', 'Automático · Português', false],
+    ['Unidades', '°C · km/h · L', false],
+    ['Desempenho', '10 Hz · GPU ligada', false],
+    ['Notificações', '2 de 3 ligadas', false],
+    ['Dados do app', 'Documentos\\PitWallHUD', false]
+  ];
+  var sections = SECTIONS.map(function (d) {
+    var sel = d[2];
+    return {
+      title: d[0], sum: d[1], current: sel ? 'true' : 'false',
+      style: 'display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; text-align: left; cursor: pointer; border: 1px solid ' + (sel ? '#343A46' : 'transparent') + '; background: ' + (sel ? '#1F2430' : 'transparent'),
+      titleStyle: 'display: block; font-size: 15px; line-height: 19px; font-weight: 600; color: ' + (sel ? '#FF8A57' : '#E8EAEE')
+    };
+  });
+  return { sections: sections };
+}
+}
+</script>
+</body>
+</html>

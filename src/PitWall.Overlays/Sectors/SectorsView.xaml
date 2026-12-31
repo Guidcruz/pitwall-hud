@@ -1,0 +1,75 @@
+<!-- Setores (docs/04 §9). Base de 13 px; a escala vem da janela do overlay. -->
+<UserControl x:Class="PitWall.Overlays.Sectors.SectorsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:PitWall.Overlays.Sectors"
+             xmlns:ui="urn:pitwall-ui"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=local:SectorsViewModel}"
+             FontSize="12.35" Foreground="#E8EAEE" FontFamily="{DynamicResource FontMono}" FontWeight="Medium"
+             TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+        <Style x:Key="Ui" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource FontUi}" />
+        </Style>
+        <ItemsPanelTemplate x:Key="Row">
+            <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+        <DataTemplate x:Key="Cell" DataType="{x:Type local:SectorCellItem}">
+            <Border Width="62" Height="20.8" Margin="2.6,0,0,0" CornerRadius="3.25" Background="{Binding Background}">
+                <TextBlock Text="{Binding Text}" Foreground="{Binding Foreground}" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Margin="10.4,8.45,10.4,9.1">
+        <!-- Título (o padrão dos overlays, PAD-GER-1) e aviso de terços (pista sem setores informados pelo jogo) -->
+        <DockPanel Margin="0,0,0,5.2" LastChildFill="False">
+            <TextBlock Text="{ui:Tr Sec.Title}" FontFamily="{DynamicResource FontDisplay}" FontSize="14.3" FontWeight="Bold" />
+            <TextBlock DockPanel.Dock="Right" Text="{Binding Note}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#9AA1AD"
+                       VerticalAlignment="Center" Visibility="{Binding HasNote, Converter={StaticResource Visible}}" />
+        </DockPanel>
+
+        <!-- Cabeçalho: S1…Sn e Volta -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,2.6">
+            <Border Width="52" />
+            <ItemsControl ItemsSource="{Binding Headers}" ItemsPanel="{StaticResource Row}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:SectorHeaderItem}">
+                        <TextBlock Text="{Binding Text}" Width="62" Margin="2.6,0,0,0" TextAlignment="Center" FontSize="10.4"
+                                   Foreground="#9AA1AD" Style="{StaticResource Ui}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{ui:Tr Sec.Lap}" Width="74" Margin="7.8,0,0,0" TextAlignment="Center" FontSize="10.4" Foreground="#9AA1AD"
+                       Style="{StaticResource Ui}" Visibility="{Binding ShowLap, Converter={StaticResource Visible}}" />
+        </StackPanel>
+
+        <!-- Linhas -->
+        <ItemsControl ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type local:SectorsRowItem}">
+                    <StackPanel Orientation="Horizontal" Margin="0,2.6,0,0">
+                        <TextBlock Text="{Binding Label}" Width="52" VerticalAlignment="Center" FontSize="10.4" Foreground="#9AA1AD"
+                                   Style="{StaticResource Ui}" TextTrimming="CharacterEllipsis" />
+                        <ItemsControl ItemsSource="{Binding Cells}" ItemsPanel="{StaticResource Row}" ItemTemplate="{StaticResource Cell}" />
+                        <Border Width="74" Height="20.8" Margin="7.8,0,0,0" CornerRadius="3.25" Background="#0FFFFFFF"
+                                Visibility="{Binding DataContext.ShowLap, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource Visible}}">
+                            <TextBlock Text="{Binding Lap.Text}" Foreground="{Binding Lap.Foreground}" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Volta ideal -->
+        <TextBlock Text="{Binding IdealText}" Margin="0,6.5,0,0" FontSize="11.7" Foreground="#C9CED6" Style="{StaticResource Ui}"
+                   Visibility="{Binding ShowIdeal, Converter={StaticResource Visible}}" />
+    </StackPanel>
+</UserControl>

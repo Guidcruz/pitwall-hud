@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Memória compartilhada e evento nomeado do Windows. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PitWall.Core\PitWall.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PitWall.Connectors.IRacing.Tests" />
+    <!-- Ferramenta de desenvolvimento que imita a memória do jogo (tools/SdkSimulator). -->
+    <InternalsVisibleTo Include="SdkSimulator" />
+  </ItemGroup>
+
+</Project>

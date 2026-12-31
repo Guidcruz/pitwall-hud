@@ -1,0 +1,42 @@
+name: Reportar problema / Report a problem
+description: Algo não funciona como deveria. / Something doesn't work as it should.
+title: "[Problema] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar! Pode escrever em português, inglês ou espanhol. Não coloque senhas, e-mails nem dados pessoais.
+        Thanks for letting us know! You can write in Portuguese, English or Spanish. Please don't paste passwords, e-mails or personal data.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do app / App version
+      description: "Em Sobre, no menu do app. / In About, in the app menu."
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Versão do Windows / Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para repetir / Steps to reproduce
+      description: "O que você fez, o que esperava e o que aconteceu. / What you did, what you expected and what happened."
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Relatório de diagnóstico (opcional) / Diagnostic report (optional)
+      description: |
+        Se quiser, na Ajuda do app use "Gerar relatório de diagnóstico" e arraste o arquivo .zip para cá. Ele leva a versão do app, as configurações e o log das últimas sessões, sem o seu nome nem a pasta do seu usuário.
+        If you want, in the app's Help use "Create diagnostic report" and drag the .zip file here. It has the app version, settings and the log of the last sessions, without your name or your user folder.

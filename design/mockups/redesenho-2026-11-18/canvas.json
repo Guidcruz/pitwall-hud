@@ -1,0 +1,39 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-17T12:00:00Z" },
+  "title": "PitWall HUD · telas de configurar",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 810, "title": "A · Overlays (no lançamento)" },
+    "Navegacao-Futura.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 810, "title": "A · Navegação futura (exemplo: Histórico de voltas)" },
+    "Config-Standings.dc.html": { "x": 0, "y": 1190, "w": 1440, "h": 810, "title": "B · Configurar Standings (Colunas)" },
+    "Config-Radar.dc.html": { "x": 1520, "y": 1190, "w": 1440, "h": 810, "title": "B · Configurar Radar (Quando aparece)" },
+    "Config-Mapa.dc.html": { "x": 3040, "y": 1190, "w": 1440, "h": 810, "title": "B · Configurar Mapa (só a visão escolhida)" },
+    "Configuracoes.dc.html": { "x": 0, "y": 2380, "w": 1440, "h": 810, "title": "C · Configurações (Tela dos overlays)" },
+    "Intro-Passo4.dc.html": { "x": 1520, "y": 2380, "w": 1440, "h": 810, "title": "C · Introdução, passo 4 (sem rolagem)" }
+  },
+  "order": [
+    "Main.dc.html",
+    "Navegacao-Futura.dc.html",
+    "Config-Standings.dc.html",
+    "Config-Radar.dc.html",
+    "Config-Mapa.dc.html",
+    "Configuracoes.dc.html",
+    "Intro-Passo4.dc.html"
+  ],
+  "notes": {
+    "title-a": { "x": 0, "y": -260, "text": "A · Moldura", "kind": "title1", "maxW": 2960 },
+    "title-b": { "x": 0, "y": 930, "text": "B · Telas de configurar cada overlay", "kind": "title1", "maxW": 4480 },
+    "title-c": { "x": 0, "y": 2120, "text": "C · Páginas e introdução", "kind": "title1", "maxW": 2960 },
+    "postit-a1": { "x": 3040, "y": 0, "w": 320, "text": "Os 9 cartões cabem sem rolagem. O \"Mostrar em\" ganhou uma linha inteira no cartão, e o Radar diz também o modo (\"com carro chegando\")." },
+    "postit-a2": { "x": 3040, "y": 240, "w": 320, "text": "Navegação enxuta: Overlays e Análise em cima. A Análise recolhe e abre com a seta; na tela Overlays está recolhida, na navegação futura, aberta (\"em breve\" até a primeira opção chegar); Ativação, Backup, Configurações, Ajuda e Sobre embaixo. Sem a página Perfis: criar, duplicar e renomear ficam no menu do seletor de perfil, na barra de cima." },
+    "postit-a3": { "x": 3040, "y": 480, "w": 320, "text": "A segunda tela é só um exemplo de como um grupo fica quando o primeiro item chega. Telemetria e histórico ficam gravados neste PC, nunca na internet." },
+    "postit-b1": { "x": 4560, "y": 1190, "w": 320, "text": "Mesmo esqueleto nos 9: trilho de seções com o resumo de cada uma, uma seção aberta por vez, prévia sempre à direita. Sem abas e sem \"Abrir tudo / Fechar tudo\"." },
+    "postit-b2": { "x": 4560, "y": 1430, "w": 320, "text": "\"Quando aparece\" é igual nos 9. No Radar são dois passos em ordem (sessões, depois o Aparecer) e uma frase que diz o resultado." },
+    "postit-b3": { "x": 4560, "y": 1670, "w": 320, "text": "No Mapa só aparecem as opções da visão escolhida. As da outra visão ficam guardadas e a tela diz quais são." },
+    "postit-c1": { "x": 3040, "y": 2380, "w": 320, "text": "Configurações usa o mesmo trilho de seções com resumo. Na Tela dos overlays, a frase \"Agora\" vem primeiro e a miniatura é grande e clicável." },
+    "postit-c2": { "x": 3040, "y": 2620, "w": 320, "text": "A introdução continua a 1100×720. O passo 4 cabe sem rolagem, com folga para os textos em inglês e espanhol." }
+  },
+  "designSystems": []
+}

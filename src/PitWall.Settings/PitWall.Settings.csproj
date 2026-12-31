@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PitWall.Core\PitWall.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- O teste confere que só um mapa oficial fica guardado (OfficialTrackMaps.CachedLines). -->
+    <InternalsVisibleTo Include="PitWall.Settings.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Mapas oficiais das pistas (tools/track-maps): aparecem antes da primeira volta. -->
+    <EmbeddedResource Include="Resources\official-track-maps.json.gz" LogicalName="official-track-maps.json.gz" />
+  </ItemGroup>
+
+</Project>

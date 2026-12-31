@@ -1,0 +1,123 @@
+<!-- Gerado por tools/gen-theme.py a partir de design/tokens.json. Não editar à mão. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Status -->
+    <Color x:Key="SuccessColor">#3DD68C</Color>
+    <SolidColorBrush x:Key="Success" Color="#3DD68C" />
+    <Color x:Key="SuccessBgColor">#16241D</Color>
+    <SolidColorBrush x:Key="SuccessBg" Color="#16241D" />
+    <Color x:Key="SuccessBdColor">#1F5A3B</Color>
+    <SolidColorBrush x:Key="SuccessBd" Color="#1F5A3B" />
+    <Color x:Key="DangerColor">#FF7A7A</Color>
+    <SolidColorBrush x:Key="Danger" Color="#FF7A7A" />
+    <Color x:Key="DangerStrongColor">#FF6B6B</Color>
+    <SolidColorBrush x:Key="DangerStrong" Color="#FF6B6B" />
+    <Color x:Key="DangerOnColor">#2B0606</Color>
+    <SolidColorBrush x:Key="DangerOn" Color="#2B0606" />
+    <Color x:Key="InfoColor">#7FBDFF</Color>
+    <SolidColorBrush x:Key="Info" Color="#7FBDFF" />
+    <Color x:Key="WarningColor">#E8C547</Color>
+    <SolidColorBrush x:Key="Warning" Color="#E8C547" />
+    <Color x:Key="NeutralChipBgColor">#262B35</Color>
+    <SolidColorBrush x:Key="NeutralChipBg" Color="#262B35" />
+
+    <!-- Amostras das cores de destaque (bolinhas em Configurações › Aparência) -->
+    <Color x:Key="AccentSwatchAmberColor">#FF6A2B</Color>
+    <SolidColorBrush x:Key="AccentSwatchAmber" Color="#FF6A2B" />
+    <Color x:Key="AccentSwatchBlueColor">#4DA3FF</Color>
+    <SolidColorBrush x:Key="AccentSwatchBlue" Color="#4DA3FF" />
+    <Color x:Key="AccentSwatchGreenColor">#3DD68C</Color>
+    <SolidColorBrush x:Key="AccentSwatchGreen" Color="#3DD68C" />
+    <Color x:Key="AccentSwatchPinkColor">#FF5C8A</Color>
+    <SolidColorBrush x:Key="AccentSwatchPink" Color="#FF5C8A" />
+    <Color x:Key="AccentSwatchVioletColor">#B58CFF</Color>
+    <SolidColorBrush x:Key="AccentSwatchViolet" Color="#B58CFF" />
+
+    <!-- Corrida -->
+    <Color x:Key="RaceFastestLapColor">#C79BFF</Color>
+    <SolidColorBrush x:Key="RaceFastestLap" Color="#C79BFF" />
+    <Color x:Key="RacePersonalBestColor">#3DD68C</Color>
+    <SolidColorBrush x:Key="RacePersonalBest" Color="#3DD68C" />
+    <Color x:Key="RaceGainColor">#3DD68C</Color>
+    <SolidColorBrush x:Key="RaceGain" Color="#3DD68C" />
+    <Color x:Key="RaceLossColor">#FF7A7A</Color>
+    <SolidColorBrush x:Key="RaceLoss" Color="#FF7A7A" />
+    <Color x:Key="RaceNeutralColor">#9AA1AD</Color>
+    <SolidColorBrush x:Key="RaceNeutral" Color="#9AA1AD" />
+    <Color x:Key="RaceLapAheadColor">#FF8F8F</Color>
+    <SolidColorBrush x:Key="RaceLapAhead" Color="#FF8F8F" />
+    <Color x:Key="RaceLapBehindColor">#8FC4FF</Color>
+    <SolidColorBrush x:Key="RaceLapBehind" Color="#8FC4FF" />
+    <Color x:Key="RaceThrottleColor">#3DD68C</Color>
+    <SolidColorBrush x:Key="RaceThrottle" Color="#3DD68C" />
+    <Color x:Key="RaceBrakeColor">#FF6B6B</Color>
+    <SolidColorBrush x:Key="RaceBrake" Color="#FF6B6B" />
+    <Color x:Key="RaceClutchColor">#4DA3FF</Color>
+    <SolidColorBrush x:Key="RaceClutch" Color="#4DA3FF" />
+    <Color x:Key="RaceStatusOffColor">#F5A524</Color>
+    <SolidColorBrush x:Key="RaceStatusOff" Color="#F5A524" />
+    <Color x:Key="RaceStatusTowColor">#5A6170</Color>
+    <SolidColorBrush x:Key="RaceStatusTow" Color="#5A6170" />
+    <Color x:Key="RaceStatusDcColor">#2C323D</Color>
+    <SolidColorBrush x:Key="RaceStatusDc" Color="#2C323D" />
+    <Color x:Key="RaceMeatballColor">#FF8A1F</Color>
+    <SolidColorBrush x:Key="RaceMeatball" Color="#FF8A1F" />
+    <Color x:Key="RaceRadarOneSideColor">#BFF5A524</Color>
+    <SolidColorBrush x:Key="RaceRadarOneSide" Color="#BFF5A524" />
+    <Color x:Key="RaceRadarBothSidesColor">#D9FF6B6B</Color>
+    <SolidColorBrush x:Key="RaceRadarBothSides" Color="#D9FF6B6B" />
+    <Color x:Key="RaceClass1BgColor">#E8C547</Color>
+    <SolidColorBrush x:Key="RaceClass1Bg" Color="#E8C547" />
+    <Color x:Key="RaceClass1FgColor">#241C02</Color>
+    <SolidColorBrush x:Key="RaceClass1Fg" Color="#241C02" />
+    <Color x:Key="RaceClass2BgColor">#4DA3FF</Color>
+    <SolidColorBrush x:Key="RaceClass2Bg" Color="#4DA3FF" />
+    <Color x:Key="RaceClass2FgColor">#04172B</Color>
+    <SolidColorBrush x:Key="RaceClass2Fg" Color="#04172B" />
+    <Color x:Key="RaceClass3BgColor">#FF5C8A</Color>
+    <SolidColorBrush x:Key="RaceClass3Bg" Color="#FF5C8A" />
+    <Color x:Key="RaceClass3FgColor">#2B0612</Color>
+    <SolidColorBrush x:Key="RaceClass3Fg" Color="#2B0612" />
+    <Color x:Key="RaceClass4BgColor">#3DD68C</Color>
+    <SolidColorBrush x:Key="RaceClass4Bg" Color="#3DD68C" />
+    <Color x:Key="RaceClass4FgColor">#06210E</Color>
+    <SolidColorBrush x:Key="RaceClass4Fg" Color="#06210E" />
+    <Color x:Key="LicenseRBgColor">#E5484D</Color>
+    <SolidColorBrush x:Key="LicenseRBg" Color="#E5484D" />
+    <Color x:Key="LicenseRFgColor">#FFFFFF</Color>
+    <SolidColorBrush x:Key="LicenseRFg" Color="#FFFFFF" />
+    <Color x:Key="LicenseDBgColor">#F28B2B</Color>
+    <SolidColorBrush x:Key="LicenseDBg" Color="#F28B2B" />
+    <Color x:Key="LicenseDFgColor">#2A1300</Color>
+    <SolidColorBrush x:Key="LicenseDFg" Color="#2A1300" />
+    <Color x:Key="LicenseCBgColor">#E8C547</Color>
+    <SolidColorBrush x:Key="LicenseCBg" Color="#E8C547" />
+    <Color x:Key="LicenseCFgColor">#241C02</Color>
+    <SolidColorBrush x:Key="LicenseCFg" Color="#241C02" />
+    <Color x:Key="LicenseCTextColor">#E8C547</Color>
+    <SolidColorBrush x:Key="LicenseCText" Color="#E8C547" />
+    <Color x:Key="LicenseBBgColor">#2BB34A</Color>
+    <SolidColorBrush x:Key="LicenseBBg" Color="#2BB34A" />
+    <Color x:Key="LicenseBFgColor">#06210E</Color>
+    <SolidColorBrush x:Key="LicenseBFg" Color="#06210E" />
+    <Color x:Key="LicenseBTextColor">#5AD67A</Color>
+    <SolidColorBrush x:Key="LicenseBText" Color="#5AD67A" />
+    <Color x:Key="LicenseABgColor">#2B6BE0</Color>
+    <SolidColorBrush x:Key="LicenseABg" Color="#2B6BE0" />
+    <Color x:Key="LicenseAFgColor">#FFFFFF</Color>
+    <SolidColorBrush x:Key="LicenseAFg" Color="#FFFFFF" />
+    <Color x:Key="LicenseATextColor">#7FAEFF</Color>
+    <SolidColorBrush x:Key="LicenseAText" Color="#7FAEFF" />
+    <Color x:Key="LicenseProBgColor">#1A1A1A</Color>
+    <SolidColorBrush x:Key="LicenseProBg" Color="#1A1A1A" />
+    <Color x:Key="LicenseProFgColor">#FFFFFF</Color>
+    <SolidColorBrush x:Key="LicenseProFg" Color="#FFFFFF" />
+    <Color x:Key="LicenseProBorderColor">#9AA1AD</Color>
+    <SolidColorBrush x:Key="LicenseProBorder" Color="#9AA1AD" />
+    <Color x:Key="RaceFasterClassBannerBgColor">#E8C547</Color>
+    <SolidColorBrush x:Key="RaceFasterClassBannerBg" Color="#E8C547" />
+    <Color x:Key="RaceFasterClassBannerFgColor">#241C02</Color>
+    <SolidColorBrush x:Key="RaceFasterClassBannerFg" Color="#241C02" />
+    <sys:Double x:Key="OverlayOpacityDefault">0.85</sys:Double>
+</ResourceDictionary>

@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push --force*)", "Bash(git push -f *)", "Bash(git push --delete *)", "Bash(git push -d *)", "Bash(git push --no-verify*)",
+      "Bash(git push --tags*)", "Bash(git push --follow-tags*)", "PowerShell(git push --tags*)", "PowerShell(git push --follow-tags*)",
+      "Bash(git branch -D *)", "Bash(git branch -d *)", "Bash(git reset --hard*)",
+      "Bash(git config core.hooksPath *)", "Bash(git config --unset core.hooksPath*)",
+      "Bash(gh release create*)", "Bash(gh release edit*)", "Bash(gh release delete*)", "Bash(gh release upload*)",
+      "Bash(gh pr merge*)", "Bash(gh workflow run*)", "Bash(gh repo delete*)", "Bash(gh secret set*)",
+      "PowerShell(git push --force*)", "PowerShell(git push -f *)", "PowerShell(git push --delete *)", "PowerShell(git push -d *)", "PowerShell(git push --no-verify*)",
+      "PowerShell(git branch -D *)", "PowerShell(git branch -d *)", "PowerShell(git reset --hard*)",
+      "PowerShell(git config core.hooksPath *)", "PowerShell(git config --unset core.hooksPath*)",
+      "PowerShell(gh release create*)", "PowerShell(gh release edit*)", "PowerShell(gh release delete*)", "PowerShell(gh release upload*)",
+      "PowerShell(gh pr merge*)", "PowerShell(gh workflow run*)", "PowerShell(gh repo delete*)", "PowerShell(gh secret set*)",
+      "Read(**/.env)", "Read(**/PitWallHUD-dev/**)", "Read(**/PitWallHUD-prod/**)", "Read(**/PitWallHUD-release/**)", "Read(**/*.pem)", "Read(**/*.key)",
+      "Read(**/OneDrive/Documentos/PitWallHUD/*)", "Read(**/OneDrive/Documentos/PitWallHUD/profiles/**)",
+      "Read(**/OneDrive/Documentos/PitWallHUD/data/**)", "Read(**/OneDrive/Documentos/PitWallHUD/backups/**)",
+      "Write(**/OneDrive/Documentos/PitWallHUD/**)", "Edit(**/OneDrive/Documentos/PitWallHUD/**)",
+      "Write(**/.git/**)", "Edit(**/.git/**)"
+    ],
+    "ask": [
+      "Bash(git push *)", "PowerShell(git push *)",
+      "Bash(git merge --no-ff ajuste/*)", "PowerShell(git merge --no-ff ajuste/*)",
+      "Bash(gh pr create*)", "PowerShell(gh pr create*)",
+      "Bash(gh repo create*)", "PowerShell(gh repo create*)",
+      "Bash(dotnet add package *)", "PowerShell(dotnet add package *)",
+      "Bash(dotnet tool install *)", "PowerShell(dotnet tool install *)",
+      "Write(.claude/settings*.json)", "Edit(.claude/settings*.json)",
+      "Write(.claude/hooks/**)", "Edit(.claude/hooks/**)",
+      "Write(.githooks/**)", "Edit(.githooks/**)"
+    ],
+    "allow": [
+      "Bash(git status*)", "Bash(git diff*)", "Bash(git log*)", "Bash(git show*)", "Bash(git branch*)",
+      "Bash(git switch *)", "Bash(git checkout *)", "Bash(git add *)", "Bash(git commit *)",
+      "Bash(git fetch*)", "Bash(git pull*)", "Bash(git stash*)", "Bash(git worktree list*)", "Bash(git restore --staged*)",
+      "Bash(git tag -l*)", "Bash(git describe*)", "Bash(git merge main*)", "Bash(git merge origin/main*)", "Bash(git merge --abort*)",
+      "PowerShell(git status*)", "PowerShell(git diff*)", "PowerShell(git log*)", "PowerShell(git show*)", "PowerShell(git branch*)",
+      "PowerShell(git switch *)", "PowerShell(git checkout *)", "PowerShell(git add *)", "PowerShell(git commit *)",
+      "PowerShell(git fetch*)", "PowerShell(git pull*)", "PowerShell(git stash*)", "PowerShell(git worktree list*)", "PowerShell(git restore --staged*)",
+      "PowerShell(git tag -l*)", "PowerShell(git describe*)", "PowerShell(git merge main*)", "PowerShell(git merge origin/main*)", "PowerShell(git merge --abort*)",
+      "Bash(git -C *pitwall-hud-teste fetch*)", "Bash(git -C *pitwall-hud-teste checkout --detach *)", "Bash(git -C *pitwall-hud-teste checkout * -- *)", "Bash(git -C *pitwall-hud-teste status*)", "Bash(git -C *pitwall-hud-teste log*)",
+      "Bash(git -C *pitwall-hud-teste show*)", "Bash(git -C *pitwall-hud-teste diff*)", "Bash(git -C *pitwall-hud-teste ls-files*)", "Bash(git -C *pitwall-hud-teste rev-parse*)",
+      "PowerShell(git -C *pitwall-hud-teste fetch*)", "PowerShell(git -C *pitwall-hud-teste checkout --detach *)", "PowerShell(git -C *pitwall-hud-teste checkout * -- *)", "PowerShell(git -C *pitwall-hud-teste status*)", "PowerShell(git -C *pitwall-hud-teste log*)",
+      "PowerShell(git -C *pitwall-hud-teste show*)", "PowerShell(git -C *pitwall-hud-teste diff*)", "PowerShell(git -C *pitwall-hud-teste ls-files*)", "PowerShell(git -C *pitwall-hud-teste rev-parse*)",
+      "Bash(dotnet build*)", "Bash(dotnet test*)", "Bash(dotnet format*)", "Bash(dotnet list *)",
+      "PowerShell(dotnet build*)", "PowerShell(dotnet test*)", "PowerShell(dotnet format*)", "PowerShell(dotnet list *)",
+      "Bash(gh pr list*)", "Bash(gh pr view*)", "Bash(gh pr checks*)", "Bash(gh run list*)", "Bash(gh release list*)", "Bash(gh release view*)",
+      "PowerShell(gh pr list*)", "PowerShell(gh pr view*)", "PowerShell(gh pr checks*)", "PowerShell(gh run list*)", "PowerShell(gh release list*)", "PowerShell(gh release view*)"
+    ]
+  }
+}

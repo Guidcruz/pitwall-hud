@@ -1,0 +1,47 @@
+<!-- Aviso de opacidade geral (docs/02 §Componentes 8), igual em todas as telas de configuração. -->
+<UserControl x:Class="PitWall.App.Pages.Config.OpacityNotice"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:cfg="clr-namespace:PitWall.App.Pages.Config"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=cfg:OverlayConfigViewModel}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel>
+        <!-- Usando a geral -->
+        <Border Background="{DynamicResource Surface1}" BorderBrush="{DynamicResource BorderSoft}" BorderThickness="1" CornerRadius="8"
+                Padding="12,10" Visibility="{Binding HasOwnOpacity, Converter={StaticResource InverseBoolToVisibility}}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource Button.Small}" Background="{DynamicResource Surface3}"
+                        VerticalAlignment="Center" Content="{ui:Tr Cfg.OwnOpacity}" Command="{Binding UseOwnOpacityCommand}" Margin="10,0,0,0" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock FontSize="14" TextWrapping="Wrap">
+                        <Run Text="{ui:Tr Cfg.OpacityGeneral}" /><Run Text=" " /><Run Text="{Binding GeneralOpacity, Mode=OneWay}" FontWeight="Bold" /><Run Text=" " /><Run Text="{ui:Tr Cfg.OpacityGeneralSuffix}" />
+                    </TextBlock>
+                    <TextBlock Text="{ui:Tr Cfg.OpacityGeneralDesc}" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <!-- Opacidade própria -->
+        <StackPanel Visibility="{Binding HasOwnOpacity, Converter={StaticResource BoolToVisibility}}">
+            <DockPanel Margin="2,0,2,6">
+                <Button DockPanel.Dock="Right" Style="{StaticResource Button.Small}" Foreground="{DynamicResource AppAccText}"
+                        BorderBrush="{DynamicResource AppAccBd}" Content="{ui:Tr Cfg.UseGeneral}" Command="{Binding UseGeneralOpacityCommand}" />
+                <TextBlock Text="{ui:Tr Cfg.OwnOpacityNote}" FontSize="12" Foreground="{DynamicResource AppAccText}" VerticalAlignment="Center"
+                           TextWrapping="Wrap" Margin="0,0,10,0" />
+            </DockPanel>
+            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Cfg.OwnOpacityLabel}"
+                                    ui:Ui.IsChanged="{Binding OwnOpacityChanged}">
+                <ItemsControl ItemsSource="{Binding OwnOpacity.Options}" Style="{StaticResource Pills}" />
+            </HeaderedContentControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

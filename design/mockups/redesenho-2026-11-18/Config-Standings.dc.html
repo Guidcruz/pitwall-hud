@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurar Standings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font:inherit}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+</helmet>
+<div style="width: 1440px; height: 810px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #0D0F13; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 14px; line-height: 1.35">
+
+  <header style="flex: 0 0 56px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: #12151B; border-bottom: 1px solid #2A2F3A">
+    <div style="display: flex; align-items: center; gap: 9px">
+      <span style="width: 28px; height: 28px; border-radius: 7px; background: #FF6A2B; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B0E04" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14"></path><path d="M5 12h9"></path><path d="M5 17h12"></path></svg>
+      </span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em">PITWALL<span style="color: #FF6A2B">HUD</span></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; background: #16241D; border: 1px solid #1F5A3B; font-size: 13px; color: #3DD68C; font-weight: 600">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span>
+      <span>Jogo conectado · 60 Hz</span>
+    </div>
+    <span style="font-size: 13px; color: #9AA1AD">Interlagos GP · Corrida · 15 pilotos</span>
+    <div style="flex: 1 1 auto"></div>
+    <button type="button" aria-haspopup="menu" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; cursor: pointer">
+      <span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Perfil</span>
+      <span style="font-weight: 600">GT3 Sprint</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <button type="button" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #343A46; background: transparent; color: #E8EAEE; font-weight: 600; cursor: pointer">Versão gratuita · Apoiar</button>
+    <button type="button" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: 8px; border: 0; background: #FF6A2B; color: #2B0E04; font-weight: 600; cursor: pointer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B0E04" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 12h18"></path><path d="M9 6l3-3 3 3"></path><path d="M9 18l3 3 3-3"></path><path d="M6 9l-3 3 3 3"></path><path d="M18 9l3 3-3 3"></path></svg>
+      <span>Modo edição</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500">Ctrl+Shift+E</span>
+    </button>
+  </header>
+
+  <div style="flex: 1 1 auto; display: flex; min-height: 0">
+
+    <nav aria-label="Principal" style="flex: 0 0 56px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; background: #12151B; border-right: 1px solid #2A2F3A">
+      <button type="button" aria-label="Overlays" title="Overlays" aria-current="page" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; cursor: pointer; background: #1F2430"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></button>
+      <button type="button" aria-label="Análise (em breve)" title="Análise (em breve)" aria-disabled="true" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; opacity: 0.55; cursor: default"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"></path><path d="M4 20h16"></path><path d="M8 15l4-5 3 3 4-6"></path></svg></button>
+      <div style="flex: 1 1 auto"></div>
+      <button type="button" aria-label="Ativação" title="Ativação" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; cursor: pointer; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9"></path><path d="M16 7l3 3"></path></svg></button>
+      <button type="button" aria-label="Backup" title="Backup" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; cursor: pointer; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg></button>
+      <button type="button" aria-label="Configurações" title="Configurações" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; cursor: pointer; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10"></path><path d="M18 6h2"></path><circle cx="16" cy="6" r="2"></circle><path d="M4 12h2"></path><path d="M10 12h10"></path><circle cx="8" cy="12" r="2"></circle><path d="M4 18h10"></path><path d="M18 18h2"></path><circle cx="16" cy="18" r="2"></circle></svg></button>
+      <button type="button" aria-label="Ajuda" title="Ajuda" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; cursor: pointer; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"></path><path d="M12 17h.01"></path></svg></button>
+      <button type="button" aria-label="Sobre" title="Sobre" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; cursor: pointer; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7h.01"></path></svg></button>
+    </nav>
+
+    <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+
+      <div style="flex: 0 0 60px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid #2A2F3A">
+        <button type="button" style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 8px 0 4px; border: 0; border-radius: 8px; background: transparent; color: #FF8A57; font-weight: 600; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+          <span>Overlays</span>
+        </button>
+        <span style="color: #9AA1AD">/</span>
+        <button type="button" aria-haspopup="menu" aria-label="Trocar de overlay" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid #2A2F3A; background: transparent; color: #E8EAEE; cursor: pointer">
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; line-height: 28px">Standings</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <button type="button" role="switch" aria-checked="true" aria-label="Desligar Standings" style="position: relative; width: 44px; height: 24px; padding: 0; border: 0; border-radius: 999px; background: #FF6A2B; cursor: pointer"><span style="position: absolute; top: 3px; left: 23px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></button>
+        <span style="font-size: 13px; color: #C9CED6">Ligado</span>
+        <button type="button" title="Recursos de apoiador neste overlay" style="display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 4px; border: 0; background: transparent; color: #9AA1AD; font-size: 12px; white-space: nowrap; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FF8A57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span>4 extras de apoiador</span></button>
+        <div style="flex: 1 1 auto"></div>
+        <span style="font-size: 13px; color: #9AA1AD">3 opções alteradas · padrão do pacote <strong style="color: #E8EAEE; font-weight: 600">Essencial</strong></span>
+        <button type="button" aria-haspopup="menu" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">
+          <span>Restaurar padrão</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+      </div>
+
+      <div style="flex: 1 1 auto; min-height: 0; display: flex">
+
+        <nav aria-label="Seções do Standings" style="flex: 0 0 188px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; background: #12151B; border-right: 1px solid #2A2F3A">
+          <span style="padding: 2px 8px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9AA1AD">Seções</span>
+          <sc-for list="{{sections}}" as="s" hint-placeholder-count="7">
+            <button type="button" aria-current="{{s.current}}" style="{{s.style}}">
+              <span style="{{s.titleStyle}}">{{s.title}}</span>
+              <span style="display: block; margin-top: 1px; font-size: 12px; line-height: 15px; color: #9AA1AD">{{s.sum}}</span>
+              <sc-if value="{{s.hasChanged}}" hint-placeholder-val="{{false}}">
+                <span style="display: block; margin-top: 1px; font-size: 12px; line-height: 15px; color: #FF8A57">{{s.changed}}</span>
+              </sc-if>
+            </button>
+          </sc-for>
+          <div style="flex: 1 1 auto"></div>
+          <p style="margin: 0; padding: 0 8px; font-size: 12px; color: #9AA1AD">As mudanças valem na hora, também no overlay sobre o jogo.</p>
+        </nav>
+
+        <section aria-label="Colunas" style="flex: 0 0 440px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; border-right: 1px solid #2A2F3A; overflow: hidden">
+          <div style="flex: 0 0 56px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid #222731">
+            <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Colunas</h2>
+            <span style="font-size: 13px; color: #9AA1AD">13 de 17 ligadas</span>
+            <div style="flex: 1 1 auto"></div>
+            <button type="button" style="height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #343A46; background: transparent; color: #C9CED6; font-size: 13px; font-weight: 600; cursor: pointer">Restaurar esta seção</button>
+          </div>
+          <div style="flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 6px 18px 0 12px">
+            <sc-for list="{{cols}}" as="r" hint-placeholder-count="14">
+              <div>
+                <sc-if value="{{r.isGroup}}" hint-placeholder-val="{{false}}">
+                  <h3 style="margin: 0; padding: 10px 6px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9AA1AD">{{r.label}}</h3>
+                </sc-if>
+                <sc-if value="{{r.isCol}}" hint-placeholder-val="{{true}}">
+                  <div style="{{r.wrapStyle}}">
+                    <div style="{{r.rowStyle}}">
+                      <label style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 9px; cursor: pointer">
+                        <sc-if value="{{r.on}}" hint-placeholder-val="{{true}}">
+                          <input type="checkbox" checked="checked" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0; accent-color: #FF6A2B" />
+                        </sc-if>
+                        <sc-if value="{{r.off}}" hint-placeholder-val="{{false}}">
+                          <input type="checkbox" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0; accent-color: #FF6A2B" />
+                        </sc-if>
+                        <sc-if value="{{r.locked}}" hint-placeholder-val="{{false}}">
+                          <input type="checkbox" checked="checked" disabled="disabled" style="flex: 0 0 auto; width: 16px; height: 16px; margin: 0" />
+                        </sc-if>
+                        <span style="font-size: 14px; white-space: nowrap">{{r.label}}</span>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #9AA1AD; white-space: nowrap">{{r.sample}}</span>
+                      </label>
+                      <sc-if value="{{r.hasTag}}" hint-placeholder-val="{{false}}">
+                        <span style="flex: 0 0 auto; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #262B35; color: #C9CED6; white-space: nowrap">{{r.tag}}</span>
+                      </sc-if>
+                      <sc-if value="{{r.sup}}" hint-placeholder-val="{{false}}">
+                        <span style="flex: 0 0 auto; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: #261916; color: #FF8A57">Apoiador</span>
+                      </sc-if>
+                      <sc-if value="{{r.changed}}" hint-placeholder-val="{{false}}">
+                        <span style="flex: 0 0 auto; font-size: 11px; font-weight: 600; color: #FF8A57; white-space: nowrap">alterada</span>
+                      </sc-if>
+                      <sc-if value="{{r.hasFmt}}" hint-placeholder-val="{{false}}">
+                        <button type="button" aria-haspopup="listbox" aria-label="{{r.fmtLabel}}" style="flex: 0 0 auto; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border-radius: 6px; border: 1px solid #343A46; background: #0F1116; color: #E8EAEE; font-size: 12px; cursor: pointer">
+                          <span>{{r.fmt}}</span>
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                        </button>
+                      </sc-if>
+                      <button type="button" aria-expanded="{{r.helpStr}}" aria-label="{{r.helpLabel}}" style="{{r.helpBtn}}">?</button>
+                    </div>
+                    <sc-if value="{{r.helpOpen}}" hint-placeholder-val="{{false}}">
+                      <p style="margin: 0; padding: 0 10px 9px 31px; font-size: 13px; line-height: 18px; color: #C9CED6">{{r.help}}</p>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div aria-hidden="true" style="position: absolute; top: 62px; right: 5px; width: 5px; height: 440px; border-radius: 999px; background: #3A404C"></div>
+        </section>
+
+        <section aria-label="Prévia" style="flex: 1 1 auto; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 16px">
+          <div style="display: flex; align-items: center; gap: 12px; height: 36px">
+            <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Prévia</h2>
+            <span style="font-size: 13px; color: #9AA1AD">Sessão</span>
+            <div role="group" aria-label="Sessão da prévia" style="display: flex; gap: 2px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+              <button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #C9CED6; font-size: 13px; font-weight: 600; cursor: pointer">Treino</button>
+              <button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #C9CED6; font-size: 13px; font-weight: 600; cursor: pointer">Quali</button>
+              <button type="button" aria-pressed="true" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: #FF6A2B; color: #2B0E04; font-size: 13px; font-weight: 600; cursor: pointer">Corrida</button>
+            </div>
+            <div style="flex: 1 1 auto"></div>
+            <div role="group" aria-label="Tamanho da prévia" style="display: flex; gap: 2px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+              <button type="button" aria-pressed="true" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: #1F2430; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Caber · 82%</button>
+              <button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #C9CED6; font-size: 13px; font-weight: 600; cursor: pointer">Tamanho real</button>
+            </div>
+          </div>
+
+          <div style="flex: 1 1 auto; min-height: 0; box-sizing: border-box; border-radius: 12px; background: #39414F; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+            <div style="width: 668px; border-radius: 7px; overflow: hidden; background: rgba(13,15,19,0.85); font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 11px; color: #E8EAEE">
+              <div style="display: flex; align-items: baseline; gap: 12px; padding: 7px 9px 5px">
+                <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.02em">CORRIDA</span>
+                <span style="font-family: 'Barlow', sans-serif; font-size: 11px; color: #9AA1AD">Pista <strong style="color: #E8EAEE; font-weight: 600">38°C</strong> <span style="color: #FF8A57">▲ +3°</span></span>
+                <span style="font-family: 'Barlow', sans-serif; font-size: 11px; color: #9AA1AD">Ar <strong style="color: #E8EAEE; font-weight: 600">24°C</strong></span>
+                <span style="font-family: 'Barlow', sans-serif; font-size: 11px; color: #9AA1AD">SOF <strong style="color: #E8EAEE; font-weight: 600">2,8k</strong></span>
+              </div>
+              <div style="display: flex; align-items: center; height: 22px; padding: 0 9px; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Barlow', sans-serif; font-size: 9px; letter-spacing: 0.06em; color: #9AA1AD; text-align: center">
+                <span style="flex: 0 0 26px">CL</span>
+                <span style="flex: 0 0 28px"></span>
+                <span style="flex: 0 0 36px">Nº</span>
+                <span style="flex: 0 0 32px"></span>
+                <span style="flex: 0 0 100px; text-align: left">PILOTO</span>
+                <span style="flex: 0 0 62px">CARRO</span>
+                <span style="flex: 0 0 118px">LIC · iR · ±iR</span>
+                <span style="flex: 0 0 26px">PIT</span>
+                <span style="flex: 0 0 28px">PNEU</span>
+                <span style="flex: 0 0 38px; align-self: stretch; display: flex; align-items: center; justify-content: center; background: rgba(255,106,43,0.22); color: #FF8A57; font-weight: 600">STINT</span>
+                <span style="flex: 0 0 66px">ÚLTIMA</span>
+                <span style="flex: 0 0 48px">GAP</span>
+                <span style="flex: 0 0 42px">INT</span>
+              </div>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+                <div>
+                  <sc-if value="{{r.isHead}}" hint-placeholder-val="{{false}}">
+                    <div style="display: flex; align-items: center; gap: 8px; height: 22px; padding: 0 9px; border-top: 1px solid rgba(255,255,255,0.08)">
+                      <span style="{{r.chipStyle}}">{{r.cls}}</span>
+                      <span style="font-family: 'Barlow', sans-serif; font-size: 11px; color: #9AA1AD">{{r.info}}</span>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{r.isGap}}" hint-placeholder-val="{{false}}">
+                    <div style="height: 12px; line-height: 10px; text-align: center; color: #9AA1AD">· · ·</div>
+                  </sc-if>
+                  <sc-if value="{{r.isRow}}" hint-placeholder-val="{{true}}">
+                    <div style="{{r.rowStyle}}">
+                      <span style="flex: 0 0 26px; font-weight: 500">{{r.pos}}</span>
+                      <span style="flex: 0 0 28px; display: flex; justify-content: center"><span style="{{r.stStyle}}">{{r.st}}</span></span>
+                      <span style="flex: 0 0 36px; display: flex; justify-content: center"><span style="{{r.numStyle}}">{{r.num}}</span></span>
+                      <span style="flex: 0 0 32px; font-size: 10px; color: #C9CED6">{{r.flag}}</span>
+                      <span style="{{r.nameStyle}}">{{r.name}}</span>
+                      <span style="flex: 0 0 62px; font-family: 'Barlow', sans-serif; font-size: 11px; color: #C9CED6">{{r.car}}</span>
+                      <span style="flex: 0 0 118px; display: flex; justify-content: center"><span style="{{r.pillStyle}}"><span>{{r.pill}}</span><span style="padding: 0 4px; border-radius: 3px; background: rgba(8,10,14,0.55); color: #FFFFFF; min-width: 22px">{{r.dir}}</span></span></span>
+                      <span style="flex: 0 0 26px">1</span>
+                      <span style="flex: 0 0 28px; display: flex; justify-content: center"><span style="width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #E8EAEE; font-size: 8px; line-height: 13px">S</span></span>
+                      <span style="flex: 0 0 38px; align-self: stretch; display: flex; align-items: center; justify-content: center; background: rgba(255,106,43,0.16)">{{r.stint}}</span>
+                      <span style="flex: 0 0 66px">{{r.last}}</span>
+                      <span style="flex: 0 0 48px">{{r.gap}}</span>
+                      <span style="flex: 0 0 42px">{{r.int}}</span>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top: 14px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(13,15,19,0.85); font-size: 13px; color: #E8EAEE">
+              <span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(255,106,43,0.5); border: 1px solid #FF6A2B"></span>
+              <span>Coluna Stint: a opção que está com o "?" aberto</span>
+            </div>
+          </div>
+
+          <p style="margin: 0; font-size: 13px; color: #9AA1AD">Dados de exemplo · 3 classes · 15 carros. Em Treino e Quali, as colunas marcadas "só em corrida" somem sozinhas e a Melhor volta entra.</p>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":810}}'>
+class Component extends DCLogic {
+renderVals() {
+  var SECTIONS = [
+    ['Classes', 'Todas · sua Top 3 ±1 · outras Top 1', '', false],
+    ['Colunas', '13 de 17 ligadas', '2 alteradas', true],
+    ['Ordem das colunas', 'Ordem padrão', '', false],
+    ['Informações', '4 em cima · rodapé vazio', '1 alterada', false],
+    ['Destaques e pit', '2 de 4 ligados', '', false],
+    ['Quando aparece', 'Treino, quali e corrida · Ctrl+Shift+1', '', false],
+    ['Aparência', 'Escuro · Normal · 100% · opacidade geral', '', false]
+  ];
+  var sections = SECTIONS.map(function (d) {
+    var sel = d[3];
+    return {
+      title: d[0], sum: d[1], changed: d[2], hasChanged: d[2] !== '', current: sel ? 'true' : 'false',
+      style: 'display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; text-align: left; cursor: pointer; border: 1px solid ' + (sel ? '#343A46' : 'transparent') + '; background: ' + (sel ? '#1F2430' : 'transparent'),
+      titleStyle: 'display: block; font-size: 15px; line-height: 19px; font-weight: 600; color: ' + (sel ? '#FF8A57' : '#E8EAEE')
+    };
+  });
+
+  var G = function (label) { return { isGroup: true, isCol: false, label: label }; };
+  var C = function (label, sample, state, o) {
+    o = o || {};
+    var help = !!o.help;
+    return {
+      isGroup: false, isCol: true, label: label, sample: sample,
+      on: state === 'on', off: state === 'off', locked: state === 'locked',
+      tag: o.tag || '', hasTag: !!o.tag, sup: !!o.sup, changed: !!o.changed,
+      fmt: o.fmt || '', hasFmt: !!o.fmt, fmtLabel: 'Formato de ' + label,
+      help: o.help || '', helpOpen: help, helpStr: help ? 'true' : 'false', helpLabel: 'O que é ' + label + '?',
+      wrapStyle: 'border-radius: 8px; ' + (help ? 'background: #161920; border: 1px solid #904020' : 'border: 1px solid transparent'),
+      rowStyle: 'display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 ' + (o.indent ? '31px' : '6px'),
+      helpBtn: 'flex: 0 0 26px; width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 13px; font-weight: 600; cursor: pointer; ' + (help ? 'background: #FF6A2B; color: #2B0E04; border: 1px solid #FF6A2B' : 'background: transparent; color: #C9CED6; border: 1px solid #3A404C')
+    };
+  };
+  var cols = [
+    G('Posição e status'),
+    C('Posição geral', '11', 'off'),
+    C('Status do carro', 'OFF', 'on'),
+    C('Posições ganhas', '▲2', 'off', { tag: 'só em corrida' }),
+    G('Piloto e carro'),
+    C('Número', '#27', 'on'),
+    C('Bandeira / país', 'BRA', 'on', { fmt: 'Código', changed: true }),
+    C('Nome', 'L. Pereira', 'locked', { fmt: 'L. Pereira' }),
+    C('Carro', '296 GT3', 'on', { fmt: 'Modelo', changed: true }),
+    G('Rating · juntas numa pílula'),
+    C('iRating', '2,4k', 'on', { fmt: '2,4k' }),
+    C('Ganho de iR ao vivo', '+27', 'on', { tag: 'só em corrida' }),
+    C('Licença / SR', 'B 3.21', 'on', { fmt: 'B 3.21' }),
+    G('Corrida e box'),
+    C('Pit / paradas', 'PIT', 'on', { tag: 'só em corrida' }),
+    C('Pneu', 'S', 'on', { fmt: 'Ícone' }),
+    C('Stint', '12v', 'on', { fmt: 'Voltas', help: 'Voltas ou tempo desde a última parada. Fica laranja quando o stint está longo. Mostra "—" até o carro sair do box.' }),
+    G('Tempos e ritmo'),
+    C('Última volta', '1:27,803', 'on'),
+    C('Melhor volta', '1:27,590', 'off'),
+    C('Mostrar a melhor volta em treino e quali', '', 'on', { indent: true }),
+    C('Gap p/ líder', '+12,5', 'on', { fmt: '1 casa' }),
+    C('Intervalo', '+1,3', 'on', { tag: 'só em corrida' }),
+    C('Tendência de ritmo', '▲ 0,27', 'off', { sup: true, fmt: 'Seta+valor' })
+  ];
+
+  var CLS = { GTP: ['#E8C547', '#241C02'], LMP2: ['#4DA3FF', '#04172B'], GT3: ['#FF5C8A', '#2B0612'] };
+  var LIC = { A: ['#2B6BE0', '#FFFFFF'], B: ['#2BB34A', '#06210E'] };
+  var H = function (cls, info) {
+    return { isHead: true, isGap: false, isRow: false, cls: cls, info: info,
+      chipStyle: 'padding: 0 5px; border-radius: 3px; font-family: \'Barlow Condensed\', sans-serif; font-weight: 700; font-size: 11px; line-height: 15px; background: ' + CLS[cls][0] + '; color: ' + CLS[cls][1] };
+  };
+  var R = function (cls, pos, num, flag, name, car, lic, pill, dir, stint, last, gap, int, o) {
+    o = o || {};
+    var me = !!o.me;
+    return { isHead: false, isGap: false, isRow: true, pos: pos, num: num, flag: flag, name: name, car: car, pill: pill, dir: dir, stint: stint, last: last, gap: gap, int: int,
+      st: o.off ? 'OFF' : '',
+      stStyle: o.off ? 'padding: 0 3px; border-radius: 3px; background: #F5A524; color: #2A1300; font-size: 9px; line-height: 14px' : '',
+      rowStyle: 'display: flex; align-items: center; height: 24px; padding: 0 9px; text-align: center; ' + (me ? 'background: rgba(255,106,43,0.20); box-shadow: inset 0 0 0 1px rgba(255,106,43,0.55); color: #FF8A57' : ''),
+      numStyle: 'width: 30px; border-radius: 3px; line-height: 15px; background: ' + CLS[cls][0] + '; color: ' + CLS[cls][1],
+      nameStyle: 'flex: 0 0 100px; text-align: left; font-family: \'Barlow\', sans-serif; font-weight: 600; font-size: 12px; white-space: nowrap; color: ' + (me ? '#FF8A57' : '#E8EAEE'),
+      pillStyle: 'display: flex; align-items: center; gap: 5px; padding: 1px 3px 1px 6px; border-radius: 3px; font-size: 10px; background: ' + LIC[lic][0] + '; color: ' + LIC[lic][1] };
+  };
+  var rows = [
+    H('GTP', '3 carros · SOF 4,1k · 2 ocultos'),
+    R('GTP', '1', '01', 'BRA', 'R. Almeida', '963', 'A', 'A 4.12 · 4,3k', '+60', '14v', '1:14,812', 'Líder', '—'),
+    H('LMP2', '2 carros · SOF 3,2k · 1 oculto'),
+    R('LMP2', '1', '22', 'POR', 'P. Costa', 'P217', 'A', 'A 3.10 · 3,4k', '+44', '15v', '1:18,441', 'Líder', '—'),
+    H('GT3', '10 carros · SOF 2,5k · 4 ocultos'),
+    R('GT3', '1', '88', 'JPN', 'M. Tanaka', '296 GT3', 'A', 'A 3.30 · 3,1k', '+70', '12v', '1:27,612', 'Líder', '—'),
+    R('GT3', '2', '44', 'AUT', 'S. Novak', '911 GT3 R', 'A', 'A 2.51 · 2,9k', '+56', '12v', '1:27,880', '+1,9', '+1,9'),
+    R('GT3', '3', '7', 'BRA', 'A. Ribeiro', 'M4 GT3', 'B', 'B 4.02 · 2,8k', '+40', '13v', '1:27,701', '+5,3', '+3,4'),
+    { isHead: false, isGap: true, isRow: false },
+    R('GT3', '5', '3', 'NED', 'T. van Dijk', 'Mustang', 'B', 'B 3.40 · 2,5k', '+9', '12v', '1:27,954', '+11,2', '+3,2'),
+    R('GT3', '6', '27', 'BRA', 'L. Pereira', '296 GT3', 'B', 'B 3.21 · 2,4k', '−7', '12v', '1:27,803', '+12,5', '+1,3', { me: true }),
+    R('GT3', '7', '55', 'ITA', 'E. Rossi', '911 GT3 R', 'B', 'B 2.87 · 2,4k', '−26', '12v', '1:28,230', '+13,4', '+0,9', { off: true })
+  ];
+  return { sections: sections, cols: cols, rows: rows };
+}
+}
+</script>
+</body>
+</html>

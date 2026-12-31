@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Overlays na tela do jogo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F5A524}a:hover{color:#FFC35C}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; background: #6E7D90; font-family: 'Barlow', system-ui, sans-serif; color: #E8EAEE">
+
+  <!-- cena: céu, árvores, pista, cockpit -->
+  <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 330px; background: #7F90A5"></div>
+  <div style="position: absolute; left: 0; top: 290px; width: 1280px; height: 60px; background: #3F5A45"></div>
+  <div style="position: absolute; left: 0; top: 340px; width: 1280px; height: 380px; background: #4E6A52"></div>
+  <div style="position: absolute; left: 0; top: 330px; width: 1280px; height: 390px; background: #2F3339; clip-path: polygon(46% 0%, 56% 0%, 100% 70%, 100% 100%, 0% 100%, 0% 78%)"></div>
+  <div style="position: absolute; left: 0; top: 330px; width: 1280px; height: 390px; background: #D9DCE0; clip-path: polygon(46% 0%, 46.6% 0%, 0.6% 78%, 0% 78%, 0% 76%)"></div>
+  <div style="position: absolute; left: 0; top: 330px; width: 1280px; height: 390px; background: #D9DCE0; clip-path: polygon(55.4% 0%, 56% 0%, 100% 70%, 100% 72%)"></div>
+  <div style="position: absolute; left: 0; top: 560px; width: 1280px; height: 160px; background: #15171B; clip-path: polygon(0% 40%, 22% 8%, 78% 8%, 100% 40%, 100% 100%, 0% 100%)"></div>
+  <div style="position: absolute; left: 540px; top: 590px; width: 200px; height: 70px; border-radius: 10px; background: #0B0C0E; border: 2px solid #26292F"></div>
+
+  <!-- grade de snap -->
+  <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 32px 32px"></div>
+
+  <!-- faixa do modo edição -->
+  <div style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 999px; background: #F5A524; color: #1A1204; font-weight: 600; font-size: 14px; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.35)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3"></path><path d="M9 5l3-3 3 3"></path><path d="M15 19l-3 3-3-3"></path><path d="M19 9l3 3-3 3"></path><path d="M2 12h20"></path><path d="M12 2v20"></path></svg>
+    MODO EDIÇÃO · arraste para mover, puxe os cantos para redimensionar · snap 32 px
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 6px; border-radius: 4px; background: rgba(26,18,4,0.15)">Ctrl+Shift+E sai</span>
+  </div>
+
+  <!-- STANDINGS (ativo, selecionado) -->
+  <div style="position: absolute; left: 32px; top: 64px; width: 416px">
+    <div style="position: absolute; left: 0; top: -24px; display: flex; gap: 6px; font-size: 12px; font-weight: 600">
+      <span style="padding: 2px 8px; border-radius: 4px; background: #F5A524; color: #1A1204">Standings</span>
+      <span style="padding: 2px 8px; border-radius: 4px; background: rgba(13,15,19,0.85); font-family: 'JetBrains Mono', monospace; color: #C9CED6">x 32 · y 64 · 100%</span>
+    </div>
+    <div style="position: relative; border-radius: 8px; overflow: hidden; background: rgba(13,15,19,0.85); font-family: 'JetBrains Mono', monospace; font-size: 13px; outline: 2px solid #F5A524; outline-offset: 3px">
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Barlow', sans-serif; font-size: 13px">
+        <span style="font-weight: 600">Interlagos · GP</span>
+        <span style="color: #F5A524; font-weight: 600">CORRIDA</span>
+        <span style="font-family: 'JetBrains Mono', monospace">1:12:40</span>
+        <span style="color: #B6BCC7">Pista <strong style="color: #E8EAEE">38°C</strong></span>
+        <span style="color: #B6BCC7">SOF <strong style="color: #E8EAEE">2.9k</strong></span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-top: 1px solid rgba(255,255,255,0.06)">
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; padding: 0 6px; border-radius: 3px; background: #E8C547; color: #241C02">GTP</span>
+        <span style="font-family: 'Barlow', sans-serif; font-size: 11px; color: #9AA1AD">3 carros · 2 ocultos</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px">
+        <span style="width: 22px; text-align: center; font-weight: 700">1</span>
+        <span style="width: 34px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #E8C547; color: #241C02">01</span>
+        <span style="flex: 1 1 auto; font-family: 'Barlow', sans-serif; font-weight: 600">R. Almeida</span>
+        <span style="width: 70px; text-align: right">Líder</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-top: 1px solid rgba(255,255,255,0.06)">
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; padding: 0 6px; border-radius: 3px; background: #4DA3FF; color: #04172B">LMP2</span>
+        <span style="font-family: 'Barlow', sans-serif; font-size: 11px; color: #9AA1AD">2 carros · 1 oculto</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px">
+        <span style="width: 22px; text-align: center; font-weight: 700">1</span>
+        <span style="width: 34px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #4DA3FF; color: #04172B">22</span>
+        <span style="flex: 1 1 auto; font-family: 'Barlow', sans-serif; font-weight: 600">P. Costa</span>
+        <span style="width: 70px; text-align: right">Líder</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-top: 1px solid rgba(255,255,255,0.06)">
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; padding: 0 6px; border-radius: 3px; background: #FF5C8A; color: #2B0612">GT3</span>
+        <span style="font-family: 'Barlow', sans-serif; font-size: 11px; color: #9AA1AD">10 carros · condensado</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px">
+        <span style="width: 22px; text-align: center; font-weight: 700">1</span>
+        <span style="width: 34px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #FF5C8A; color: #2B0612">88</span>
+        <span style="flex: 1 1 auto; font-family: 'Barlow', sans-serif; font-weight: 600">M. Tanaka</span>
+        <span style="width: 70px; text-align: right">Líder</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px">
+        <span style="width: 22px; text-align: center; font-weight: 700">2</span>
+        <span style="width: 34px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #FF5C8A; color: #2B0612">44</span>
+        <span style="flex: 1 1 auto; font-family: 'Barlow', sans-serif; font-weight: 600">S. Novak</span>
+        <span style="width: 70px; text-align: right">+1.902</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px">
+        <span style="width: 22px; text-align: center; font-weight: 700">3</span>
+        <span style="width: 34px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #FF5C8A; color: #2B0612">7</span>
+        <span style="flex: 1 1 auto; font-family: 'Barlow', sans-serif; font-weight: 600">A. Ribeiro</span>
+        <span style="width: 70px; text-align: right">+5.330</span>
+      </div>
+      <div style="text-align: center; color: #6C7380; font-size: 11px; letter-spacing: 0.3em">· · ·</div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px">
+        <span style="width: 22px; text-align: center; font-weight: 700">5</span>
+        <span style="width: 34px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #FF5C8A; color: #2B0612">3</span>
+        <span style="flex: 1 1 auto; font-family: 'Barlow', sans-serif; font-weight: 600">T. Lindqvist</span>
+        <span style="width: 70px; text-align: right">+11.204</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; background: rgba(245,165,36,0.20); box-shadow: inset 0 0 0 1px rgba(245,165,36,0.55)">
+        <span style="width: 22px; text-align: center; font-weight: 700; color: #FFC35C">6</span>
+        <span style="width: 34px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #FF5C8A; color: #2B0612">27</span>
+        <span style="flex: 1 1 auto; font-family: 'Barlow', sans-serif; font-weight: 600; color: #FFC35C">Você</span>
+        <span style="width: 70px; text-align: right">+12.460</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px">
+        <span style="width: 22px; text-align: center; font-weight: 700">7</span>
+        <span style="width: 34px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #FF5C8A; color: #2B0612">55</span>
+        <span style="flex: 1 1 auto; font-family: 'Barlow', sans-serif; font-weight: 600">E. Rossi</span>
+        <span style="width: 70px; text-align: right">+13.381</span>
+      </div>
+      <div style="height: 6px"></div>
+    </div>
+    <span style="position: absolute; left: -7px; top: -7px; width: 10px; height: 10px; background: #FFFFFF; border: 2px solid #F5A524"></span>
+    <span style="position: absolute; right: -7px; top: -7px; width: 10px; height: 10px; background: #FFFFFF; border: 2px solid #F5A524"></span>
+    <span style="position: absolute; left: -7px; bottom: -7px; width: 10px; height: 10px; background: #FFFFFF; border: 2px solid #F5A524"></span>
+    <span style="position: absolute; right: -7px; bottom: -7px; width: 10px; height: 10px; background: #FFFFFF; border: 2px solid #F5A524"></span>
+  </div>
+
+  <!-- overlays desativados (fantasmas tracejados) -->
+  <div style="position: absolute; left: 896px; top: 64px; width: 352px; height: 96px; border: 2px dashed rgba(255,255,255,0.55); border-radius: 8px; background: rgba(13,15,19,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+    <span style="font-weight: 600; font-size: 15px">Sessão e clima</span>
+    <span style="font-size: 12px; color: #D5D9DF">Desativado · clique duplo para ativar</span>
+  </div>
+
+  <div style="position: absolute; left: 896px; top: 192px; width: 352px; height: 224px; border: 2px dashed rgba(255,255,255,0.55); border-radius: 8px; background: rgba(13,15,19,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+    <span style="font-weight: 600; font-size: 15px">Relative</span>
+    <span style="font-size: 12px; color: #D5D9DF">Desativado</span>
+  </div>
+
+  <div style="position: absolute; left: 512px; top: 64px; width: 256px; height: 40px; border: 2px dashed rgba(255,255,255,0.55); border-radius: 8px; background: rgba(13,15,19,0.35); display: flex; align-items: center; justify-content: center; gap: 8px">
+    <span style="font-weight: 600; font-size: 14px">Delta</span>
+    <span style="font-size: 12px; color: #D5D9DF">· desativado</span>
+  </div>
+
+  <div style="position: absolute; left: 576px; top: 384px; width: 128px; height: 128px; border: 2px dashed rgba(255,255,255,0.55); border-radius: 50%; background: rgba(13,15,19,0.30); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+    <span style="font-weight: 600; font-size: 14px">Radar</span>
+    <span style="font-size: 12px; color: #D5D9DF">desativado</span>
+  </div>
+
+  <div style="position: absolute; left: 32px; top: 512px; width: 224px; height: 176px; border: 2px dashed rgba(255,255,255,0.55); border-radius: 8px; background: rgba(13,15,19,0.40); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+    <span style="font-weight: 600; font-size: 15px">Mapa da pista</span>
+    <span style="font-size: 12px; color: #D5D9DF">Desativado</span>
+  </div>
+
+  <div style="position: absolute; left: 768px; top: 576px; width: 224px; height: 112px; border: 2px dashed rgba(255,255,255,0.55); border-radius: 8px; background: rgba(13,15,19,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+    <span style="font-weight: 600; font-size: 15px">Inputs</span>
+    <span style="font-size: 12px; color: #D5D9DF">Desativado</span>
+  </div>
+
+  <div style="position: absolute; left: 1024px; top: 576px; width: 224px; height: 112px; border: 2px dashed rgba(255,255,255,0.55); border-radius: 8px; background: rgba(13,15,19,0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+    <span style="font-weight: 600; font-size: 15px">Combustível</span>
+    <span style="font-size: 12px; color: #D5D9DF">Desativado</span>
+  </div>
+
+  <!-- painel flutuante do modo edição -->
+  <div style="position: absolute; left: 288px; top: 560px; width: 224px; padding: 12px; border-radius: 10px; background: rgba(18,21,27,0.95); border: 1px solid #2A2F3A; font-size: 13px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.4)">
+    <span style="font-weight: 600; font-size: 14px">Standings selecionado</span>
+    <div style="display: flex; justify-content: space-between; color: #9AA1AD"><span>Escala</span><span style="font-family: 'JetBrains Mono', monospace; color: #E8EAEE">100%</span></div>
+    <div style="display: flex; justify-content: space-between; color: #9AA1AD"><span>Monitor</span><span style="color: #E8EAEE">Principal</span></div>
+    <div style="display: flex; justify-content: space-between; color: #9AA1AD"><span>Alinhar</span><span style="color: #E8EAEE">Snap ligado</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

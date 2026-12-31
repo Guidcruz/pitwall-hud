@@ -1,0 +1,123 @@
+# Build e testes a cada PR para a main (L.33, decisão 17 e as de 26/11; docs/10-testes-qualidade.md › Build e testes
+# no GitHub).
+# Roda o que roda aqui no PC sem janela: a cada commit, build e testes em Debug, com 0 avisos; o build e os testes em
+# Release e o dotnet format só com o PR pronto para o merge (a etiqueta "pronto") ou à mão (Guilherme, 26/11).
+# Não roda telas, corrida nem os roteiros de tools/qa: esses continuam com o testador e o Guilherme.
+# Sem segredo, sem escrita: só lê o código. As ações ficam fixadas pelo SHA do commit (a versão vai no comentário).
+name: Build e testes
+
+# Sem o push na main (Guilherme, 26/11): o pull_request já testa o resultado do merge com a main (refs/pull/<n>/merge),
+# e cada execução a menos poupa a cota do plano grátis (o Windows conta 2×). À mão, pelo workflow_dispatch.
+# O labeled é o da etiqueta "pronto": posta no PR, ela roda o check completo no último commit. Qualquer outra etiqueta
+# também dispara o evento, mas o job fica de fora pelo if dele e não gasta minutos.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uma execução por PR (o ref do pull_request é o refs/pull/<n>/merge) ou por branch no workflow_dispatch: um commit
+# novo no PR cancela a execução do anterior, que já não é o último, e a etiqueta "pronto" cancela a execução só Debug
+# do mesmo commit, que a completa repete. A execução de outra etiqueta fica num grupo só dela (pelo run_id): no grupo
+# do PR, ela cancelaria a execução de verdade que estivesse rodando e terminaria com o job pulado.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'pronto' && format('-etiqueta-{0}', github.run_id) || '' }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    # O nome diz se o Release e o format rodaram: "(completo: Debug, Release e format)" com a etiqueta "pronto" no PR
+    # ou à mão, "(só Debug)" nos outros commits; o gh pr checks mostra os dois. O job pulado de outra etiqueta aparece
+    # com o texto cru desta expressão (o GitHub não avalia o nome de um job pulado; PR #57, run 45927703881) e não
+    # encobre o check completo do mesmo commit. Entre aspas duplas por causa do ": " do nome, que o YAML leria como
+    # chave.
+    name: "${{ (github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'pronto')) && (github.event.action != 'labeled' || github.event.label.name == 'pronto') && 'Build e testes (completo: Debug, Release e format)' || 'Build e testes (só Debug)' }}"
+    # Outra etiqueta que não a "pronto": o job nem começa e não gasta minutos.
+    if: github.event.action != 'labeled' || github.event.label.name == 'pronto'
+    # WPF e net10.0-windows: só no Windows.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      # Segunda trava: nenhum teste abre o app, mas se um dia algum usar os padrões, ele não procura atualização no
+      # repositório público nem lê a memória do jogo (CLAUDE.md › Ambiente de teste: as três variáveis; a do endereço da
+      # API saiu no GR-020.8, porque o app não a lê desde o GR-020.2). A pasta de dados vem no primeiro passo, porque o
+      # runner.temp não existe no env do job.
+      PITWALL_UPDATE_URL: http://127.0.0.1:1/releases
+      PITWALL_SDK_SUFFIX: -sim
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Pasta de dados temporária
+        run: |
+          $data = Join-Path $env:RUNNER_TEMP 'pitwall-data'
+          New-Item -ItemType Directory -Force $data | Out-Null
+          "PITWALL_DATA_DIR=$data" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      # Como no PC: LF no índice e CRLF na cópia de trabalho (o .gitattributes deixa só os .sh em LF). Explícito para
+      # não depender do padrão da imagem do runner: num checkout em LF os testes passam, mas o dotnet format acusa 32
+      # erros de espaço em branco (conferido em 26/11).
+      - name: Fim de linha como no PC
+        run: git config --global core.autocrlf true
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A mesma versão do SDK do PC (10.0.401): com -warnaserror e o dotnet format, um SDK mais novo pode trazer
+      # analisador novo e deixar o CI vermelho com o PC verde. Subiu o SDK do PC, sobe aqui (nos três lugares abaixo).
+      # Instalar não basta: a imagem já traz outros SDKs (10.0.4xx e 11.0.x), e sem global.json o dotnet usa o mais
+      # alto. O global.json fica na pasta-mãe do checkout, fora do repositório (o PC continua sem ele), e o dotnet o
+      # acha subindo as pastas. Com "disable", sem o 10.0.401 o dotnet falha em vez de pegar outro ("latestPatch"
+      # pegaria o 10.0.404 da imagem).
+      - name: Fixar o SDK (global.json fora do repositório)
+        run: |
+          $file = Join-Path (Split-Path $env:GITHUB_WORKSPACE) 'global.json'
+          '{"sdk":{"version":"10.0.401","rollForward":"disable"}}' | Set-Content -Path $file -Encoding utf8
+          Get-Content $file
+
+      - name: .NET 10
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.401
+
+      - name: Versões
+        run: |
+          dotnet --info
+          if ((dotnet --version) -ne '10.0.401') { throw "SDK $(dotnet --version), esperado 10.0.401" }
+
+      - name: Restore
+        run: dotnet restore PitWallHUD.sln
+
+      - name: Build Debug
+        run: dotnet build PitWallHUD.sln -c Debug --no-restore -warnaserror
+
+      # O console padrão do dotnet test: cada falha com a mensagem e a pilha, e uma linha por projeto ("Aprovado! -
+      # Com falha: 0, Aprovado: 584 ... - PitWall.Core.Tests.dll"). O "normal" listaria cada teste aprovado (~2.300
+      # linhas) e perderia essa linha.
+      - name: Testes Debug
+        run: dotnet test PitWallHUD.sln -c Debug --no-build
+
+      # O Release e o format só no PR pronto para o merge (a etiqueta "pronto") ou à mão (Guilherme, 26/11): os três
+      # passos levam cerca de 3 min dos 7 de cada execução, e os commits do meio do PR não precisam deles (o format do
+      # diff já é conferido pelo testador em toda etapa). Com a etiqueta já posta, cada commit novo roda os três: o
+      # último commit do PR fica sempre com o check completo. Pulados, aparecem como "skipped" no gh run view (a
+      # conferência do Orquestrador, docs/10 › Build e testes no GitHub). Sem uma função de estado no if, o success()
+      # vem junto: com os testes Debug vermelhos, nenhum dos três roda.
+      - name: Build Release
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'pronto')
+        run: dotnet build PitWallHUD.sln -c Release --no-restore -warnaserror
+
+      - name: Testes Release
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'pronto')
+        run: dotnet test PitWallHUD.sln -c Release --no-build
+
+      - name: dotnet format
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'pronto')
+        run: dotnet format PitWallHUD.sln --verify-no-changes --no-restore

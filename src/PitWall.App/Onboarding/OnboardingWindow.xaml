@@ -1,0 +1,517 @@
+<!-- Introdução da primeira abertura (docs/03 §7, mockup Onboarding.dc.html): 6 passos, progresso no topo, navegação no rodapé. -->
+<Window x:Class="PitWall.App.Onboarding.OnboardingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="urn:pitwall-ui"
+        xmlns:ob="clr-namespace:PitWall.App.Onboarding"
+        xmlns:pages="clr-namespace:PitWall.App.Pages"
+        xmlns:core="clr-namespace:PitWall.Core.Abstractions;assembly=PitWall.Core"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=ob:OnboardingViewModel}"
+        Title="{ui:Tr App.Name}"
+        Width="1100" Height="720" MinWidth="900" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource AppWindow}">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Pages/Config/ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Geometry x:Key="IconLogo">M4 18h16 M4 12h10 M4 6h16</Geometry>
+            <Geometry x:Key="IconCheck">M5 12l5 5L20 7</Geometry>
+
+            <!-- A sua linha na prévia (desenho do overlay, sempre escuro): o acento a 20 % e o contorno a 55 %, como nos overlays
+                 (docs/02 §Cores — dados de corrida); usa as chaves Acc*, que não mudam com o tema do app. -->
+            <SolidColorBrush x:Key="PreviewMeBg" Color="{DynamicResource AccColor}" Opacity="0.2" />
+            <SolidColorBrush x:Key="PreviewMeBd" Color="{DynamicResource AccColor}" Opacity="0.549" />
+
+            <Style x:Key="Title" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource FontDisplay}" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontSize" Value="36" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="0,0,0,10" />
+            </Style>
+            <Style x:Key="Body" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="LineHeight" Value="24" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+            </Style>
+            <Style x:Key="Small" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
+            </Style>
+            <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource Text.SectionLabel}">
+                <Setter Property="Margin" Value="0,0,0,8" />
+            </Style>
+            <Style x:Key="Panel" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource Surface2}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+
+            <!-- Linha da prévia (Standings/Relative) com a sua linha destacada -->
+            <DataTemplate x:Key="PreviewRowTemplate" DataType="{x:Type ob:PreviewRow}">
+                <Border x:Name="Row" Height="30" Padding="10,0">
+                    <DockPanel>
+                        <TextBlock Text="{Binding Position}" Width="30" FontFamily="{StaticResource FontMono}" FontSize="13"
+                                   Foreground="#9AA1AD" VerticalAlignment="Center" />
+                        <Border Background="#FF5C8A" CornerRadius="4" Width="32" Height="20" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Number}" FontFamily="{StaticResource FontMono}" FontWeight="Bold" FontSize="12"
+                                       Foreground="#2B0712" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Gap}" FontFamily="{StaticResource FontMono}" FontSize="13"
+                                   Foreground="#E8EAEE" VerticalAlignment="Center" MinWidth="54" TextAlignment="Right" />
+                        <TextBlock x:Name="Name" Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" Foreground="#E8EAEE"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsMe}" Value="True">
+                        <Setter TargetName="Row" Property="Background" Value="{DynamicResource PreviewMeBg}" />
+                        <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource PreviewMeBd}" />
+                        <Setter TargetName="Row" Property="BorderThickness" Value="1" />
+                        <Setter TargetName="Name" Property="Foreground" Value="{DynamicResource AccHi}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- Cartão de conjunto de overlays (docs/03 §7, redesenho de 2026-11-18): raio 12, rádio, nome em 22 px, selo
+                 "Recomendado", contagem "5 de 9" em mono, descrição de 2 linhas e as 9 siglas (ligadas no acento, desligadas
+                 tracejadas e apagadas). O cartão não tem Content: o tools/qa/app-screens.ps1 o acha pelo texto ou pela ordem. -->
+            <Style x:Key="PackCard" TargetType="RadioButton">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="GroupName" Value="Packs" />
+                <Setter Property="Margin" Value="0,0,12,0" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="Bd" CornerRadius="12" BorderThickness="1" BorderBrush="{DynamicResource Border}"
+                                    Background="{DynamicResource Surface2}" Padding="16,14">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <Border x:Name="Ring" Width="16" Height="16" CornerRadius="8" BorderThickness="1.5"
+                                                BorderBrush="{DynamicResource TextFaint}" Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <Ellipse x:Name="Dot" Width="8" Height="8" Fill="Transparent" />
+                                        </Border>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Style="{StaticResource Text.Mono}" FontSize="12"
+                                                   Foreground="{DynamicResource Text2}" VerticalAlignment="Center" />
+                                        <Border DockPanel.Dock="Right" Style="{StaticResource Badge.Active}" VerticalAlignment="Center" Margin="10,0,10,0"
+                                                Visibility="{Binding IsRecommended, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="{ui:Tr Onb.Recommended}" Style="{StaticResource BadgeText}" />
+                                        </Border>
+                                        <!-- Na janela mínima da introdução (900×620) o nome encolhe para caber ao lado do selo -->
+                                        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <TextBlock x:Name="PackName" Text="{Binding Label}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold"
+                                                       FontSize="22" LineHeight="24" LineStackingStrategy="BlockLineHeight"
+                                                       Foreground="{DynamicResource Text}" />
+                                        </Viewbox>
+                                    </DockPanel>
+                                    <TextBlock x:Name="PackDescription" Text="{Binding Description}" FontSize="14" LineHeight="20" TextWrapping="Wrap"
+                                               MinHeight="40" Foreground="{DynamicResource Text2}" Margin="0,8,0,0" />
+                                    <ItemsControl ItemsSource="{Binding Chips}" Focusable="False" Margin="0,10,0,0">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type ob:PackChip}">
+                                                <Grid Width="28" Height="20" Margin="0,0,4,0" ToolTip="{Binding Name}">
+                                                    <Border x:Name="On" CornerRadius="4" Background="{DynamicResource Acc}" />
+                                                    <Rectangle x:Name="Off" RadiusX="4" RadiusY="4" Stroke="{DynamicResource TextFaint}" StrokeThickness="1"
+                                                               StrokeDashArray="3 2" Visibility="Collapsed" />
+                                                    <TextBlock x:Name="Code" Text="{Binding Code}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold"
+                                                               FontSize="12" Foreground="{DynamicResource AccOn}" HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center" />
+                                                </Grid>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding IsOn}" Value="False">
+                                                        <Setter TargetName="On" Property="Visibility" Value="Collapsed" />
+                                                        <Setter TargetName="Off" Property="Visibility" Value="Visible" />
+                                                        <Setter TargetName="Code" Property="Foreground" Value="{DynamicResource TextMuted}" />
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderStrong}" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AppAccBg}" />
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                                    <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                                    <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource AppAccText}" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccHi}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Topo: marca + progresso -->
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Surface1}" BorderBrush="{DynamicResource Border}"
+                BorderThickness="0,0,0,1" Padding="24,14">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Border Width="30" Height="30" CornerRadius="7" Background="{DynamicResource Acc}" Margin="0,0,10,0">
+                        <Viewbox Width="18" Height="18">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="{StaticResource IconLogo}" Stroke="{DynamicResource AccOn}" StrokeThickness="2.4"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            </Canvas>
+                        </Viewbox>
+                    </Border>
+                    <TextBlock FontFamily="{StaticResource FontDisplay}" FontWeight="Bold" FontSize="22" VerticalAlignment="Center">
+                        <Run Text="PITWALL" /><Run Text="HUD" Foreground="{DynamicResource AppAccText}" />
+                    </TextBlock>
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding Steps}" HorizontalAlignment="Right" VerticalAlignment="Center" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type ob:StepItem}">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                                <Border x:Name="Dot" Width="24" Height="24" CornerRadius="12" Background="{DynamicResource Surface3}"
+                                        Margin="0,0,6,0">
+                                    <TextBlock x:Name="Num" Text="{Binding Text}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource TextMuted}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock x:Name="Label" Text="{Binding Label}" FontSize="13" Foreground="{DynamicResource TextFaint}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsDone}" Value="True">
+                                    <Setter TargetName="Dot" Property="Background" Value="{DynamicResource ChipSuccessBg}" />
+                                    <Setter TargetName="Num" Property="Foreground" Value="{DynamicResource SuccessText}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                    <Setter TargetName="Dot" Property="Background" Value="{DynamicResource Acc}" />
+                                    <Setter TargetName="Num" Property="Foreground" Value="{DynamicResource AccOn}" />
+                                    <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource Text}" />
+                                    <Setter TargetName="Label" Property="FontWeight" Value="SemiBold" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+        </Border>
+
+        <!-- Rodapé: navegação -->
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource Surface1}" BorderBrush="{DynamicResource Border}"
+                BorderThickness="0,1,0,0" Padding="24,12">
+            <DockPanel LastChildFill="False">
+                <Button DockPanel.Dock="Left" Style="{StaticResource LinkButton}" Content="{ui:Tr Onb.Skip}" Command="{Binding SkipCommand}"
+                        VerticalAlignment="Center" Visibility="{Binding CanSkip, Converter={StaticResource BoolToVisibility}}" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                            Visibility="{Binding IsLast, Converter={StaticResource InverseBoolToVisibility}}">
+                    <Button Style="{StaticResource Button.Secondary}" Content="{ui:Tr Onb.Back}" Command="{Binding BackCommand}"
+                            Margin="0,0,8,0" MinWidth="110" Visibility="{Binding CanGoBack, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Style="{StaticResource Button.Primary}" Content="{Binding NextLabel}" Command="{Binding NextCommand}"
+                            MinWidth="140" IsDefault="True" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                            Visibility="{Binding IsLast, Converter={StaticResource BoolToVisibility}}">
+                    <Button Style="{StaticResource Button.Secondary}" Content="{ui:Tr Onb.OpenEdit}" Command="{Binding OpenEditModeCommand}"
+                            Margin="0,0,8,0" MinWidth="150" />
+                    <Button Style="{StaticResource Button.Primary}" Content="{ui:Tr Onb.GoApp}" Command="{Binding GoToAppCommand}"
+                            MinWidth="150" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer x:Name="StepScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="48,36,48,28" MaxWidth="1000">
+
+                <!-- 1. Boas-vindas -->
+                <Grid Visibility="{Binding Step, Converter={StaticResource EqualsVisibility}, ConverterParameter=1}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="400" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{ui:Tr Onb.WelcomeKicker}" Style="{StaticResource Text.SectionLabel}" Foreground="{DynamicResource AppAccText}"
+                                   Margin="0,0,0,8" />
+                        <TextBlock Text="{ui:Tr Onb.WelcomeTitle}" Style="{StaticResource Title}" FontSize="42" />
+                        <TextBlock Text="{ui:Tr Onb.WelcomeBody}" Style="{StaticResource Body}" />
+                        <StackPanel Margin="0,20,0,0">
+                            <StackPanel.Resources>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource Body}">
+                                    <Setter Property="Foreground" Value="{DynamicResource Text}" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </StackPanel.Resources>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource ChipSuccessBg}" Margin="0,0,12,0">
+                                    <Viewbox Width="14" Height="14">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Data="{StaticResource IconCheck}" Stroke="{DynamicResource SuccessText}" StrokeThickness="3"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                        </Canvas>
+                                    </Viewbox>
+                                </Border>
+                                <TextBlock Text="{ui:Tr Onb.Bullet1}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource ChipSuccessBg}" Margin="0,0,12,0">
+                                    <Viewbox Width="14" Height="14">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Data="{StaticResource IconCheck}" Stroke="{DynamicResource SuccessText}" StrokeThickness="3"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                        </Canvas>
+                                    </Viewbox>
+                                </Border>
+                                <TextBlock Text="{ui:Tr Onb.Bullet2}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource ChipSuccessBg}" Margin="0,0,12,0">
+                                    <Viewbox Width="14" Height="14">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Data="{StaticResource IconCheck}" Stroke="{DynamicResource SuccessText}" StrokeThickness="3"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                        </Canvas>
+                                    </Viewbox>
+                                </Border>
+                                <TextBlock Text="{ui:Tr Onb.Bullet3}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Grid.Column="2" Style="{StaticResource Panel}" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="{ui:Tr Onb.LangTitle}" Style="{StaticResource Text.CardTitle}" />
+                            <TextBlock Text="{Binding DetectedLanguage}" Style="{StaticResource Small}" Margin="0,4,0,12" />
+                            <ItemsControl ItemsSource="{Binding Languages}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type ob:CardOption}">
+                                        <RadioButton Style="{StaticResource RadioCard}" GroupName="Language" Content="{Binding Label}"
+                                                     ui:Ui.Description="{Binding Description}" IsChecked="{Binding IsSelected}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{ui:Tr Onb.LangLater}" Style="{StaticResource Small}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- 2. Seu nome -->
+                <Grid Visibility="{Binding Step, Converter={StaticResource EqualsVisibility}, ConverterParameter=2}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="420" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{ui:Tr Onb.NameTitle}" Style="{StaticResource Title}" />
+                        <TextBlock Text="{ui:Tr Onb.NameBody}" Style="{StaticResource Body}" />
+                        <TextBlock Text="{ui:Tr Onb.NameLabel}" FontSize="14" FontWeight="SemiBold" Margin="0,22,0,6" />
+                        <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{ui:Tr Onb.NameLabel}" MaxLength="40" FontSize="17" Padding="10,8"
+                                 Background="{DynamicResource Inset}" Foreground="{DynamicResource Text}" BorderBrush="{DynamicResource BorderStrong}"
+                                 CaretBrush="{DynamicResource Text}" />
+                        <TextBlock Text="{ui:Tr Onb.NamePrivacy}" Style="{StaticResource Small}" Margin="0,6,0,0" />
+                        <TextBlock Text="{ui:Tr Onb.NameFormat}" FontSize="14" FontWeight="SemiBold" Margin="0,22,0,8" />
+                        <ItemsControl ItemsSource="{Binding NameFormats.Options}" Style="{StaticResource Pills}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{ui:Tr Onb.PreviewTitle}" Style="{StaticResource Heading}" />
+                        <Border Background="#0D0F13" CornerRadius="9" Padding="0,0,0,6" Margin="0,0,0,14">
+                            <StackPanel>
+                                <DockPanel Margin="10,8">
+                                    <Border Background="#FF5C8A" CornerRadius="4" Padding="6,1" Margin="0,0,8,0">
+                                        <TextBlock Text="GT3" FontSize="11" FontWeight="Bold" Foreground="#2B0712" />
+                                    </Border>
+                                    <TextBlock Text="{ui:Tr Overlay.standings}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold"
+                                               FontSize="15" Foreground="#E8EAEE" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <ItemsControl ItemsSource="{Binding StandingsRows}" ItemTemplate="{StaticResource PreviewRowTemplate}" Focusable="False" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#0D0F13" CornerRadius="9" Padding="0,0,0,6">
+                            <StackPanel>
+                                <TextBlock Text="{ui:Tr Overlay.relative}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold"
+                                           FontSize="15" Foreground="#E8EAEE" Margin="10,8" />
+                                <ItemsControl ItemsSource="{Binding RelativeRows}" ItemTemplate="{StaticResource PreviewRowTemplate}" Focusable="False" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 3. Jogo -->
+                <StackPanel Visibility="{Binding Step, Converter={StaticResource EqualsVisibility}, ConverterParameter=3}" MaxWidth="760"
+                            HorizontalAlignment="Left">
+                    <TextBlock Text="{ui:Tr Onb.GameTitle}" Style="{StaticResource Title}" />
+                    <TextBlock Text="{ui:Tr Onb.GameBody}" Style="{StaticResource Body}" Margin="0,0,0,22" />
+                    <ItemsControl ItemsSource="{Binding Games}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type core:GameInfo}">
+                                <Border Style="{StaticResource Panel}" Margin="0,0,0,10">
+                                    <DockPanel>
+                                        <Border x:Name="Mark" Width="40" Height="40" CornerRadius="10" Background="{DynamicResource ChipSuccessBg}"
+                                                Margin="0,0,14,0">
+                                            <Viewbox Width="20" Height="20">
+                                                <Canvas Width="24" Height="24">
+                                                    <Path x:Name="Check" Data="{StaticResource IconCheck}" Stroke="{DynamicResource SuccessText}" StrokeThickness="3"
+                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                                </Canvas>
+                                            </Viewbox>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" />
+                                            <TextBlock x:Name="Status" Text="{ui:Tr Onb.GameFound}" Style="{StaticResource Small}" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Installed}" Value="False">
+                                        <Setter TargetName="Mark" Property="Background" Value="{DynamicResource Surface3}" />
+                                        <Setter TargetName="Check" Property="Stroke" Value="{DynamicResource TextMuted}" />
+                                        <Setter TargetName="Status" Property="Text" Value="{ui:Tr Onb.GameNotFound}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Border Style="{StaticResource Panel}" Background="Transparent" BorderBrush="{DynamicResource BorderStrong}" Margin="0,0,0,22">
+                        <DockPanel>
+                            <Border Width="40" Height="40" CornerRadius="10" BorderBrush="{DynamicResource BorderStrong}" BorderThickness="1"
+                                    Margin="0,0,14,0">
+                                <TextBlock Text="+" FontSize="20" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{ui:Tr Onb.GameMore}" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Text2}" />
+                                <TextBlock Text="{ui:Tr Onb.GameMoreDesc}" Style="{StaticResource Small}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Background="{DynamicResource AppAccBg}" BorderBrush="{DynamicResource AppAccBd}" BorderThickness="1" CornerRadius="12" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="{ui:Tr Onb.TipTitle}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource AppAccText}" />
+                            <TextBlock Text="{ui:Tr Onb.TipBody}" Style="{StaticResource Body}" FontSize="14" LineHeight="21" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 4. Overlays (redesenho de 2026-11-18, L.23): num passo só, sem rolagem a 1100×720; a margem do passo é a
+                     do canvas (40 dos lados, 26 em cima), mais justa que a dos outros passos -->
+                <StackPanel x:Name="PacksStep" Margin="-8,-10,-8,-20"
+                            Visibility="{Binding Step, Converter={StaticResource EqualsVisibility}, ConverterParameter=4}">
+                    <TextBlock Text="{ui:Tr Onb.OvTitle}" Style="{StaticResource Title}" FontSize="34" LineHeight="38"
+                               LineStackingStrategy="BlockLineHeight" Margin="0" />
+                    <TextBlock Text="{ui:Tr Onb.OvBody}" Style="{StaticResource Body}" FontSize="15" LineHeight="20" Margin="0,4,0,0" />
+                    <ItemsControl ItemsSource="{Binding Packs}" Focusable="False" Margin="0,18,-12,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type ob:CardOption}">
+                                <RadioButton Style="{StaticResource PackCard}" IsChecked="{Binding IsSelected}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{ui:Tr Onb.OvLater}" FontSize="13" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                    <!-- Tela dos overlays (L.20): onde eles nascem; muda depois em Configurações › Tela dos overlays -->
+                    <Border Background="{DynamicResource Surface2}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="12"
+                            Padding="18,16" Margin="0,16,0,0" Visibility="{Binding HasScreens, Converter={StaticResource BoolToVisibility}}">
+                        <pages:ScreenPicker DataContext="{Binding Screens}" />
+                    </Border>
+                </StackPanel>
+
+                <!-- 5. Preferências -->
+                <StackPanel Visibility="{Binding Step, Converter={StaticResource EqualsVisibility}, ConverterParameter=5}" MaxWidth="760"
+                            HorizontalAlignment="Left">
+                    <TextBlock Text="{ui:Tr Onb.PrefTitle}" Style="{StaticResource Title}" Margin="0,0,0,16" />
+                    <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding StartWithWindows}"
+                              Content="{ui:Tr Settings.StartWithWindows}" ui:Ui.Description="{ui:Tr Onb.StartWithWindowsDesc}" />
+                    <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding StartMinimized}"
+                              Content="{ui:Tr Settings.StartMinimized}" ui:Ui.Description="{ui:Tr Settings.StartMinimizedDesc}" />
+                    <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding CloseToTray}"
+                              Content="{ui:Tr Settings.CloseToTray}" ui:Ui.Description="{ui:Tr Settings.CloseToTrayDesc}" />
+                    <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="2,12,0,0">
+                        <StackPanel>
+                            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Settings.Temperature}">
+                                <ItemsControl ItemsSource="{Binding Temperature.Options}" Style="{StaticResource Pills}" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Settings.Speed}">
+                                <ItemsControl ItemsSource="{Binding Speed.Options}" Style="{StaticResource Pills}" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Settings.Fuel}">
+                                <ItemsControl ItemsSource="{Binding Fuel.Options}" Style="{StaticResource Pills}" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Onb.Theme}">
+                                <ItemsControl ItemsSource="{Binding Theme.Options}" Style="{StaticResource Pills}" />
+                            </HeaderedContentControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 6. Pronto -->
+                <Grid Visibility="{Binding Step, Converter={StaticResource EqualsVisibility}, ConverterParameter=6}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="380" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{Binding DoneTitle}" Style="{StaticResource Title}" FontSize="42" />
+                        <TextBlock Text="{ui:Tr Onb.DoneBody}" Style="{StaticResource Body}" Margin="0,0,0,22" />
+                        <ItemsControl ItemsSource="{Binding Keys}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type ob:KeyRow}">
+                                    <DockPanel Margin="0,0,0,10">
+                                        <Border Background="{DynamicResource Inset}" BorderBrush="{DynamicResource BorderStrong}" BorderThickness="1"
+                                                CornerRadius="6" Padding="10,5" MinWidth="130" Margin="0,0,14,0">
+                                            <TextBlock Text="{Binding Keys}" Style="{StaticResource Text.Mono}" FontSize="13" HorizontalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Description}" FontSize="15" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Border Style="{StaticResource Panel}">
+                            <StackPanel>
+                                <TextBlock Text="{ui:Tr Onb.Summary}" Style="{StaticResource Heading}" />
+                                <ItemsControl ItemsSource="{Binding Summary}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type ob:SummaryRow}">
+                                            <DockPanel Margin="0,6">
+                                                <TextBlock Text="{Binding Key}" FontSize="14" Foreground="{DynamicResource TextMuted}" Width="140" />
+                                                <TextBlock Text="{Binding Value}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="{ui:Tr Onb.SupportNote}" Style="{StaticResource Small}" LineHeight="19" Margin="2,14,2,0" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

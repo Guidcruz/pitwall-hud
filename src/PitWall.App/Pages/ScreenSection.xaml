@@ -1,0 +1,254 @@
+<!-- Configurações › Tela dos overlays (docs/03 §2, L.23; canvas Configuracoes.dc.html), de cima para baixo: a frase, a faixa
+     "Agora", os cartões de rádio à esquerda e a miniatura grande e clicável à direita, "Trazer todos para a Tela N" e o
+     rodapé da numeração. DataContext = SettingsPageViewModel (a escolha em Screens). -->
+<UserControl x:Class="PitWall.App.Pages.ScreenSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:pages="clr-namespace:PitWall.App.Pages"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=pages:SettingsPageViewModel}">
+    <UserControl.Resources>
+        <!-- Cartão de rádio (componente 5): raio 12, bolinha de 16 px; o que vale fica no acento -->
+        <Style x:Key="ScreenCardRadio" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" CornerRadius="12" BorderThickness="1" BorderBrush="{DynamicResource Border}"
+                                Background="{DynamicResource Surface2}" Padding="14,8" MinHeight="48">
+                            <DockPanel>
+                                <Border x:Name="Ring" DockPanel.Dock="Left" Width="16" Height="16" CornerRadius="8" BorderThickness="1.5"
+                                        BorderBrush="{DynamicResource TextFaint}" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <Ellipse x:Name="Dot" Width="8" Height="8" Fill="Transparent" />
+                                </Border>
+                                <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="False" />
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderStrong}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AppAccBg}" />
+                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                                <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource AppAccText}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccHi}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- O foco do teclado numa tela da miniatura (L.25): um anel por dentro, na cor do texto, visível também na tela que
+             vale (já no acento). Pelo FocusVisualStyle, que o WPF só desenha no foco vindo do teclado, não no clique
+             (revisão 1). -->
+        <Style x:Key="ScreenThumbFocus">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border x:Name="FocusRing" CornerRadius="4" BorderThickness="2" BorderBrush="{DynamicResource Text}" Margin="3"
+                                SnapsToDevicePixels="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Uma tela da miniatura, botão: o número, o tamanho e, na que vale, "os overlays nascem aqui" -->
+        <Style x:Key="ScreenThumbButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ScreenThumbFocus}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="6" BorderThickness="1" BorderBrush="{DynamicResource BorderStrong}"
+                                Background="{DynamicResource Surface3}" Padding="4">
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <TextBlock x:Name="Number" Text="{Binding Number}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold"
+                                                   FontSize="22" LineHeight="24" LineStackingStrategy="BlockLineHeight" />
+                                        <Ellipse Width="8" Height="8" Fill="{DynamicResource SuccessText}" VerticalAlignment="Center" Margin="8,0,0,0"
+                                                 Visibility="{Binding HasGame, Converter={StaticResource BoolToVisibility}}" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Size}" Style="{StaticResource Text.Mono}" FontSize="11" Foreground="{DynamicResource Text2}"
+                                               HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                    <TextBlock Text="{ui:Tr Screen.BornHere}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AppAccHi}"
+                                               HorizontalAlignment="Center" Margin="0,2,0,0"
+                                               Visibility="{Binding IsTarget, Converter={StaticResource BoolToVisibility}}" />
+                                </StackPanel>
+                            </Viewbox>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsTarget}" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="2" />
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AppAccBg}" />
+                                <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource AppAccHi}" />
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccHi}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Duas colunas a 1440×810 e a 1600×900; numa janela mais estreita (1280×720, 1152×648 e a largura mínima) a seção
+         passa para uma coluna só (ScreenSection.xaml.cs): a escala
+         embaixo da frase "Agora", a miniatura embaixo dos cartões (encolhendo se o painel tiver menos de 458 px) e o botão
+         "Trazer todos" embaixo da frase dele. -->
+    <StackPanel x:Name="Root">
+        <TextBlock Text="{ui:Tr Screen.Desc}" FontSize="14" LineHeight="20" Foreground="{DynamicResource Text2}" TextWrapping="Wrap"
+                   MaxWidth="760" HorizontalAlignment="Left" />
+
+        <!-- A frase "Agora" vem primeiro: o que vale, e à direita a escala inicial pela altura da tela -->
+        <Border x:Name="NowStrip" Margin="0,14,0,0" Padding="14,12" CornerRadius="12" Background="{DynamicResource ChipSuccessBg}"
+                BorderBrush="{DynamicResource ChipSuccessBd}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Ellipse Width="10" Height="10" Fill="{DynamicResource SuccessText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBlock Grid.Column="1" Text="{ui:Tr Screen.Now}" FontSize="11" FontWeight="SemiBold" Typography.Capitals="AllSmallCaps"
+                           Foreground="{DynamicResource SuccessText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBlock x:Name="NowText" Grid.Column="2" ui:Emphasis.Text="{Binding Screens.Status}" FontSize="15" TextWrapping="Wrap"
+                           VerticalAlignment="Center" />
+                <TextBlock x:Name="ScaleNote" Grid.Column="3" ui:Emphasis.Text="{Binding Screens.ScaleNote}"
+                           ui:Emphasis.BoldForeground="{DynamicResource Text}" FontSize="13" Foreground="{DynamicResource Text2}"
+                           TextWrapping="Wrap" VerticalAlignment="Center" Margin="16,0,0,0" />
+            </Grid>
+        </Border>
+
+        <!-- Os cartões de rádio e a miniatura grande -->
+        <Grid x:Name="ChoiceGrid" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="GapColumn" Width="24" />
+                <ColumnDefinition x:Name="ThumbColumn" Width="458" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ItemsControl x:Name="Cards" ItemsSource="{Binding Screens.Cards}" Focusable="False" AutomationProperties.Name="{ui:Tr Screen.Group}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type pages:ScreenCard}">
+                        <RadioButton Style="{StaticResource ScreenCardRadio}" IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Name}">
+                            <DockPanel>
+                                <Border DockPanel.Dock="Right" Style="{StaticResource Badge.Soon}" Margin="12,0,0,0"
+                                        Visibility="{Binding IsGameChoice, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{ui:Tr Screen.DefaultBadge}" Style="{StaticResource BadgeText}" />
+                                </Border>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0"
+                                            Visibility="{Binding HasGame, Converter={StaticResource BoolToVisibility}}">
+                                    <Ellipse Width="8" Height="8" Fill="{DynamicResource SuccessText}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <TextBlock Text="{ui:Tr Screen.GameHere}" FontSize="13" Foreground="{DynamicResource SuccessText}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <StackPanel VerticalAlignment="Center">
+                                    <WrapPanel>
+                                        <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                        <TextBlock Text="{Binding Size}" Style="{StaticResource Text.Mono}" FontSize="12" Foreground="{DynamicResource Text2}"
+                                                   VerticalAlignment="Center" Margin="0,0,12,0"
+                                                   Visibility="{Binding Size, Converter={StaticResource EmptyToCollapsed}}" />
+                                        <TextBlock Text="{Binding Note}" FontSize="13" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"
+                                                   Visibility="{Binding Note, Converter={StaticResource EmptyToCollapsed}}" />
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding Description}" FontSize="13" Foreground="{DynamicResource Text2}" TextWrapping="Wrap"
+                                               Visibility="{Binding Description, Converter={StaticResource EmptyToCollapsed}}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </RadioButton>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border x:Name="ThumbBox" Grid.Column="2" Padding="23,15,23,11" CornerRadius="12" Background="{DynamicResource Inset}"
+                    BorderBrush="{DynamicResource Border}" BorderThickness="1" VerticalAlignment="Top" HorizontalAlignment="Left" MaxWidth="458">
+                <StackPanel>
+                    <!-- A disposição cabe em 410×230 mantendo a proporção (docs/05 §5.23, ScreenList.Thumbnails); num painel
+                         mais estreito que a caixa, encolhe junto -->
+                    <Viewbox x:Name="ThumbScale" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                    <!-- Cada tela é um botão na ordem do Tab, depois dos cartões (L.25); o leitor de tela vê os botões, com o nome -->
+                    <ui:ButtonList x:Name="Thumbs" ItemsSource="{Binding Screens.Thumbs}" Width="{Binding Screens.BoxWidth}"
+                                   Height="{Binding Screens.BoxHeight}" Focusable="False" AutomationProperties.Name="{ui:Tr Screen.Layout}">
+                        <ui:ButtonList.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <Canvas />
+                            </ItemsPanelTemplate>
+                        </ui:ButtonList.ItemsPanel>
+                        <ui:ButtonList.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                                <Setter Property="Canvas.Top" Value="{Binding Top}" />
+                            </Style>
+                        </ui:ButtonList.ItemContainerStyle>
+                        <ui:ButtonList.ItemTemplate>
+                            <DataTemplate DataType="{x:Type pages:ScreenThumbItem}">
+                                <Button Style="{StaticResource ScreenThumbButton}" Width="{Binding Width}" Height="{Binding Height}"
+                                        Command="{Binding Choose}" AutomationProperties.Name="{Binding Name}" ToolTip="{Binding Name}" />
+                            </DataTemplate>
+                        </ui:ButtonList.ItemTemplate>
+                    </ui:ButtonList>
+                    </Viewbox>
+                    <!-- Legenda: a tela que vale, a do jogo e o clique -->
+                    <Grid x:Name="Legend" Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="12" Height="12" CornerRadius="3" BorderThickness="2" BorderBrush="{DynamicResource AppAccText}"
+                                    Background="{DynamicResource AppAccBg}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBlock Text="{ui:Tr Screen.LegendTarget}" FontSize="12" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
+                            <Ellipse Width="8" Height="8" Fill="{DynamicResource SuccessText}" VerticalAlignment="Center" Margin="16,0,6,0" />
+                            <TextBlock Text="{ui:Tr Screen.LegendGame}" FontSize="12" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{ui:Tr Screen.ClickToChoose}" FontSize="12" Foreground="{DynamicResource TextMuted}"
+                                   TextWrapping="Wrap" TextAlignment="Right" VerticalAlignment="Center" Margin="16,0,0,0" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Trazer todos para a Tela N -->
+        <Border Margin="0,18,0,0" Padding="0,16,0,0" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <Button x:Name="BringAllButton" DockPanel.Dock="Right" Style="{StaticResource Button.Secondary}" MinHeight="40" Margin="20,0,0,0"
+                        VerticalAlignment="Center"
+                        Content="{Binding Screens.BringAllLabel}" Command="{Binding BringAllCommand}" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{ui:Tr Screen.BringAll}" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Screens.BringAllDescription}" FontSize="13" LineHeight="18" Foreground="{DynamicResource Text2}"
+                               TextWrapping="Wrap" MaxWidth="640" HorizontalAlignment="Left" Margin="0,3,0,0" />
+                    <TextBlock Text="{Binding BringAllMessage}" FontSize="13" Foreground="{DynamicResource AppAccText}" TextWrapping="Wrap" Margin="0,4,0,0"
+                               Visibility="{Binding BringAllMessage, Converter={StaticResource EmptyToCollapsed}}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <TextBlock Text="{ui:Tr Screen.Numbering}" FontSize="13" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,18,0,0" />
+    </StackPanel>
+</UserControl>

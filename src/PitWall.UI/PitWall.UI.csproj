@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PitWall.Core\PitWall.Core.csproj" />
+    <ProjectReference Include="..\PitWall.Settings\PitWall.Settings.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Uma pasta por família: o WPF lê "Barlow Condensed" como Barlow + largura Condensed
+         e, com tudo numa pasta só, acaba usando a Barlow normal. -->
+    <Resource Include="Resources\Fonts\**\*.ttf" />
+  </ItemGroup>
+
+</Project>

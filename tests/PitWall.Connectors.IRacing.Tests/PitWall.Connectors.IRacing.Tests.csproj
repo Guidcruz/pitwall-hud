@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="FluentAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- YAMLs da corrida de conferência em Oulton Park, com nomes e IDs trocados (tools/qa/anonymize-session-yaml.ps1). -->
+    <None Include="Data\*.yaml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- O EnsureExactCounter antes de ler o contador de alocação cru (decisão 31 da auditoria de 27/11). -->
+    <Compile Include="..\PitWall.Core.Tests\AllocationProbe.cs" Link="AllocationProbe.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PitWall.Connectors.IRacing\PitWall.Connectors.IRacing.csproj" />
+  </ItemGroup>
+
+</Project>

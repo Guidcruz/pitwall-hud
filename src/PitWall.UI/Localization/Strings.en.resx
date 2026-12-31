@@ -1,0 +1,4531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Name" xml:space="preserve">
+    <value>PitWall HUD</value>
+  </data>
+  <data name="Nav.Overlays" xml:space="preserve">
+    <value>Overlays</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Nav.Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="Nav.Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Nav.About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Head.EditMode" xml:space="preserve">
+    <value>Edit mode</value>
+  </data>
+  <data name="Game.Waiting" xml:space="preserve">
+    <value>Waiting for the game…</value>
+  </data>
+  <data name="Badge.Soon" xml:space="preserve">
+    <value>Soon</value>
+  </data>
+  <data name="Badge.Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Settings.Appearance" xml:space="preserve">
+    <value>App appearance</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings.Accent" xml:space="preserve">
+    <value>Accent color</value>
+  </data>
+  <data name="Accent.Amber" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Accent.Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Accent.Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Accent.Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Accent.Violet" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Settings.LanguageRegion" xml:space="preserve">
+    <value>Language &amp; region</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>App language</value>
+  </data>
+  <data name="Lang.Auto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Lang.Portuguese" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="Lang.English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Lang.Spanish" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Settings.DetectedLanguage" xml:space="preserve">
+    <value>Detected from Windows: {0}</value>
+  </data>
+  <data name="Error.Unexpected" xml:space="preserve">
+    <value>Something went wrong. The error was logged and the app is still running.</value>
+  </data>
+  <data name="Error.Startup" xml:space="preserve">
+    <value>PitWall HUD could not start.
+
+{0}
+
+Data folder: {1}
+
+If a file is in use by another program (antivirus, OneDrive syncing), wait a moment and open the app again.</value>
+  </data>
+  <data name="Game.Connected" xml:space="preserve">
+    <value>Game connected · {0} Hz</value>
+  </data>
+  <data name="Game.Replay" xml:space="preserve">
+    <value>Recording · {0} Hz</value>
+  </data>
+  <data name="Game.SessionSummary" xml:space="preserve">
+    <value>{0} · {1} · {2} drivers</value>
+  </data>
+  <data name="Session.Unknown" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Session.Practice" xml:space="preserve">
+    <value>Practice</value>
+  </data>
+  <data name="Session.Qualify" xml:space="preserve">
+    <value>Qualifying</value>
+  </data>
+  <data name="Session.Warmup" xml:space="preserve">
+    <value>Warmup</value>
+  </data>
+  <data name="Session.Race" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="Debug.Title" xml:space="preserve">
+    <value>Telemetry diagnostics</value>
+  </data>
+  <data name="Debug.Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Debug.Live" xml:space="preserve">
+    <value>Live game</value>
+  </data>
+  <data name="Debug.OpenRecording" xml:space="preserve">
+    <value>Open recording…</value>
+  </data>
+  <data name="Debug.RecordingFilter" xml:space="preserve">
+    <value>PitWall HUD recordings</value>
+  </data>
+  <data name="Debug.Record" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="Debug.StopRecording" xml:space="preserve">
+    <value>Stop recording</value>
+  </data>
+  <data name="Debug.RecordingStatus" xml:space="preserve">
+    <value>Recording · {0} frames · {1}</value>
+  </data>
+  <data name="Debug.OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Debug.Speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Debug.Session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Debug.Player" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="Debug.Track" xml:space="preserve">
+    <value>Track</value>
+  </data>
+  <data name="Debug.Remaining" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="Debug.Weather" xml:space="preserve">
+    <value>Weather</value>
+  </data>
+  <data name="Debug.WeatherValue" xml:space="preserve">
+    <value>Track {0:0.0} °C · air {1:0.0} °C</value>
+  </data>
+  <data name="Debug.Fuel" xml:space="preserve">
+    <value>Fuel</value>
+  </data>
+  <data name="Debug.FuelValue" xml:space="preserve">
+    <value>{0:0.0} L · tank {1:0.0} L · max {2:0.0} L</value>
+  </data>
+  <data name="Debug.Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Debug.PositionValue" xml:space="preserve">
+    <value>P{0} overall · P{1} in class</value>
+  </data>
+  <data name="Debug.Lap" xml:space="preserve">
+    <value>Lap</value>
+  </data>
+  <data name="Debug.LastBest" xml:space="preserve">
+    <value>Last / best</value>
+  </data>
+  <data name="Debug.Incidents" xml:space="preserve">
+    <value>Incidents</value>
+  </data>
+  <data name="Debug.Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Debug.OnTrack" xml:space="preserve">
+    <value>On track</value>
+  </data>
+  <data name="Debug.InGarage" xml:space="preserve">
+    <value>In garage</value>
+  </data>
+  <data name="Debug.OffCar" xml:space="preserve">
+    <value>Out of the car</value>
+  </data>
+  <data name="Debug.NoData" xml:space="preserve">
+    <value>No data. Open the game and get in a car, or open a recording.</value>
+  </data>
+  <data name="Debug.Col.Pos" xml:space="preserve">
+    <value>P</value>
+  </data>
+  <data name="Debug.Col.ClassPos" xml:space="preserve">
+    <value>Cl</value>
+  </data>
+  <data name="Debug.Col.Number" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Debug.Col.Driver" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="Debug.Col.Class" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="Debug.Col.Rating" xml:space="preserve">
+    <value>iR</value>
+  </data>
+  <data name="Debug.Col.License" xml:space="preserve">
+    <value>Lic</value>
+  </data>
+  <data name="Debug.Col.Lap" xml:space="preserve">
+    <value>Lap</value>
+  </data>
+  <data name="Debug.Col.Pct" xml:space="preserve">
+    <value>Lap %</value>
+  </data>
+  <data name="Debug.Col.Gap" xml:space="preserve">
+    <value>Gap</value>
+  </data>
+  <data name="Debug.Col.Last" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Debug.Col.Best" xml:space="preserve">
+    <value>Best</value>
+  </data>
+  <data name="Debug.Col.Pit" xml:space="preserve">
+    <value>Pit</value>
+  </data>
+  <data name="Debug.Col.Surface" xml:space="preserve">
+    <value>Surface</value>
+  </data>
+  <data name="Debug.PitService" xml:space="preserve">
+    <value>Pit menu</value>
+  </data>
+  <data name="Debug.PitServiceNone" xml:space="preserve">
+    <value>nothing selected</value>
+  </data>
+  <data name="Std.Leader" xml:space="preserve">
+    <value>Leader</value>
+  </data>
+  <data name="Std.LapsDown" xml:space="preserve">
+    <value>+{0}L</value>
+  </data>
+  <data name="Unit.LapsShort" xml:space="preserve">
+    <value>{0}L</value>
+  </data>
+  <data name="Unit.Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Unit.Hours" xml:space="preserve">
+    <value>{0}h</value>
+  </data>
+  <data name="Unit.HoursMinutes" xml:space="preserve">
+    <value>{0}h{1:00}</value>
+  </data>
+  <data name="Status.OffTrack" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="Status.Towed" xml:space="preserve">
+    <value>TOW</value>
+  </data>
+  <data name="Status.Disconnected" xml:space="preserve">
+    <value>DC</value>
+  </data>
+  <data name="Status.Black" xml:space="preserve">
+    <value>BLACK</value>
+  </data>
+  <data name="Status.Meatball" xml:space="preserve">
+    <value>MEATBALL</value>
+  </data>
+  <data name="Status.Blue" xml:space="preserve">
+    <value>BLUE</value>
+  </data>
+  <data name="Status.OffTrack.Title" xml:space="preserve">
+    <value>Off track</value>
+  </data>
+  <data name="Status.Towed.Title" xml:space="preserve">
+    <value>Being towed to the pits</value>
+  </data>
+  <data name="Status.Disconnected.Title" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="Status.Black.Title" xml:space="preserve">
+    <value>Black flag (penalty)</value>
+  </data>
+  <data name="Status.Meatball.Title" xml:space="preserve">
+    <value>Mandatory repair (meatball)</value>
+  </data>
+  <data name="Status.Blue.Title" xml:space="preserve">
+    <value>Blue flag (faster car approaching)</value>
+  </data>
+  <data name="Debug.Sof" xml:space="preserve">
+    <value>SOF</value>
+  </data>
+  <data name="Debug.Col.IrDelta" xml:space="preserve">
+    <value>±iR</value>
+  </data>
+  <data name="Debug.Col.Int" xml:space="preserve">
+    <value>Int</value>
+  </data>
+  <data name="Debug.Col.Stint" xml:space="preserve">
+    <value>Stint</value>
+  </data>
+  <data name="Debug.Col.Tire" xml:space="preserve">
+    <value>Tire</value>
+  </data>
+  <data name="Debug.Col.Gained" xml:space="preserve">
+    <value>+/−</value>
+  </data>
+  <data name="Debug.Col.Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Overlay.standings" xml:space="preserve">
+    <value>Standings</value>
+  </data>
+  <data name="Overlay.relative" xml:space="preserve">
+    <value>Relative</value>
+  </data>
+  <data name="Overlay.inputs" xml:space="preserve">
+    <value>Inputs</value>
+  </data>
+  <data name="Overlay.inputs.trace" xml:space="preserve">
+    <value>Inputs · trace</value>
+  </data>
+  <data name="Overlay.inputs.pedals" xml:space="preserve">
+    <value>Inputs · pedals</value>
+  </data>
+  <data name="Overlay.inputs.wheel" xml:space="preserve">
+    <value>Inputs · wheel</value>
+  </data>
+  <data name="Overlay.fuel" xml:space="preserve">
+    <value>Fuel</value>
+  </data>
+  <data name="Overlay.session" xml:space="preserve">
+    <value>Session &amp; weather</value>
+  </data>
+  <data name="Overlay.delta" xml:space="preserve">
+    <value>Delta</value>
+  </data>
+  <data name="Overlay.radar" xml:space="preserve">
+    <value>Radar</value>
+  </data>
+  <data name="Overlay.map" xml:space="preserve">
+    <value>Track map</value>
+  </data>
+  <data name="Overlay.GhostDisabled" xml:space="preserve">
+    <value>Off · double-click to turn on</value>
+  </data>
+  <data name="Edit.Banner" xml:space="preserve">
+    <value>EDIT MODE · drag to move, pull the corners to resize · edges snap to other overlays and the screen · sample data, at race size</value>
+  </data>
+  <data name="Edit.ExitHint" xml:space="preserve">
+    <value>Ctrl+Shift+E exits</value>
+  </data>
+  <data name="Edit.SnapHint" xml:space="preserve">
+    <value>Alt: free</value>
+  </data>
+  <data name="Edit.Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Edit.Coords" xml:space="preserve">
+    <value>x {0} · y {1} · {2}×{3} · {4}%</value>
+  </data>
+  <data name="Edit.KeysHint" xml:space="preserve">
+    <value>Arrows move · Shift: 8 px · Ctrl+Z undoes</value>
+  </data>
+  <data name="Edit.Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Scale.ScreenPill" xml:space="preserve">
+    <value>Screen · {0}%</value>
+  </data>
+  <data name="Std.ClassCars" xml:space="preserve">
+    <value>{0} cars</value>
+  </data>
+  <data name="Std.ClassHidden" xml:space="preserve">
+    <value>{0} hidden</value>
+  </data>
+  <data name="ShowIn.Practice" xml:space="preserve">
+    <value>Practice</value>
+  </data>
+  <data name="ShowIn.Qualify" xml:space="preserve">
+    <value>Qualifying</value>
+  </data>
+  <data name="ShowIn.Race" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="ShowIn.Sum.All" xml:space="preserve">
+    <value>Practice, qualifying and race</value>
+  </data>
+  <data name="ShowIn.Sum.PracticeQualify" xml:space="preserve">
+    <value>Practice and qualifying</value>
+  </data>
+  <data name="ShowIn.Sum.PracticeRace" xml:space="preserve">
+    <value>Practice and race</value>
+  </data>
+  <data name="ShowIn.Sum.QualifyRace" xml:space="preserve">
+    <value>Qualifying and race</value>
+  </data>
+  <data name="ShowIn.Sum.Practice" xml:space="preserve">
+    <value>Practice only</value>
+  </data>
+  <data name="ShowIn.Sum.Qualify" xml:space="preserve">
+    <value>Qualifying only</value>
+  </data>
+  <data name="ShowIn.Sum.Race" xml:space="preserve">
+    <value>Race only</value>
+  </data>
+  <data name="ShowIn.Sum.None" xml:space="preserve">
+    <value>In no session</value>
+  </data>
+  <data name="Overlays.Enabled" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Std.Col.Cl" xml:space="preserve">
+    <value>Cl</value>
+  </data>
+  <data name="Std.Col.Overall" xml:space="preserve">
+    <value>Ovr</value>
+  </data>
+  <data name="Std.Col.Number" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Std.Col.Driver" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="Std.Col.Car" xml:space="preserve">
+    <value>Car</value>
+  </data>
+  <data name="Std.Col.Rating" xml:space="preserve">
+    <value>Lic · iR · ±iR</value>
+  </data>
+  <data name="Std.Col.License" xml:space="preserve">
+    <value>Lic</value>
+  </data>
+  <data name="Std.Col.IRating" xml:space="preserve">
+    <value>iR</value>
+  </data>
+  <data name="Std.Col.IRatingDelta" xml:space="preserve">
+    <value>±iR</value>
+  </data>
+  <data name="Std.Col.Gained" xml:space="preserve">
+    <value>Pos</value>
+  </data>
+  <data name="Std.Col.Pit" xml:space="preserve">
+    <value>Pit</value>
+  </data>
+  <data name="Std.InPit" xml:space="preserve">
+    <value>PIT</value>
+  </data>
+  <data name="Std.Col.Tire" xml:space="preserve">
+    <value>Tire</value>
+  </data>
+  <data name="Std.Col.Stint" xml:space="preserve">
+    <value>Stint</value>
+  </data>
+  <data name="Std.Col.Last" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Std.Col.Best" xml:space="preserve">
+    <value>Best</value>
+  </data>
+  <data name="Std.Col.Gap" xml:space="preserve">
+    <value>Gap</value>
+  </data>
+  <data name="Std.Col.Interval" xml:space="preserve">
+    <value>Int</value>
+  </data>
+  <data name="Std.Col.Trend" xml:space="preserve">
+    <value>Pace</value>
+  </data>
+  <data name="Std.Info.TimeLeft" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Std.Info.LapsPrefix" xml:space="preserve">
+    <value>Laps left</value>
+  </data>
+  <data name="Std.Info.LapsValue" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Std.Info.Lap" xml:space="preserve">
+    <value>Lap</value>
+  </data>
+  <data name="Std.Info.TrackTemp" xml:space="preserve">
+    <value>Track</value>
+  </data>
+  <data name="Std.Info.AirTemp" xml:space="preserve">
+    <value>Air</value>
+  </data>
+  <data name="Std.Info.Rain" xml:space="preserve">
+    <value>{0}% rain</value>
+  </data>
+  <data name="Std.Info.TimeOfDay" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Std.Info.MyIRating" xml:space="preserve">
+    <value>Your iR</value>
+  </data>
+  <data name="Tire.DryLetter" xml:space="preserve">
+    <value>D</value>
+  </data>
+  <data name="Tire.WetLetter" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="Tire.Dry" xml:space="preserve">
+    <value>Dry</value>
+  </data>
+  <data name="Tire.Wet" xml:space="preserve">
+    <value>Wet</value>
+  </data>
+  <data name="Wet.Dry" xml:space="preserve">
+    <value>Dry</value>
+  </data>
+  <data name="Wet.MostlyDry" xml:space="preserve">
+    <value>Mostly dry</value>
+  </data>
+  <data name="Wet.VeryLightlyWet" xml:space="preserve">
+    <value>Very lightly wet</value>
+  </data>
+  <data name="Wet.LightlyWet" xml:space="preserve">
+    <value>Lightly wet</value>
+  </data>
+  <data name="Wet.ModeratelyWet" xml:space="preserve">
+    <value>Moderately wet</value>
+  </data>
+  <data name="Wet.VeryWet" xml:space="preserve">
+    <value>Very wet</value>
+  </data>
+  <data name="Wet.ExtremelyWet" xml:space="preserve">
+    <value>Extremely wet</value>
+  </data>
+  <data name="Rel.Title" xml:space="preserve">
+    <value>RELATIVE</value>
+  </data>
+  <data name="Rel.FasterClass" xml:space="preserve">
+    <value>{0} #{1} approaching · {2}s behind · gaining {3}s/lap</value>
+  </data>
+  <data name="Rel.FasterClassShort" xml:space="preserve">
+    <value>{0} #{1} approaching · {2}s behind</value>
+  </data>
+  <data name="Fuel.Title" xml:space="preserve">
+    <value>FUEL</value>
+  </data>
+  <data name="Fuel.LapOf" xml:space="preserve">
+    <value>Lap {0}/{1}</value>
+  </data>
+  <data name="Fuel.LapOnly" xml:space="preserve">
+    <value>Lap {0}</value>
+  </data>
+  <data name="Fuel.BoxNowLaps" xml:space="preserve">
+    <value>BOX THIS LAP · {0} laps in the tank</value>
+  </data>
+  <data name="Fuel.Stat.LapsInTank" xml:space="preserve">
+    <value>Laps in tank</value>
+  </data>
+  <data name="Fuel.Stat.Average" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="Fuel.Stat.LastLap" xml:space="preserve">
+    <value>Last lap</value>
+  </data>
+  <data name="Fuel.Stat.LapsLeft" xml:space="preserve">
+    <value>Laps left</value>
+  </data>
+  <data name="Fuel.Stat.Stops" xml:space="preserve">
+    <value>Stops</value>
+  </data>
+  <data name="Fuel.Stat.Stretch" xml:space="preserve">
+    <value>Stretch the stint</value>
+  </data>
+  <data name="Fuel.Stat.TestStint" xml:space="preserve">
+    <value>Test stint</value>
+  </data>
+  <data name="Fuel.Sub.ToFlag" xml:space="preserve">
+    <value>makes it to the flag</value>
+  </data>
+  <data name="Fuel.Sub.BelowWarning" xml:space="preserve">
+    <value>below the warning</value>
+  </data>
+  <data name="Fuel.Sub.AtAverage" xml:space="preserve">
+    <value>at average use</value>
+  </data>
+  <data name="Fuel.Sub.LastN" xml:space="preserve">
+    <value>last {0} laps</value>
+  </data>
+  <data name="Fuel.Sub.WholeRace" xml:space="preserve">
+    <value>whole race</value>
+  </data>
+  <data name="Fuel.Sub.Estimated" xml:space="preserve">
+    <value>estimated</value>
+  </data>
+  <data name="Fuel.Sub.VsAverage" xml:space="preserve">
+    <value>{0} vs average</value>
+  </data>
+  <data name="Fuel.Sub.UntilFlag" xml:space="preserve">
+    <value>to the flag</value>
+  </data>
+  <data name="Fuel.Sub.Mandatory" xml:space="preserve">
+    <value>mandatory</value>
+  </data>
+  <data name="Fuel.Sub.OrNoneSaving" xml:space="preserve">
+    <value>or none, saving</value>
+  </data>
+  <data name="Fuel.Sub.NoStop" xml:space="preserve">
+    <value>no stop needed</value>
+  </data>
+  <data name="Fuel.Sub.OneStop" xml:space="preserve">
+    <value>stop left</value>
+  </data>
+  <data name="Fuel.Sub.Stops" xml:space="preserve">
+    <value>stops left</value>
+  </data>
+  <data name="Fuel.Sub.StretchPlus" xml:space="preserve">
+    <value>+2 laps (−{0} per lap)</value>
+  </data>
+  <data name="Fuel.Sub.OutOfReach" xml:space="preserve">
+    <value>out of reach</value>
+  </data>
+  <data name="Fuel.Sub.NotNeeded" xml:space="preserve">
+    <value>not needed</value>
+  </data>
+  <data name="Fuel.Sub.SincePit" xml:space="preserve">
+    <value>since leaving the pits</value>
+  </data>
+  <data name="Fuel.Sub.NoData" xml:space="preserve">
+    <value>waiting for the 1st lap</value>
+  </data>
+  <data name="Fuel.NextPit" xml:space="preserve">
+    <value>Next stop</value>
+  </data>
+  <data name="Fuel.ToFlag" xml:space="preserve">
+    <value>To the flag</value>
+  </data>
+  <data name="Fuel.Add" xml:space="preserve">
+    <value>Add {0}</value>
+  </data>
+  <data name="Fuel.FillUp" xml:space="preserve">
+    <value>Fill up (+{0})</value>
+  </data>
+  <data name="Fuel.NoStop" xml:space="preserve">
+    <value>No stop needed</value>
+  </data>
+  <data name="Fuel.CanSave" xml:space="preserve">
+    <value>You can make it by saving</value>
+  </data>
+  <data name="Fuel.MandatoryNoFuel" xml:space="preserve">
+    <value>Mandatory stop · no fuel</value>
+  </data>
+  <data name="Fuel.MandatorySplash" xml:space="preserve">
+    <value>Mandatory stop · {0} splash</value>
+  </data>
+  <data name="Fuel.Menu" xml:space="preserve">
+    <value>in menu: {0}</value>
+  </data>
+  <data name="Fuel.MenuNoFuel" xml:space="preserve">
+    <value>in menu: no fuel</value>
+  </data>
+  <data name="Fuel.Window" xml:space="preserve">
+    <value>Window: laps {0}–{1}</value>
+  </data>
+  <data name="Fuel.WindowNext" xml:space="preserve">
+    <value>Next stop window: L{0}–{1}</value>
+  </data>
+  <data name="Fuel.LastPossible" xml:space="preserve">
+    <value>Last possible lap: stop this lap (L{0})</value>
+  </data>
+  <data name="Fuel.StopAsap" xml:space="preserve">
+    <value>Stop as soon as you can: the tank won't reach the ideal window</value>
+  </data>
+  <data name="Fuel.OneStop" xml:space="preserve">
+    <value>1 stop</value>
+  </data>
+  <data name="Fuel.NStops" xml:space="preserve">
+    <value>{0} stops</value>
+  </data>
+  <data name="Fuel.Spare" xml:space="preserve">
+    <value>~{0} left at the flag ({1} laps spare)</value>
+  </data>
+  <data name="Fuel.SaveTarget" xml:space="preserve">
+    <value>Target: {0} to the end (−{1} per lap) · or stop for a ~{2} splash</value>
+  </data>
+  <data name="Fuel.MandatoryWindow" xml:space="preserve">
+    <value>Stop any time until L{0} · the fuel already makes it</value>
+  </data>
+  <data name="Fuel.MandatorySpare" xml:space="preserve">
+    <value> (~{0} spare)</value>
+  </data>
+  <data name="Fuel.ProjPrefix" xml:space="preserve">
+    <value>Rejoin in</value>
+  </data>
+  <data name="Fuel.ProjPos" xml:space="preserve">
+    <value>{0} in class</value>
+  </data>
+  <data name="Fuel.ProjChip" xml:space="preserve">
+    <value>crossed with Standings</value>
+  </data>
+  <data name="Fuel.ProjBreak" xml:space="preserve">
+    <value>pit lane {0}s + {1} + 4 tires (~{2}s) = ~{3}s stopped</value>
+  </data>
+  <data name="Fuel.ProjBreakSim" xml:space="preserve">
+    <value>pit lane {0}s + {1} with 4 tires (~{2}s) at the same time = ~{3}s stopped</value>
+  </data>
+  <data name="Fuel.ProjAlt" xml:space="preserve">
+    <value>Without tires: {0} · ~{1}s</value>
+  </data>
+  <data name="Fuel.Compact.Title" xml:space="preserve">
+    <value>FUEL</value>
+  </data>
+  <data name="Fuel.Compact.Tank" xml:space="preserve">
+    <value>Tank</value>
+  </data>
+  <data name="Fuel.Compact.Laps" xml:space="preserve">
+    <value>Laps</value>
+  </data>
+  <data name="Fuel.Compact.Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Fuel.Compact.Flag" xml:space="preserve">
+    <value>Flag</value>
+  </data>
+  <data name="Fuel.Compact.Spare" xml:space="preserve">
+    <value>{0} spare</value>
+  </data>
+  <data name="Fuel.Compact.Fill" xml:space="preserve">
+    <value>fill</value>
+  </data>
+  <data name="Fuel.ProjFuel" xml:space="preserve">
+    <value>{0} (~{1}s)</value>
+  </data>
+  <data name="Fuel.ProjNoFuel" xml:space="preserve">
+    <value>no fuel</value>
+  </data>
+  <data name="Unit.LitersPerLap" xml:space="preserve">
+    <value>L/lap</value>
+  </data>
+  <data name="Ses.Time" xml:space="preserve">
+    <value>Time left</value>
+  </data>
+  <data name="Ses.TimeShort" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Ses.Laps" xml:space="preserve">
+    <value>Laps left</value>
+  </data>
+  <data name="Ses.LapsShort" xml:space="preserve">
+    <value>Laps</value>
+  </data>
+  <data name="Ses.LapsEstimated" xml:space="preserve">
+    <value>estimated from pace</value>
+  </data>
+  <data name="Ses.TrackTemp" xml:space="preserve">
+    <value>Track temp</value>
+  </data>
+  <data name="Ses.TrackShort" xml:space="preserve">
+    <value>Track</value>
+  </data>
+  <data name="Ses.AirTemp" xml:space="preserve">
+    <value>Air temp</value>
+  </data>
+  <data name="Ses.AirShort" xml:space="preserve">
+    <value>Air</value>
+  </data>
+  <data name="Ses.TrendText" xml:space="preserve">
+    <value>{0}° in the last {1} min</value>
+  </data>
+  <data name="Ses.TrendSteady" xml:space="preserve">
+    <value>steady over the last {0} min</value>
+  </data>
+  <data name="Ses.Wind" xml:space="preserve">
+    <value>Wind</value>
+  </data>
+  <data name="Ses.WindNorth" xml:space="preserve">
+    <value>relative to north</value>
+  </data>
+  <data name="Ses.Condition" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="Ses.ConditionShort" xml:space="preserve">
+    <value>Cond.</value>
+  </data>
+  <data name="Ses.Humidity" xml:space="preserve">
+    <value>Humidity</value>
+  </data>
+  <data name="Ses.HumidityShort" xml:space="preserve">
+    <value>Hum.</value>
+  </data>
+  <data name="Ses.Drivers" xml:space="preserve">
+    <value>{0} drivers</value>
+  </data>
+  <data name="Ses.TimeOfDay" xml:space="preserve">
+    <value>Time of day</value>
+  </data>
+  <data name="Ses.TimeOfDayShort" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Sky.0" xml:space="preserve">
+    <value>clear sky</value>
+  </data>
+  <data name="Sky.1" xml:space="preserve">
+    <value>partly cloudy</value>
+  </data>
+  <data name="Sky.2" xml:space="preserve">
+    <value>mostly cloudy</value>
+  </data>
+  <data name="Sky.3" xml:space="preserve">
+    <value>overcast</value>
+  </data>
+  <data name="Dlt.Vs" xml:space="preserve">
+    <value>vs {0} · {1}</value>
+  </data>
+  <data name="Dlt.Ref.EventBest" xml:space="preserve">
+    <value>Your event best</value>
+  </data>
+  <data name="Dlt.Ref.SessionBest" xml:space="preserve">
+    <value>Your session best</value>
+  </data>
+  <data name="Dlt.Ref.LastCleanLap" xml:space="preserve">
+    <value>Last clean lap</value>
+  </data>
+  <data name="Dlt.Predicted" xml:space="preserve">
+    <value>Predicted lap</value>
+  </data>
+  <data name="Inp.Clutch" xml:space="preserve">
+    <value>CLU</value>
+  </data>
+  <data name="Inp.Brake" xml:space="preserve">
+    <value>BRK</value>
+  </data>
+  <data name="Inp.Throttle" xml:space="preserve">
+    <value>THR</value>
+  </data>
+  <data name="Inp.Tc" xml:space="preserve">
+    <value>TC</value>
+  </data>
+  <data name="Radar.Left" xml:space="preserve">
+    <value>CAR LEFT</value>
+  </data>
+  <data name="Radar.Right" xml:space="preserve">
+    <value>CAR RIGHT</value>
+  </data>
+  <data name="Radar.Both" xml:space="preserve">
+    <value>CARS BOTH SIDES</value>
+  </data>
+  <data name="Radar.TwoLeft" xml:space="preserve">
+    <value>TWO CARS LEFT</value>
+  </data>
+  <data name="Radar.TwoRight" xml:space="preserve">
+    <value>TWO CARS RIGHT</value>
+  </data>
+  <data name="Map.Waiting" xml:space="preserve">
+    <value>The track outline appears after your first clean lap here.</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Nav.Usage" xml:space="preserve">
+    <value>CPU {0}% · RAM {1} MB</value>
+  </data>
+  <data name="Nav.Rates" xml:space="preserve">
+    <value>Refresh: {0} Hz (inputs) / {1} Hz (tables)</value>
+  </data>
+  <data name="Tray.Open" xml:space="preserve">
+    <value>Open PitWall HUD</value>
+  </data>
+  <data name="Tray.HideOverlays" xml:space="preserve">
+    <value>Hide overlays</value>
+  </data>
+  <data name="Tray.Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Tray.Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Profiles.New" xml:space="preserve">
+    <value>New profile</value>
+  </data>
+  <data name="Profiles.Cars" xml:space="preserve">
+    <value>Cars:</value>
+  </data>
+  <data name="Profiles.Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Profiles.Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Profiles.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Profiles.ConfirmDelete" xml:space="preserve">
+    <value>Confirm delete</value>
+  </data>
+  <data name="Profiles.NewBaseName" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Profiles.CopySuffix" xml:space="preserve">
+    <value>copy</value>
+  </data>
+  <data name="Profiles.NameTaken" xml:space="preserve">
+    <value>There's already a profile with that name.</value>
+  </data>
+  <data name="Profiles.InvalidName" xml:space="preserve">
+    <value>Use 1 to {0} characters.</value>
+  </data>
+  <data name="Profiles.LastProfile" xml:space="preserve">
+    <value>You need at least one profile.</value>
+  </data>
+  <data name="Profiles.NewerVersion" xml:space="preserve">
+    <value>This profile is from a newer version of the app and can't be renamed in this version.</value>
+  </data>
+  <data name="Profiles.NotSaved" xml:space="preserve">
+    <value>Could not save the profile: the file is in use by another program. Try again in a moment.</value>
+  </data>
+  <data name="Profiles.Count" xml:space="preserve">
+    <value>Profiles: {0}</value>
+  </data>
+  <data name="Profiles.Note" xml:space="preserve">
+    <value>Automatic switch by car: the profile turns on by itself when you get in one of its cars.</value>
+  </data>
+  <data name="Profiles.NeverUsed" xml:space="preserve">
+    <value>never used</value>
+  </data>
+  <data name="Profiles.UsedToday" xml:space="preserve">
+    <value>used today</value>
+  </data>
+  <data name="Profiles.UsedYesterday" xml:space="preserve">
+    <value>used yesterday</value>
+  </data>
+  <data name="Profiles.UsedDaysAgo" xml:space="preserve">
+    <value>used {0} days ago</value>
+  </data>
+  <data name="Profiles.UsedWeeksAgo" xml:space="preserve">
+    <value>used {0} weeks ago</value>
+  </data>
+  <data name="Overlays.OpacityEach" xml:space="preserve">
+    <value>Each overlay uses the opacity set in its own settings.</value>
+  </data>
+  <data name="Overlays.ActiveCount" xml:space="preserve">
+    <value>{0} of {1} on in the {2} profile</value>
+  </data>
+  <data name="Overlays.Configure" xml:space="preserve">
+    <value>Set up →</value>
+  </data>
+  <data name="Ovl.Desc.standings" xml:space="preserve">
+    <value>Overall or class standings</value>
+  </data>
+  <data name="Ovl.Desc.relative" xml:space="preserve">
+    <value>Who is near you on track</value>
+  </data>
+  <data name="Ovl.Desc.inputs" xml:space="preserve">
+    <value>Pedals, wheel, gear and RPM</value>
+  </data>
+  <data name="Ovl.Desc.fuel" xml:space="preserve">
+    <value>How much to add and when to stop</value>
+  </data>
+  <data name="Ovl.Desc.session" xml:space="preserve">
+    <value>Track, temperatures, wind and rain</value>
+  </data>
+  <data name="Ovl.Desc.delta" xml:space="preserve">
+    <value>Gap to your reference lap</value>
+  </data>
+  <data name="Ovl.Desc.radar" xml:space="preserve">
+    <value>Cars alongside and approaching</value>
+  </data>
+  <data name="Ovl.Desc.map" xml:space="preserve">
+    <value>Next corners or the whole track</value>
+  </data>
+  <data name="Rules.Title" xml:space="preserve">
+    <value>Automatic rules</value>
+  </data>
+  <data name="Rules.Desc" xml:space="preserve">
+    <value>Apply to every overlay</value>
+  </data>
+  <data name="Rule.outOfCar" xml:space="preserve">
+    <value>Hide in the garage / out of the car</value>
+  </data>
+  <data name="Rule.replay" xml:space="preserve">
+    <value>Hide during replays</value>
+  </data>
+  <data name="Rule.gameClosed" xml:space="preserve">
+    <value>Hide everything when the game closes</value>
+  </data>
+  <data name="Rule.vr" xml:space="preserve">
+    <value>VR layout with the headset on</value>
+  </data>
+  <data name="Hotkeys.Title" xml:space="preserve">
+    <value>Global hotkeys</value>
+  </data>
+  <data name="Hotkeys.Desc" xml:space="preserve">
+    <value>They work with the game focused. Click a key to change it.</value>
+  </data>
+  <data name="Hotkeys.PressKeys" xml:space="preserve">
+    <value>Press the new combination (Ctrl or Alt + key). Esc cancels; Backspace removes the hotkey.</value>
+  </data>
+  <data name="Hotkeys.NeedModifier" xml:space="preserve">
+    <value>Use Ctrl or Alt together with the key.</value>
+  </data>
+  <data name="Hotkeys.Recording" xml:space="preserve">
+    <value>Press the keys…</value>
+  </data>
+  <data name="Hotkeys.InUse" xml:space="preserve">
+    <value>In use by another program: pick another combination.</value>
+  </data>
+  <data name="Hotkeys.None" xml:space="preserve">
+    <value>no hotkey</value>
+  </data>
+  <data name="Hotkeys.editMode" xml:space="preserve">
+    <value>Enter / leave edit mode</value>
+  </data>
+  <data name="Hotkeys.hideAll" xml:space="preserve">
+    <value>Hide / show all</value>
+  </data>
+  <data name="Hotkeys.nextProfile" xml:space="preserve">
+    <value>Next profile</value>
+  </data>
+  <data name="Hotkeys.standingsMulticlass" xml:space="preserve">
+    <value>Standings: toggle multiclass mode</value>
+  </data>
+  <data name="Hotkeys.ToggleOverlay" xml:space="preserve">
+    <value>Turn {0} on / off</value>
+  </data>
+  <data name="Settings.ThemeDesc" xml:space="preserve">
+    <value>Colors of the settings window. Overlays have their own style.</value>
+  </data>
+  <data name="Settings.AccentDesc" xml:space="preserve">
+    <value>Buttons, selections and details.</value>
+  </data>
+  <data name="Settings.Startup" xml:space="preserve">
+    <value>Startup &amp; tray</value>
+  </data>
+  <data name="Settings.StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="Settings.StartWithWindowsDesc" xml:space="preserve">
+    <value>Opens the app when you log in</value>
+  </data>
+  <data name="Settings.StartMinimized" xml:space="preserve">
+    <value>Start minimized to tray</value>
+  </data>
+  <data name="Settings.StartMinimizedDesc" xml:space="preserve">
+    <value>When starting with Windows, only the tray icon is shown</value>
+  </data>
+  <data name="Settings.CloseToTray" xml:space="preserve">
+    <value>Close to tray</value>
+  </data>
+  <data name="Settings.CloseToTrayDesc" xml:space="preserve">
+    <value>The X hides the window instead of quitting; overlays keep running</value>
+  </data>
+  <data name="Settings.HideWhenNoGame" xml:space="preserve">
+    <value>Hide the window when no supported game is running</value>
+  </data>
+  <data name="Settings.HideWhenNoGameDesc" xml:space="preserve">
+    <value>When the game closes, the window goes to the tray. Useful with "Start with Windows"</value>
+  </data>
+  <data name="Settings.LanguageManual" xml:space="preserve">
+    <value>Chosen manually</value>
+  </data>
+  <data name="Settings.Units" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="Settings.Temperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="Settings.TemperatureDesc" xml:space="preserve">
+    <value>Track and air</value>
+  </data>
+  <data name="Settings.Speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Settings.SpeedDesc" xml:space="preserve">
+    <value>Inputs and wind</value>
+  </data>
+  <data name="Settings.Fuel" xml:space="preserve">
+    <value>Fuel</value>
+  </data>
+  <data name="Settings.FuelDesc" xml:space="preserve">
+    <value>Usage and refuelling</value>
+  </data>
+  <data name="Settings.Liters" xml:space="preserve">
+    <value>Liters</value>
+  </data>
+  <data name="Settings.Gallons" xml:space="preserve">
+    <value>Gallons</value>
+  </data>
+  <data name="Settings.Performance" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="Settings.TableRate" xml:space="preserve">
+    <value>Default table refresh rate</value>
+  </data>
+  <data name="Settings.TableRateDesc" xml:space="preserve">
+    <value>Standings and Relative</value>
+  </data>
+  <data name="Settings.Gpu" xml:space="preserve">
+    <value>GPU acceleration</value>
+  </data>
+  <data name="Settings.GpuDesc" xml:space="preserve">
+    <value>Draws the settings window on the graphics card. Uses about 70 MB more memory; overlays always draw in software. Takes effect when the app reopens</value>
+  </data>
+  <data name="Settings.LowCpu" xml:space="preserve">
+    <value>Low-CPU mode</value>
+  </data>
+  <data name="Settings.LowCpuDesc" xml:space="preserve">
+    <value>Tables at most 5 Hz and Inputs at 30 Hz</value>
+  </data>
+  <data name="Settings.LowCpuShort" xml:space="preserve">
+    <value>low-CPU</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Settings.NotifyUpdates" xml:space="preserve">
+    <value>Notify about updates</value>
+  </data>
+  <data name="Settings.NotifyUpdatesDesc" xml:space="preserve">
+    <value>Never during a game session</value>
+  </data>
+  <data name="Settings.NotifyBackup" xml:space="preserve">
+    <value>Notify when a backup is created</value>
+  </data>
+  <data name="Settings.NotifyBackupDesc" xml:space="preserve">
+    <value>Discreet Windows notification</value>
+  </data>
+  <data name="Settings.Data" xml:space="preserve">
+    <value>App data</value>
+  </data>
+  <data name="Settings.DataFolder" xml:space="preserve">
+    <value>Data folder</value>
+  </data>
+  <data name="Settings.OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Settings.Reset" xml:space="preserve">
+    <value>Reset to defaults</value>
+  </data>
+  <data name="Settings.ResetDesc" xml:space="preserve">
+    <value>Resets everything (settings and profiles). A backup is created first.</value>
+  </data>
+  <data name="Settings.ResetButton" xml:space="preserve">
+    <value>Reset…</value>
+  </data>
+  <data name="Settings.ResetConfirm" xml:space="preserve">
+    <value>Reset everything</value>
+  </data>
+  <data name="Settings.ResetDone" xml:space="preserve">
+    <value>Done: everything is back to default. The previous state is in Backup › Recent backups.</value>
+  </data>
+  <data name="Settings.ResetFailed" xml:space="preserve">
+    <value>Couldn't reset: close anything using the data folder and try again.</value>
+  </data>
+  <data name="Settings.OnCount" xml:space="preserve">
+    <value>{0} of {1} on</value>
+  </data>
+  <data name="About.Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Unit.GallonsPerLap" xml:space="preserve">
+    <value>gal/lap</value>
+  </data>
+  <data name="Cfg.Restore" xml:space="preserve">
+    <value>Restore defaults</value>
+  </data>
+  <data name="Cfg.RestoreConfirm" xml:space="preserve">
+    <value>Reset this overlay</value>
+  </data>
+  <data name="Cfg.Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Cfg.PreviewNote" xml:space="preserve">
+    <value>Sample data.</value>
+  </data>
+  <data name="Cfg.MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Cfg.MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Cfg.RateDefault" xml:space="preserve">
+    <value>Default ({0} Hz)</value>
+  </data>
+  <data name="Cfg.Scale" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="Cfg.RefreshRate" xml:space="preserve">
+    <value>Refresh rate</value>
+  </data>
+  <data name="Cfg.ShowIn" xml:space="preserve">
+    <value>Show in</value>
+  </data>
+  <data name="Cfg.ShowIn.Desc" xml:space="preserve">
+    <value>Which sessions the overlay shows in, with the automatic rules still applying (out of the car, replays). Warmup counts as practice; in a session the app doesn't recognize, it shows if any box is checked. One always stays checked: to hide the overlay, turn it off.</value>
+  </data>
+  <data name="Cfg.Hotkey" xml:space="preserve">
+    <value>Hotkey</value>
+  </data>
+  <data name="Cfg.OwnOpacity" xml:space="preserve">
+    <value>Adjust this overlay only</value>
+  </data>
+  <data name="Cfg.OpacityGeneral" xml:space="preserve">
+    <value>Background opacity:</value>
+  </data>
+  <data name="Cfg.OpacityGeneralSuffix" xml:space="preserve">
+    <value>(general)</value>
+  </data>
+  <data name="Cfg.OpacityGeneralDesc" xml:space="preserve">
+    <value>Comes from Overlays › General appearance, the same for every overlay.</value>
+  </data>
+  <data name="Cfg.UseGeneral" xml:space="preserve">
+    <value>Use the general one</value>
+  </data>
+  <data name="Cfg.OwnOpacityNote" xml:space="preserve">
+    <value>This overlay uses its own opacity (ignores the general one).</value>
+  </data>
+  <data name="Cfg.OwnOpacityLabel" xml:space="preserve">
+    <value>Background opacity (this one)</value>
+  </data>
+  <data name="Std.Cfg.TabClasses" xml:space="preserve">
+    <value>Classes</value>
+  </data>
+  <data name="Std.Cfg.TabColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Std.Cfg.TabInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Std.Cfg.TabLook" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Std.Cfg.Mode" xml:space="preserve">
+    <value>Multiclass mode</value>
+  </data>
+  <data name="Std.Cfg.ModeAll" xml:space="preserve">
+    <value>All classes</value>
+  </data>
+  <data name="Std.Cfg.ModeAllDesc" xml:space="preserve">
+    <value>Each class with the amount set below</value>
+  </data>
+  <data name="Std.Cfg.ModeMine" xml:space="preserve">
+    <value>My class only</value>
+  </data>
+  <data name="Std.Cfg.ModeMineDesc" xml:space="preserve">
+    <value>Hides the other classes completely</value>
+  </data>
+  <data name="Std.Cfg.Limits" xml:space="preserve">
+    <value>Cars per class</value>
+  </data>
+  <data name="Std.Cfg.MyClass" xml:space="preserve">
+    <value>Your class</value>
+  </data>
+  <data name="Std.Cfg.MyClassDesc" xml:space="preserve">
+    <value>Your car's class in the race</value>
+  </data>
+  <data name="Std.Cfg.Around" xml:space="preserve">
+    <value>Cars around you</value>
+  </data>
+  <data name="Std.Cfg.OtherClasses" xml:space="preserve">
+    <value>Other classes</value>
+  </data>
+  <data name="Std.Cfg.OtherClassesDesc" xml:space="preserve">
+    <value>Applies to each of the other classes</value>
+  </data>
+  <data name="Std.Cfg.LimitsNote" xml:space="preserve">
+    <value>"Top N" always shows the class leaders. In your class, the cars around you are added too, with "· · ·" marking the jump. In single-class races only your class shows.</value>
+  </data>
+  <data name="Std.Cfg.OnlyAround" xml:space="preserve">
+    <value>Around only</value>
+  </data>
+  <data name="Std.Cfg.HideClass" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="Std.Cfg.All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Std.Cfg.TopN" xml:space="preserve">
+    <value>Top {0}</value>
+  </data>
+  <data name="Std.Cfg.AroundNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Std.Cfg.Highlights" xml:space="preserve">
+    <value>Highlights and pit</value>
+  </data>
+  <data name="Std.Cfg.highlightMe" xml:space="preserve">
+    <value>Highlight my row</value>
+  </data>
+  <data name="Std.Cfg.highlightMe.Desc" xml:space="preserve">
+    <value>Accent color on your position</value>
+  </data>
+  <data name="Std.Cfg.fastestLap" xml:space="preserve">
+    <value>Highlight the class fastest lap</value>
+  </data>
+  <data name="Std.Cfg.fastestLap.Desc" xml:space="preserve">
+    <value>Purple time in the "Best" column</value>
+  </data>
+  <data name="Std.Cfg.GroupPosition" xml:space="preserve">
+    <value>Position and status</value>
+  </data>
+  <data name="Std.Cfg.GroupDriver" xml:space="preserve">
+    <value>Driver and car</value>
+  </data>
+  <data name="Std.Cfg.GroupRating" xml:space="preserve">
+    <value>Rating (iR, ±iR, license)</value>
+  </data>
+  <data name="Std.Cfg.GroupRace" xml:space="preserve">
+    <value>Race and pits</value>
+  </data>
+  <data name="Std.Cfg.GroupTimes" xml:space="preserve">
+    <value>Times and pace</value>
+  </data>
+  <data name="Std.Cfg.GroupOrder" xml:space="preserve">
+    <value>Column order</value>
+  </data>
+  <data name="Std.Cfg.Col.overall" xml:space="preserve">
+    <value>Overall position</value>
+  </data>
+  <data name="Std.Cfg.Col.overall.Sample" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="Std.Cfg.Col.overall.Desc" xml:space="preserve">
+    <value>The car's position in the whole race, across all classes. The big number on the left (Cl) is always the position within the class.</value>
+  </data>
+  <data name="Std.Cfg.Col.status" xml:space="preserve">
+    <value>Car status</value>
+  </data>
+  <data name="Std.Cfg.Col.status.Sample" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="Std.Cfg.Col.status.Desc" xml:space="preserve">
+    <value>Icon next to the position when something happens to the car: off track (OFF), towed (TOW), disconnected (DC), black flag, blue flag and meatball (mandatory repair).</value>
+  </data>
+  <data name="Std.Cfg.Col.gain" xml:space="preserve">
+    <value>Positions gained</value>
+  </data>
+  <data name="Std.Cfg.Col.gain.Sample" xml:space="preserve">
+    <value>▲2</value>
+  </data>
+  <data name="Std.Cfg.Col.gain.Desc" xml:space="preserve">
+    <value>How many positions the driver gained (▲) or lost (▼) in the class since the start. Race only: hides itself in practice, qualifying and warmup.</value>
+  </data>
+  <data name="Std.Cfg.Col.num" xml:space="preserve">
+    <value>Car number</value>
+  </data>
+  <data name="Std.Cfg.Col.num.Sample" xml:space="preserve">
+    <value>#27</value>
+  </data>
+  <data name="Std.Cfg.Col.num.Desc" xml:space="preserve">
+    <value>Car number, in a box with the class color. Helps you tell who is who in the mirrors and in the Relative.</value>
+  </data>
+  <data name="Std.Cfg.Col.flag" xml:space="preserve">
+    <value>Flag / country</value>
+  </data>
+  <data name="Std.Cfg.Col.flag.Sample" xml:space="preserve">
+    <value>BRA</value>
+  </data>
+  <data name="Std.Cfg.Col.flag.Desc" xml:space="preserve">
+    <value>The driver's country, from their account. Shows when the game provides it.</value>
+  </data>
+  <data name="Std.Cfg.Col.car" xml:space="preserve">
+    <value>Car</value>
+  </data>
+  <data name="Std.Cfg.Col.car.Sample" xml:space="preserve">
+    <value>296 GT3</value>
+  </data>
+  <data name="Std.Cfg.Col.car.Desc" xml:space="preserve">
+    <value>The car the driver is using. In classes with several makes (GT3, GT4, GTP) it tells you who you're racing.</value>
+  </data>
+  <data name="Std.Cfg.Col.ir" xml:space="preserve">
+    <value>iRating</value>
+  </data>
+  <data name="Std.Cfg.Col.ir.Sample" xml:space="preserve">
+    <value>2.4k</value>
+  </data>
+  <data name="Std.Cfg.Col.ir.Desc" xml:space="preserve">
+    <value>The driver's skill rating in the category. Higher is stronger. It's the value from before the race started. Hides itself when nobody in the session has an iRating or license (against the AI, for example).</value>
+  </data>
+  <data name="Std.Cfg.Col.irGain" xml:space="preserve">
+    <value>iR gain (live)</value>
+  </data>
+  <data name="Std.Cfg.Col.irGain.Sample" xml:space="preserve">
+    <value>+27</value>
+  </data>
+  <data name="Std.Cfg.Col.irGain.Desc" xml:space="preserve">
+    <value>Estimate of how much iRating the driver would gain or lose if the race ended now, from the current class position and the class opponents' iRating. Race only: hides itself in practice, qualifying and warmup.</value>
+  </data>
+  <data name="Std.Cfg.Col.lic" xml:space="preserve">
+    <value>License / SR</value>
+  </data>
+  <data name="Std.Cfg.Col.lic.Sample" xml:space="preserve">
+    <value>B 3.21</value>
+  </data>
+  <data name="Std.Cfg.Col.lic.Desc" xml:space="preserve">
+    <value>License class (R, D, C, B, A, Pro) and Safety Rating (0 to 4.99), which measures how well the driver avoids incidents. The color follows the game's standard. Hides itself when nobody in the session has an iRating or license (against the AI, for example).</value>
+  </data>
+  <data name="Std.Cfg.Col.pit" xml:space="preserve">
+    <value>Pit / stops</value>
+  </data>
+  <data name="Std.Cfg.Col.pit.Sample" xml:space="preserve">
+    <value>PIT</value>
+  </data>
+  <data name="Std.Cfg.Col.pit.Desc" xml:space="preserve">
+    <value>Number of stops made so far. Shows the PIT badge when the car is in the pit lane right now. Race only: hides itself in practice, qualifying and warmup.</value>
+  </data>
+  <data name="Std.Cfg.Col.tire" xml:space="preserve">
+    <value>Tire</value>
+  </data>
+  <data name="Std.Cfg.Col.tire.Sample" xml:space="preserve">
+    <value>S 12L</value>
+  </data>
+  <data name="Std.Cfg.Col.tire.Desc" xml:space="preserve">
+    <value>Compound the car is on (S = dry, W = wet) and the estimated age in laps. The app estimates the age from stops long enough to change tires. Shows "—" until the car leaves the pits, and again when it goes back to the garage.</value>
+  </data>
+  <data name="Std.Cfg.Col.stint" xml:space="preserve">
+    <value>Current stint</value>
+  </data>
+  <data name="Std.Cfg.Col.stint.Sample" xml:space="preserve">
+    <value>12L</value>
+  </data>
+  <data name="Std.Cfg.Col.stint.Desc" xml:space="preserve">
+    <value>How long the car has run since its last stop, in laps, time or both. Shows who just pitted and who still needs to. Shows "—" until the car leaves the pits, and again when it goes back to the garage.</value>
+  </data>
+  <data name="Std.Cfg.Col.last" xml:space="preserve">
+    <value>Last lap</value>
+  </data>
+  <data name="Std.Cfg.Col.last.Sample" xml:space="preserve">
+    <value>1:27.803</value>
+  </data>
+  <data name="Std.Cfg.Col.last.Desc" xml:space="preserve">
+    <value>Time of the last completed lap. Slow laps from pits or incidents also show here.</value>
+  </data>
+  <data name="Std.Cfg.Col.best" xml:space="preserve">
+    <value>Best lap</value>
+  </data>
+  <data name="Std.Cfg.Col.best.Sample" xml:space="preserve">
+    <value>1:27.590</value>
+  </data>
+  <data name="Std.Cfg.Col.best.Desc" xml:space="preserve">
+    <value>The driver's best lap in the session. The class fastest shows in purple (you can turn it off in Classes › Highlights). In practice, qualifying and warmup it shows up by itself (option right below).</value>
+  </data>
+  <data name="Std.Cfg.BestOutsideRace" xml:space="preserve">
+    <value>Show best lap in practice and qualifying</value>
+  </data>
+  <data name="Std.Cfg.BestOutsideRace.Desc" xml:space="preserve">
+    <value>In practice, qualifying and warmup the table is sorted by best lap: with this on, it shows up by itself in place of the race columns that hide there (Pit, Interval, Positions gained and ±iR). In the race, the Best lap column above decides. With this off, the column only follows your choice.</value>
+  </data>
+  <data name="Std.Cfg.Col.gap" xml:space="preserve">
+    <value>Gap to leader</value>
+  </data>
+  <data name="Std.Cfg.Col.gap.Sample" xml:space="preserve">
+    <value>+12.5</value>
+  </data>
+  <data name="Std.Cfg.Col.gap.Desc" xml:space="preserve">
+    <value>Distance in seconds to the class leader. One or more laps down shows as "+1L", "+2L"… The decimals (1 or 3) also apply to the interval.</value>
+  </data>
+  <data name="Std.Cfg.Col.int" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="Std.Cfg.Col.int.Sample" xml:space="preserve">
+    <value>+1.3</value>
+  </data>
+  <data name="Std.Cfg.Col.int.Desc" xml:space="preserve">
+    <value>Distance in seconds to the car right ahead in the same class. It tells you whether you're catching up or being caught. Race only: hides itself in practice, qualifying and warmup.</value>
+  </data>
+  <data name="Std.Cfg.FlagFlag" xml:space="preserve">
+    <value>Flag</value>
+  </data>
+  <data name="Std.Cfg.FlagCode" xml:space="preserve">
+    <value>Code (BRA)</value>
+  </data>
+  <data name="Std.Cfg.CarLogo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Std.Cfg.CarLogoModel" xml:space="preserve">
+    <value>Logo + model</value>
+  </data>
+  <data name="Std.Cfg.SrOnly" xml:space="preserve">
+    <value>SR only</value>
+  </data>
+  <data name="Std.Cfg.TireIcon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="Std.Cfg.TireIconAge" xml:space="preserve">
+    <value>Icon + age</value>
+  </data>
+  <data name="Std.Cfg.TireTextAge" xml:space="preserve">
+    <value>Text + age</value>
+  </data>
+  <data name="Std.Cfg.TireAgeOnly" xml:space="preserve">
+    <value>Age only</value>
+  </data>
+  <data name="Std.Cfg.StintLaps" xml:space="preserve">
+    <value>Laps (12L)</value>
+  </data>
+  <data name="Std.Cfg.StintTime" xml:space="preserve">
+    <value>Time (17:36)</value>
+  </data>
+  <data name="Std.Cfg.StintBoth" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="Std.Cfg.Gap1" xml:space="preserve">
+    <value>1 decimal (+12.5)</value>
+  </data>
+  <data name="Std.Cfg.Gap3" xml:space="preserve">
+    <value>3 decimals (+12.460)</value>
+  </data>
+  <data name="Std.Cfg.Assembly" xml:space="preserve">
+    <value>Column layout</value>
+  </data>
+  <data name="Std.Cfg.Combined" xml:space="preserve">
+    <value>Single column</value>
+  </data>
+  <data name="Std.Cfg.Separate" xml:space="preserve">
+    <value>Separate</value>
+  </data>
+  <data name="Std.Cfg.Presets" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="Std.Cfg.PresetIr" xml:space="preserve">
+    <value>iR only</value>
+  </data>
+  <data name="Std.Cfg.PresetLic" xml:space="preserve">
+    <value>Lic only</value>
+  </data>
+  <data name="Std.Cfg.PresetGain" xml:space="preserve">
+    <value>±iR only</value>
+  </data>
+  <data name="Std.Cfg.PresetIrGain" xml:space="preserve">
+    <value>iR + ±iR</value>
+  </data>
+  <data name="Std.Cfg.PresetAll" xml:space="preserve">
+    <value>All in the pill</value>
+  </data>
+  <data name="Std.Cfg.RatingNote" xml:space="preserve">
+    <value>The iR gain is a live estimate, from the current class position and the iRating of its cars. The Relative uses this same setup.</value>
+  </data>
+  <data name="Std.Cfg.OrderNote" xml:space="preserve">
+    <value>Only the columns you turned on above are listed. Drag a column onto another's place, or use the arrows, to change the left-to-right order; the preview updates right away.</value>
+  </data>
+  <data name="Std.Cfg.AlwaysFirst" xml:space="preserve">
+    <value>always first</value>
+  </data>
+  <data name="Std.Cfg.ClassPosition" xml:space="preserve">
+    <value>Class position (Cl)</value>
+  </data>
+  <data name="Std.Cfg.ResetOrder" xml:space="preserve">
+    <value>Restore default order</value>
+  </data>
+  <data name="Std.Cfg.Order.status" xml:space="preserve">
+    <value>Car status</value>
+  </data>
+  <data name="Std.Cfg.Order.overall" xml:space="preserve">
+    <value>Overall position</value>
+  </data>
+  <data name="Std.Cfg.Order.num" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="Std.Cfg.Order.flag" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="Std.Cfg.Order.name" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="Std.Cfg.Order.car" xml:space="preserve">
+    <value>Car</value>
+  </data>
+  <data name="Std.Cfg.Order.rating" xml:space="preserve">
+    <value>iRating · ±iR · License</value>
+  </data>
+  <data name="Std.Cfg.Order.gain" xml:space="preserve">
+    <value>Positions gained</value>
+  </data>
+  <data name="Std.Cfg.Order.pit" xml:space="preserve">
+    <value>Pit / stops</value>
+  </data>
+  <data name="Std.Cfg.Order.tire" xml:space="preserve">
+    <value>Tire</value>
+  </data>
+  <data name="Std.Cfg.Order.stint" xml:space="preserve">
+    <value>Stint</value>
+  </data>
+  <data name="Std.Cfg.Order.last" xml:space="preserve">
+    <value>Last lap</value>
+  </data>
+  <data name="Std.Cfg.Order.best" xml:space="preserve">
+    <value>Best lap</value>
+  </data>
+  <data name="Std.Cfg.Order.gap" xml:space="preserve">
+    <value>Gap to leader</value>
+  </data>
+  <data name="Std.Cfg.Order.int" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="Std.Cfg.Head.status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Std.Cfg.Head.overall" xml:space="preserve">
+    <value>Ovr</value>
+  </data>
+  <data name="Std.Cfg.Head.num" xml:space="preserve">
+    <value>No.</value>
+  </data>
+  <data name="Std.Cfg.Head.flag" xml:space="preserve">
+    <value>Ctry</value>
+  </data>
+  <data name="Std.Cfg.Head.name" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="Std.Cfg.Head.car" xml:space="preserve">
+    <value>Car</value>
+  </data>
+  <data name="Std.Cfg.Head.rating" xml:space="preserve">
+    <value>Lic·iR</value>
+  </data>
+  <data name="Std.Cfg.Head.gain" xml:space="preserve">
+    <value>Pos</value>
+  </data>
+  <data name="Std.Cfg.Head.pit" xml:space="preserve">
+    <value>Pit</value>
+  </data>
+  <data name="Std.Cfg.Head.tire" xml:space="preserve">
+    <value>Tire</value>
+  </data>
+  <data name="Std.Cfg.Head.stint" xml:space="preserve">
+    <value>Stint</value>
+  </data>
+  <data name="Std.Cfg.Head.last" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Std.Cfg.Head.best" xml:space="preserve">
+    <value>Best</value>
+  </data>
+  <data name="Std.Cfg.Head.gap" xml:space="preserve">
+    <value>Gap</value>
+  </data>
+  <data name="Std.Cfg.Head.int" xml:space="preserve">
+    <value>Int</value>
+  </data>
+  <data name="Std.Cfg.InfoNote" xml:space="preserve">
+    <value>Each item goes on top, at the bottom or hidden. Use Top / Bottom / Hide to move it between groups; to reorder, drag an item onto another's place (works across groups too) or use the arrows.</value>
+  </data>
+  <data name="Std.Cfg.InfoTop" xml:space="preserve">
+    <value>Top of the overlay</value>
+  </data>
+  <data name="Std.Cfg.InfoBottom" xml:space="preserve">
+    <value>Bottom of the overlay</value>
+  </data>
+  <data name="Std.Cfg.InfoHidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Std.Cfg.Top" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="Std.Cfg.Bottom" xml:space="preserve">
+    <value>Bottom</value>
+  </data>
+  <data name="Std.Cfg.Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="Std.Cfg.Items" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="Std.Cfg.IncidentsNote" xml:space="preserve">
+    <value>Incidents: the game only reports your own incidents live (and your team's), not other drivers'.</value>
+  </data>
+  <data name="Std.Cfg.Info.track" xml:space="preserve">
+    <value>Track and layout</value>
+  </data>
+  <data name="Std.Cfg.Info.stype" xml:space="preserve">
+    <value>Session type</value>
+  </data>
+  <data name="Std.Cfg.Info.time" xml:space="preserve">
+    <value>Time left</value>
+  </data>
+  <data name="Std.Cfg.Info.laps" xml:space="preserve">
+    <value>Laps left (estimated)</value>
+  </data>
+  <data name="Std.Cfg.Info.lap" xml:space="preserve">
+    <value>Current lap</value>
+  </data>
+  <data name="Std.Cfg.Info.ttemp" xml:space="preserve">
+    <value>Track temperature</value>
+  </data>
+  <data name="Std.Cfg.Info.atemp" xml:space="preserve">
+    <value>Air temperature</value>
+  </data>
+  <data name="Std.Cfg.Info.wet" xml:space="preserve">
+    <value>Track condition / rain</value>
+  </data>
+  <data name="Std.Cfg.Info.tod" xml:space="preserve">
+    <value>Time of day</value>
+  </data>
+  <data name="Std.Cfg.Info.sof" xml:space="preserve">
+    <value>SOF (field strength)</value>
+  </data>
+  <data name="Std.Cfg.Info.inc" xml:space="preserve">
+    <value>Your incidents</value>
+  </data>
+  <data name="Std.Cfg.Info.myir" xml:space="preserve">
+    <value>Your estimated iR gain</value>
+  </data>
+  <data name="Std.Cfg.Info.wind" xml:space="preserve">
+    <value>Wind (direction and speed)</value>
+  </data>
+  <data name="Std.Cfg.Density" xml:space="preserve">
+    <value>Density</value>
+  </data>
+  <data name="Std.Cfg.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Std.Cfg.Compact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="Std.Cfg.PreviewCaption" xml:space="preserve">
+    <value>Sample data · 3 classes · 15 cars. In practice and qualifying, the race columns hide on their own and the Best lap comes in.</value>
+  </data>
+  <data name="Rel.Cfg.Cars" xml:space="preserve">
+    <value>Cars shown</value>
+  </data>
+  <data name="Rel.Cfg.Ahead" xml:space="preserve">
+    <value>Cars ahead</value>
+  </data>
+  <data name="Rel.Cfg.Behind" xml:space="preserve">
+    <value>Cars behind</value>
+  </data>
+  <data name="Rel.Cfg.CarsSummary" xml:space="preserve">
+    <value>{0} ahead · {1} behind</value>
+  </data>
+  <data name="Rel.Cfg.showPit" xml:space="preserve">
+    <value>Show cars in the pits</value>
+  </data>
+  <data name="Rel.Cfg.showPit.Desc" xml:space="preserve">
+    <value>Cars in the pit lane show with the PIT badge</value>
+  </data>
+  <data name="Rel.Cfg.hideOffline" xml:space="preserve">
+    <value>Hide disconnected cars</value>
+  </data>
+  <data name="Rel.Cfg.hideOffline.Desc" xml:space="preserve">
+    <value>Drops whoever left the session or is in the garage</value>
+  </data>
+  <data name="Rel.Cfg.Columns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Rel.Cfg.colNames" xml:space="preserve">
+    <value>Column names</value>
+  </data>
+  <data name="Rel.Cfg.colNames.Desc" xml:space="preserve">
+    <value>Row with each column title above the cars</value>
+  </data>
+  <data name="Rel.Cfg.Col.pos" xml:space="preserve">
+    <value>Class position</value>
+  </data>
+  <data name="Rel.Cfg.Col.pos.Sample" xml:space="preserve">
+    <value>P5</value>
+  </data>
+  <data name="Rel.Cfg.Col.pos.Desc" xml:space="preserve">
+    <value>The car position within its class, not its spot on track.</value>
+  </data>
+  <data name="Rel.Cfg.Col.num" xml:space="preserve">
+    <value>Car number</value>
+  </data>
+  <data name="Rel.Cfg.Col.num.Sample" xml:space="preserve">
+    <value>#3</value>
+  </data>
+  <data name="Rel.Cfg.Col.num.Desc" xml:space="preserve">
+    <value>Number in the class color, to recognize the car in your mirrors.</value>
+  </data>
+  <data name="Rel.Cfg.Col.rating" xml:space="preserve">
+    <value>iRating · ±iR · License</value>
+  </data>
+  <data name="Rel.Cfg.Col.rating.Sample" xml:space="preserve">
+    <value>B 3.40 · 2.5k · −2</value>
+  </data>
+  <data name="Rel.Cfg.Col.rating.Desc" xml:space="preserve">
+    <value>The same column as in Standings: license, iRating and live iR gain, in the format and order you set up there. Tells you who you are fighting with.</value>
+  </data>
+  <data name="Rel.Cfg.Col.gap" xml:space="preserve">
+    <value>Gap</value>
+  </data>
+  <data name="Rel.Cfg.Col.gap.Sample" xml:space="preserve">
+    <value>−1.3</value>
+  </data>
+  <data name="Rel.Cfg.Col.gap.Desc" xml:space="preserve">
+    <value>Time until you reach the car ahead (−) or the car behind reaches you (+).</value>
+  </data>
+  <data name="Rel.Cfg.Gap1" xml:space="preserve">
+    <value>1 decimal (−1.3)</value>
+  </data>
+  <data name="Rel.Cfg.Gap3" xml:space="preserve">
+    <value>3 decimals (−1.256)</value>
+  </data>
+  <data name="Rel.Cfg.RatingNote" xml:space="preserve">
+    <value>iRating · ±iR · License use the same setup as Standings (formats and layout).</value>
+  </data>
+  <data name="Rel.Cfg.OrderNote" xml:space="preserve">
+    <value>The class color strip always stays first. Drag the other columns, or use the arrows, to reorder them.</value>
+  </data>
+  <data name="Rel.Cfg.Order.pos" xml:space="preserve">
+    <value>Class position</value>
+  </data>
+  <data name="Rel.Cfg.Order.num" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="Rel.Cfg.Order.name" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="Rel.Cfg.Order.rating" xml:space="preserve">
+    <value>iRating · ±iR · License</value>
+  </data>
+  <data name="Rel.Cfg.Order.trend" xml:space="preserve">
+    <value>Pace</value>
+  </data>
+  <data name="Rel.Cfg.Order.gap" xml:space="preserve">
+    <value>Gap</value>
+  </data>
+  <data name="Rel.Cfg.Head.pos" xml:space="preserve">
+    <value>Cl</value>
+  </data>
+  <data name="Rel.Cfg.Head.num" xml:space="preserve">
+    <value>No.</value>
+  </data>
+  <data name="Rel.Cfg.Head.name" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="Rel.Cfg.Head.rating" xml:space="preserve">
+    <value>Lic·iR</value>
+  </data>
+  <data name="Rel.Cfg.Head.trend" xml:space="preserve">
+    <value>Pace</value>
+  </data>
+  <data name="Rel.Cfg.Head.gap" xml:space="preserve">
+    <value>Gap</value>
+  </data>
+  <data name="Rel.Cfg.Colors" xml:space="preserve">
+    <value>Colors and warnings</value>
+  </data>
+  <data name="Rel.Cfg.lapColors" xml:space="preserve">
+    <value>Lap colors</value>
+  </data>
+  <data name="Rel.Cfg.lapColors.Desc" xml:space="preserve">
+    <value>Red: laps ahead of you. Blue: laps behind (you will lap them). White: same lap. Race only: in practice, qualifying and warmup everyone stays white.</value>
+  </data>
+  <data name="Rel.Cfg.fasterWarn" xml:space="preserve">
+    <value>Faster class warning</value>
+  </data>
+  <data name="Rel.Cfg.fasterWarn.Desc" xml:space="preserve">
+    <value>Banner at the bottom when a faster-class car is closing in</value>
+  </data>
+  <data name="Rel.Cfg.dimPit" xml:space="preserve">
+    <value>Dim cars in the pits</value>
+  </data>
+  <data name="Rel.Cfg.dimPit.Desc" xml:space="preserve">
+    <value>Fades whoever is in the pit lane</value>
+  </data>
+  <data name="Rel.Cfg.WarnFrom" xml:space="preserve">
+    <value>Warn from</value>
+  </data>
+  <data name="Rel.Cfg.title" xml:space="preserve">
+    <value>"RELATIVE" title</value>
+  </data>
+  <data name="Rel.Cfg.title.Desc" xml:space="preserve">
+    <value>Shows the overlay name on top</value>
+  </data>
+  <data name="Rel.Cfg.PreviewCaption" xml:space="preserve">
+    <value>Sample data · you in P6 of GT3</value>
+  </data>
+  <data name="Fuel.Cfg.Items" xml:space="preserve">
+    <value>Items shown</value>
+  </data>
+  <data name="Fuel.Cfg.Item.bar" xml:space="preserve">
+    <value>Tank bar</value>
+  </data>
+  <data name="Fuel.Cfg.Item.bar.Sample" xml:space="preserve">
+    <value>61.4 L</value>
+  </data>
+  <data name="Fuel.Cfg.Item.bar.Desc" xml:space="preserve">
+    <value>How much fuel is in the tank, in liters and as a percentage of capacity.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.lapsTank" xml:space="preserve">
+    <value>Laps in the tank</value>
+  </data>
+  <data name="Fuel.Cfg.Item.lapsTank.Sample" xml:space="preserve">
+    <value>21.6</value>
+  </data>
+  <data name="Fuel.Cfg.Item.lapsTank.Desc" xml:space="preserve">
+    <value>How many laps the current fuel lasts at the average consumption.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.avg" xml:space="preserve">
+    <value>Average consumption</value>
+  </data>
+  <data name="Fuel.Cfg.Item.avg.Sample" xml:space="preserve">
+    <value>2.84 L/lap</value>
+  </data>
+  <data name="Fuel.Cfg.Item.avg.Desc" xml:space="preserve">
+    <value>Average consumption per lap, over the number of laps chosen under Calculation. Every other number is based on it.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.last" xml:space="preserve">
+    <value>Last lap consumption</value>
+  </data>
+  <data name="Fuel.Cfg.Item.last.Sample" xml:space="preserve">
+    <value>2.91</value>
+  </data>
+  <data name="Fuel.Cfg.Item.last.Desc" xml:space="preserve">
+    <value>How much you used on the last lap, with the difference to the average (red = more, green = less).</value>
+  </data>
+  <data name="Fuel.Cfg.Item.lapsRace" xml:space="preserve">
+    <value>Laps left in the race</value>
+  </data>
+  <data name="Fuel.Cfg.Item.lapsRace.Sample" xml:space="preserve">
+    <value>49.6</value>
+  </data>
+  <data name="Fuel.Cfg.Item.lapsRace.Desc" xml:space="preserve">
+    <value>How many laps are left, counting the rest of the current lap. In a timed race it is estimated from your pace and the leader's.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.stops" xml:space="preserve">
+    <value>Stops left</value>
+  </data>
+  <data name="Fuel.Cfg.Item.stops.Sample" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Fuel.Cfg.Item.stops.Desc" xml:space="preserve">
+    <value>How many fuel stops are still needed, given the tank size. In races you can finish without stopping, it says "no stop needed".</value>
+  </data>
+  <data name="Fuel.Cfg.Item.add" xml:space="preserve">
+    <value>How much to add</value>
+  </data>
+  <data name="Fuel.Cfg.Item.add.Sample" xml:space="preserve">
+    <value>+82.3 L</value>
+  </data>
+  <data name="Fuel.Cfg.Item.add.Desc" xml:space="preserve">
+    <value>How much to add at the next stop to finish the race, safety margin included. With more than one stop, it says to fill the tank.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.window" xml:space="preserve">
+    <value>Pit window</value>
+  </data>
+  <data name="Fuel.Cfg.Item.window.Sample" xml:space="preserve">
+    <value>L56–61</value>
+  </data>
+  <data name="Fuel.Cfg.Item.window.Desc" xml:space="preserve">
+    <value>The first and last lap you can stop on and still finish with the fewest stops. With several stops, it is the window for the next one.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.proj" xml:space="preserve">
+    <value>Position after the stop</value>
+  </data>
+  <data name="Fuel.Cfg.Item.proj.Sample" xml:space="preserve">
+    <value>P9 (−3)</value>
+  </data>
+  <data name="Fuel.Cfg.Item.proj.Desc" xml:space="preserve">
+    <value>Where you rejoin if you stop now, with the full stop time: pit lane + the fuel to add + the tire change set in the pit menu. Same calculation as the "You after the stop" row in Standings.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.pitMath" xml:space="preserve">
+    <value>Show the stop math</value>
+  </data>
+  <data name="Fuel.Cfg.Item.pitMath.Sample" xml:space="preserve">
+    <value>= ~58s stopped</value>
+  </data>
+  <data name="Fuel.Cfg.Item.pitMath.Desc" xml:space="preserve">
+    <value>Below the position after the stop, the stop math (pit lane + fuel + tires) and where you rejoin without changing tires, with the "crossed with Standings" tag. Off by default: the box shows only where you rejoin. Only works with "Position after the stop" on.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.target" xml:space="preserve">
+    <value>Stretch the stint</value>
+  </data>
+  <data name="Fuel.Cfg.Item.target.Sample" xml:space="preserve">
+    <value>2.67 L/lap</value>
+  </data>
+  <data name="Fuel.Cfg.Item.target.Desc" xml:space="preserve">
+    <value>Consumption per lap needed to do 2 more laps on the current fuel. Helps you reach the pit window or skip a stop.</value>
+  </data>
+  <data name="Fuel.Cfg.Item.strategy" xml:space="preserve">
+    <value>Strategy</value>
+  </data>
+  <data name="Fuel.Cfg.Item.strategy.Sample" xml:space="preserve">
+    <value>early · late · save</value>
+  </data>
+  <data name="Fuel.Cfg.Item.strategy.Desc" xml:space="preserve">
+    <value>Compares stopping at the start of the window, at the end of the window and saving fuel until then: how much to add, time stopped, estimated position and when each option pays off. Can sit beside or below the overlay.</value>
+  </data>
+  <data name="Fuel.Cfg.Calc" xml:space="preserve">
+    <value>Calculation</value>
+  </data>
+  <data name="Fuel.Cfg.Average" xml:space="preserve">
+    <value>Consumption average</value>
+  </data>
+  <data name="Fuel.Cfg.Average.Desc" xml:space="preserve">
+    <value>How many laps the average covers</value>
+  </data>
+  <data name="Fuel.Cfg.Margin" xml:space="preserve">
+    <value>Safety margin</value>
+  </data>
+  <data name="Fuel.Cfg.Margin.Desc" xml:space="preserve">
+    <value>Extra fuel added to "how much to add"</value>
+  </data>
+  <data name="Fuel.Cfg.Service" xml:space="preserve">
+    <value>Tires and fuel in the pits</value>
+  </data>
+  <data name="Fuel.Cfg.Service.Desc" xml:space="preserve">
+    <value>Depends on the car and series. Changes the stop time used for the position after the stop</value>
+  </data>
+  <data name="Fuel.Cfg.Sequential" xml:space="preserve">
+    <value>One after the other</value>
+  </data>
+  <data name="Fuel.Cfg.Simultaneous" xml:space="preserve">
+    <value>At the same time</value>
+  </data>
+  <data name="Fuel.Cfg.WholeRace" xml:space="preserve">
+    <value>Whole race</value>
+  </data>
+  <data name="Fuel.Cfg.OneLap" xml:space="preserve">
+    <value>1 lap</value>
+  </data>
+  <data name="Fuel.Cfg.LapFraction" xml:space="preserve">
+    <value>{0} lap</value>
+  </data>
+  <data name="Fuel.Cfg.NLaps" xml:space="preserve">
+    <value>{0} laps</value>
+  </data>
+  <data name="Fuel.Cfg.mandatory" xml:space="preserve">
+    <value>Mandatory stop in this series</value>
+  </data>
+  <data name="Fuel.Cfg.mandatory.Desc" xml:space="preserve">
+    <value>For leagues and series that require a stop: the overlay shows the window even when the fuel would last. Saved for the series of the session open now</value>
+  </data>
+  <data name="Fuel.Cfg.mandatory.NoSession" xml:space="preserve">
+    <value>Saved per series: join a session of the series to turn it on</value>
+  </data>
+  <data name="Fuel.Cfg.ignoreSlow" xml:space="preserve">
+    <value>Ignore atypical laps</value>
+  </data>
+  <data name="Fuel.Cfg.ignoreSlow.Desc" xml:space="preserve">
+    <value>Laps with a pit stop, safety car, more than 1 s off track or the start do not count toward the average</value>
+  </data>
+  <data name="Fuel.Cfg.UnitNote" xml:space="preserve">
+    <value>The unit (liters or gallons) follows Settings › Units.</value>
+  </data>
+  <data name="Fuel.Cfg.Strategy" xml:space="preserve">
+    <value>Strategy</value>
+  </data>
+  <data name="Fuel.Cfg.StrategyNote" xml:space="preserve">
+    <value>Compares stopping early, stopping late and saving fuel, with the estimated position after the stop. Shows in the full layout after 2 valid laps.</value>
+  </data>
+  <data name="Fuel.Cfg.autoHideStrat" xml:space="preserve">
+    <value>Hide when no stop is needed</value>
+  </data>
+  <data name="Fuel.Cfg.autoHideStrat.Desc" xml:space="preserve">
+    <value>Hides itself in races you can finish without stopping. Comes back with a mandatory stop or if consumption rises</value>
+  </data>
+  <data name="Fuel.Cfg.stEarly" xml:space="preserve">
+    <value>Stop early</value>
+  </data>
+  <data name="Fuel.Cfg.stEarly.Desc" xml:space="preserve">
+    <value>Stop on the first lap of the pit window</value>
+  </data>
+  <data name="Fuel.Cfg.stLate" xml:space="preserve">
+    <value>Stop late</value>
+  </data>
+  <data name="Fuel.Cfg.stLate.Desc" xml:space="preserve">
+    <value>Stop on the last possible lap of the window</value>
+  </data>
+  <data name="Fuel.Cfg.stSave" xml:space="preserve">
+    <value>Save fuel</value>
+  </data>
+  <data name="Fuel.Cfg.stSave.Desc" xml:space="preserve">
+    <value>A lower consumption target until the stop and what it costs on track</value>
+  </data>
+  <data name="Fuel.Cfg.StratPos" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Fuel.Cfg.StratPos.Desc" xml:space="preserve">
+    <value>Where the strategy shows relative to the overlay</value>
+  </data>
+  <data name="Fuel.Cfg.Side" xml:space="preserve">
+    <value>Beside</value>
+  </data>
+  <data name="Fuel.Cfg.Below" xml:space="preserve">
+    <value>Below</value>
+  </data>
+  <data name="Fuel.Cfg.SaveX" xml:space="preserve">
+    <value>How much to save</value>
+  </data>
+  <data name="Fuel.Cfg.SaveX.Desc" xml:space="preserve">
+    <value>Consumption reduction per lap used in the comparison</value>
+  </data>
+  <data name="Fuel.Cfg.Alerts" xml:space="preserve">
+    <value>Alerts</value>
+  </data>
+  <data name="Fuel.Cfg.AlertSummary" xml:space="preserve">
+    <value>warning at {0} laps</value>
+  </data>
+  <data name="Fuel.Cfg.LowAt" xml:space="preserve">
+    <value>Low fuel warning</value>
+  </data>
+  <data name="Fuel.Cfg.LowAt.Desc" xml:space="preserve">
+    <value>When this many laps are left in the tank</value>
+  </data>
+  <data name="Fuel.Cfg.flashBar" xml:space="preserve">
+    <value>Red bar</value>
+  </data>
+  <data name="Fuel.Cfg.flashBar.Desc" xml:space="preserve">
+    <value>The tank bar and number turn red during the warning</value>
+  </data>
+  <data name="Fuel.Cfg.blinkPit" xml:space="preserve">
+    <value>"Box now" banner</value>
+  </data>
+  <data name="Fuel.Cfg.blinkPit.Desc" xml:space="preserve">
+    <value>Banner at the top of the overlay on the last possible lap to stop</value>
+  </data>
+  <data name="Fuel.Cfg.sound" xml:space="preserve">
+    <value>Sound alert</value>
+  </data>
+  <data name="Fuel.Cfg.sound.Desc" xml:space="preserve">
+    <value>A short beep when the warning shows</value>
+  </data>
+  <data name="Fuel.Cfg.Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Fuel.Cfg.Layout.Desc" xml:space="preserve">
+    <value>Full shows everything; compact is a single line</value>
+  </data>
+  <data name="Fuel.Cfg.Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="Fuel.Cfg.Compact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="Fuel.Cfg.Planner" xml:space="preserve">
+    <value>Pre-race planner</value>
+  </data>
+  <data name="Fuel.Cfg.PlannerNote" xml:space="preserve">
+    <value>Keeps the consumption of each car and track combo and, before the start, suggests how much fuel to start with.</value>
+  </data>
+  <data name="Fuel.Cfg.planAuto" xml:space="preserve">
+    <value>Save consumption automatically</value>
+  </data>
+  <data name="Fuel.Cfg.planAuto.Desc" xml:space="preserve">
+    <value>At the end of each race, updates the average for that car and track combo</value>
+  </data>
+  <data name="Fuel.Cfg.planShow" xml:space="preserve">
+    <value>Show the planner before the start</value>
+  </data>
+  <data name="Fuel.Cfg.planShow.Desc" xml:space="preserve">
+    <value>Shows on the grid and formation lap, and hides when the race starts</value>
+  </data>
+  <data name="Fuel.Cfg.SavedNote" xml:space="preserve">
+    <value>Laps with a pit stop, safety car or more than 1 s off track don't count toward the saved average. You can delete a combo at any time.</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.normal" xml:space="preserve">
+    <value>In the race</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.normal.Desc" xml:space="preserve">
+    <value>Lap 41 of 90 (40% of the lap done), steady consumption.</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.low" xml:space="preserve">
+    <value>Low fuel</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.low.Desc" xml:space="preserve">
+    <value>Lap 59, 5.2 L in the tank: it is the last lap to stop, so the "box now" banner and the alerts show.</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.sprint" xml:space="preserve">
+    <value>No stop</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.sprint.Desc" xml:space="preserve">
+    <value>30-lap race, lap 12: the fuel lasts, so the overlay shows how much is left at the flag.</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.tight" xml:space="preserve">
+    <value>No stop, on the limit</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.tight.Desc" xml:space="preserve">
+    <value>30-lap race, lap 12: you are a little short of finishing without stopping, so the overlay shows the consumption target to make it.</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.pre" xml:space="preserve">
+    <value>Before the start</value>
+  </data>
+  <data name="Fuel.Cfg.Scenario.pre.Desc" xml:space="preserve">
+    <value>Starting grid: the planner shows how much fuel to start with.</value>
+  </data>
+  <data name="Cfg.Items" xml:space="preserve">
+    <value>Items shown</value>
+  </data>
+  <data name="Inp.Cfg.Item.thr" xml:space="preserve">
+    <value>Throttle</value>
+  </data>
+  <data name="Inp.Cfg.Item.thr.Sample" xml:space="preserve">
+    <value>72%</value>
+  </data>
+  <data name="Inp.Cfg.Item.thr.Desc" xml:space="preserve">
+    <value>How much throttle you are using, as a bar and the green line on the graph.</value>
+  </data>
+  <data name="Inp.Cfg.Item.brk" xml:space="preserve">
+    <value>Brake</value>
+  </data>
+  <data name="Inp.Cfg.Item.brk.Sample" xml:space="preserve">
+    <value>86%</value>
+  </data>
+  <data name="Inp.Cfg.Item.brk.Desc" xml:space="preserve">
+    <value>Brake pedal pressure, as a bar and the red line on the graph. Great for practicing trail braking.</value>
+  </data>
+  <data name="Inp.Cfg.Item.clu" xml:space="preserve">
+    <value>Clutch</value>
+  </data>
+  <data name="Inp.Cfg.Item.clu.Sample" xml:space="preserve">
+    <value>0%</value>
+  </data>
+  <data name="Inp.Cfg.Item.clu.Desc" xml:space="preserve">
+    <value>Clutch position. Useful in H-pattern cars or manual starts.</value>
+  </data>
+  <data name="Inp.Cfg.Item.steer" xml:space="preserve">
+    <value>Steering wheel</value>
+  </data>
+  <data name="Inp.Cfg.Item.steer.Sample" xml:space="preserve">
+    <value>−18°</value>
+  </data>
+  <data name="Inp.Cfg.Item.steer.Desc" xml:space="preserve">
+    <value>A wheel turning with the game's steering angle, shaped like the car's (round, formula or prototype). The top mark turns red at the steering lock.</value>
+  </data>
+  <data name="Inp.Cfg.Item.steerDeg" xml:space="preserve">
+    <value>Steering degrees</value>
+  </data>
+  <data name="Inp.Cfg.Item.steerDeg.Sample" xml:space="preserve">
+    <value>+125°</value>
+  </data>
+  <data name="Inp.Cfg.Item.steerDeg.Desc" xml:space="preserve">
+    <value>The angle in degrees below the wheel (positive to the right). The top mark turns red when the wheel reaches the car's steering lock.</value>
+  </data>
+  <data name="Inp.Cfg.Wheel" xml:space="preserve">
+    <value>Steering wheel</value>
+  </data>
+  <data name="Inp.Cfg.WheelStyle" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="Inp.Cfg.WheelStyle.Desc" xml:space="preserve">
+    <value>Automatic picks it from the car: round, formula or prototype</value>
+  </data>
+  <data name="Inp.Cfg.Wheel.Auto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Inp.Cfg.Wheel.Round" xml:space="preserve">
+    <value>Round</value>
+  </data>
+  <data name="Inp.Cfg.Wheel.Formula" xml:space="preserve">
+    <value>Formula</value>
+  </data>
+  <data name="Inp.Cfg.Wheel.Prototype" xml:space="preserve">
+    <value>Prototype</value>
+  </data>
+  <data name="Inp.Cfg.WheelSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Inp.Cfg.Wheel.Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Inp.Cfg.Wheel.Large" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Inp.Cfg.Item.trace" xml:space="preserve">
+    <value>History graph</value>
+  </data>
+  <data name="Inp.Cfg.Item.trace.Sample" xml:space="preserve">
+    <value>5 s</value>
+  </data>
+  <data name="Inp.Cfg.Item.trace.Desc" xml:space="preserve">
+    <value>Lines with the last seconds of throttle, brake and clutch. Shows how you modulate the pedals into and out of corners.</value>
+  </data>
+  <data name="Inp.Cfg.Item.gear" xml:space="preserve">
+    <value>Gear</value>
+  </data>
+  <data name="Inp.Cfg.Item.gear.Sample" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="Inp.Cfg.Item.gear.Desc" xml:space="preserve">
+    <value>Current gear.</value>
+  </data>
+  <data name="Inp.Cfg.Item.rpm" xml:space="preserve">
+    <value>RPM bar</value>
+  </data>
+  <data name="Inp.Cfg.Item.rpm.Sample" xml:space="preserve">
+    <value>▬ 7200 rpm</value>
+  </data>
+  <data name="Inp.Cfg.Item.rpm.Desc" xml:space="preserve">
+    <value>Thin bar above the gear: it fills with engine revs, turns yellow when the car's first shift light comes on, red at the shift point and blinks where the car's lights blink. It uses the shift points the game reports for each car; without them, the bar does not show.</value>
+  </data>
+  <data name="Inp.Cfg.Item.speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Inp.Cfg.Item.speed.Sample" xml:space="preserve">
+    <value>142 km/h</value>
+  </data>
+  <data name="Inp.Cfg.Item.speed.Desc" xml:space="preserve">
+    <value>Current speed, in the unit chosen in Settings.</value>
+  </data>
+  <data name="Inp.Cfg.Item.abs" xml:space="preserve">
+    <value>ABS and traction control</value>
+  </data>
+  <data name="Inp.Cfg.Item.abs.Sample" xml:space="preserve">
+    <value>ABS · TC</value>
+  </data>
+  <data name="Inp.Cfg.Item.abs.Desc" xml:space="preserve">
+    <value>ABS lights up when it is working, only in cars that have it. TC shows the selected level (the game does not report when it acts) and stays dark, with an X, in cars without TC or with it off.</value>
+  </data>
+  <data name="Inp.Cfg.Graph" xml:space="preserve">
+    <value>Graph and bars</value>
+  </data>
+  <data name="Inp.Cfg.GraphSummary" xml:space="preserve">
+    <value>{0} s · {1} line</value>
+  </data>
+  <data name="Inp.Cfg.Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Inp.Cfg.Layout.Desc" xml:space="preserve">
+    <value>What shows on the overlay</value>
+  </data>
+  <data name="Inp.Cfg.Arrange" xml:space="preserve">
+    <value>Arrangement</value>
+  </data>
+  <data name="Inp.Cfg.Arrange.Desc" xml:space="preserve">
+    <value>Separate: the trace, pedals and wheel become windows you place one by one in edit mode</value>
+  </data>
+  <data name="Inp.Cfg.Together" xml:space="preserve">
+    <value>Together</value>
+  </data>
+  <data name="Inp.Cfg.Separate" xml:space="preserve">
+    <value>Separate</value>
+  </data>
+  <data name="Inp.Cfg.Both" xml:space="preserve">
+    <value>Bars + graph</value>
+  </data>
+  <data name="Inp.Cfg.Bars" xml:space="preserve">
+    <value>Bars only</value>
+  </data>
+  <data name="Inp.Cfg.TraceOnly" xml:space="preserve">
+    <value>Graph only</value>
+  </data>
+  <data name="Inp.Cfg.TraceLen" xml:space="preserve">
+    <value>Graph length</value>
+  </data>
+  <data name="Inp.Cfg.TraceLen.Desc" xml:space="preserve">
+    <value>How many seconds the history shows</value>
+  </data>
+  <data name="Inp.Cfg.Line" xml:space="preserve">
+    <value>Line thickness</value>
+  </data>
+  <data name="Inp.Cfg.Thin" xml:space="preserve">
+    <value>Thin</value>
+  </data>
+  <data name="Inp.Cfg.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Inp.Cfg.Thick" xml:space="preserve">
+    <value>Thick</value>
+  </data>
+  <data name="Inp.Cfg.showPct" xml:space="preserve">
+    <value>Show percentage on the bars</value>
+  </data>
+  <data name="Inp.Cfg.showPct.Desc" xml:space="preserve">
+    <value>Number above each bar</value>
+  </data>
+  <data name="Inp.Cfg.Rate.Desc" xml:space="preserve">
+    <value>Pedals look smoother at 60 Hz</value>
+  </data>
+  <data name="Inp.Cfg.Scenario.brake" xml:space="preserve">
+    <value>Braking</value>
+  </data>
+  <data name="Inp.Cfg.Scenario.brake.Desc" xml:space="preserve">
+    <value>Flat out on the straight, hard braking with ABS and easing off the brake to the apex.</value>
+  </data>
+  <data name="Inp.Cfg.Scenario.exit" xml:space="preserve">
+    <value>Corner exit</value>
+  </data>
+  <data name="Inp.Cfg.Scenario.exit.Desc" xml:space="preserve">
+    <value>Slow corner: feeding in the throttle while the wheel comes back to center.</value>
+  </data>
+  <data name="Inp.Cfg.Scenario.straight" xml:space="preserve">
+    <value>Straight</value>
+  </data>
+  <data name="Inp.Cfg.Scenario.straight.Desc" xml:space="preserve">
+    <value>Flat out in sixth gear, with a dab of the clutch.</value>
+  </data>
+  <data name="Ses.Cfg.Item.track" xml:space="preserve">
+    <value>Track and layout</value>
+  </data>
+  <data name="Ses.Cfg.Item.track.Sample" xml:space="preserve">
+    <value>Interlagos · GP</value>
+  </data>
+  <data name="Ses.Cfg.Item.track.Desc" xml:space="preserve">
+    <value>Track and layout name.</value>
+  </data>
+  <data name="Ses.Cfg.Item.session" xml:space="preserve">
+    <value>Session type</value>
+  </data>
+  <data name="Ses.Cfg.Item.session.Sample" xml:space="preserve">
+    <value>RACE</value>
+  </data>
+  <data name="Ses.Cfg.Item.session.Desc" xml:space="preserve">
+    <value>Practice, qualifying, warmup or race.</value>
+  </data>
+  <data name="Ses.Cfg.Item.time" xml:space="preserve">
+    <value>Time left</value>
+  </data>
+  <data name="Ses.Cfg.Item.time.Sample" xml:space="preserve">
+    <value>1:12:40</value>
+  </data>
+  <data name="Ses.Cfg.Item.time.Desc" xml:space="preserve">
+    <value>Time until the session ends.</value>
+  </data>
+  <data name="Ses.Cfg.Item.laps" xml:space="preserve">
+    <value>Laps left</value>
+  </data>
+  <data name="Ses.Cfg.Item.laps.Sample" xml:space="preserve">
+    <value>~49</value>
+  </data>
+  <data name="Ses.Cfg.Item.laps.Desc" xml:space="preserve">
+    <value>Laps to go. In a timed race it is an estimate from the leader's pace.</value>
+  </data>
+  <data name="Ses.Cfg.Item.temps" xml:space="preserve">
+    <value>Track and air temperature</value>
+  </data>
+  <data name="Ses.Cfg.Item.temps.Sample" xml:space="preserve">
+    <value>38°C · 24°C</value>
+  </data>
+  <data name="Ses.Cfg.Item.temps.Desc" xml:space="preserve">
+    <value>A hotter track usually means less grip and more tire wear.</value>
+  </data>
+  <data name="Ses.Cfg.Item.trend" xml:space="preserve">
+    <value>Track trend</value>
+  </data>
+  <data name="Ses.Cfg.Item.trend.Sample" xml:space="preserve">
+    <value>▲ +3°</value>
+  </data>
+  <data name="Ses.Cfg.Item.trend.Desc" xml:space="preserve">
+    <value>How much the track temperature rose or fell in the last 20 minutes. The app keeps the readings during the session.</value>
+  </data>
+  <data name="Ses.Cfg.Item.wind" xml:space="preserve">
+    <value>Wind</value>
+  </data>
+  <data name="Ses.Cfg.Item.wind.Sample" xml:space="preserve">
+    <value>12 km/h</value>
+  </data>
+  <data name="Ses.Cfg.Item.wind.Desc" xml:space="preserve">
+    <value>Wind speed and direction, with an arrow. Relative to your car or to north.</value>
+  </data>
+  <data name="Ses.Cfg.Item.wet" xml:space="preserve">
+    <value>Track condition and rain</value>
+  </data>
+  <data name="Ses.Cfg.Item.wet.Sample" xml:space="preserve">
+    <value>Dry</value>
+  </data>
+  <data name="Ses.Cfg.Item.wet.Desc" xml:space="preserve">
+    <value>Dry, damp or wet track, and whether it is raining. Only on tracks with dynamic weather.</value>
+  </data>
+  <data name="Ses.Cfg.Item.humidity" xml:space="preserve">
+    <value>Air humidity</value>
+  </data>
+  <data name="Ses.Cfg.Item.humidity.Sample" xml:space="preserve">
+    <value>54%</value>
+  </data>
+  <data name="Ses.Cfg.Item.humidity.Desc" xml:space="preserve">
+    <value>Relative air humidity.</value>
+  </data>
+  <data name="Ses.Cfg.Item.sof" xml:space="preserve">
+    <value>SOF</value>
+  </data>
+  <data name="Ses.Cfg.Item.sof.Sample" xml:space="preserve">
+    <value>2.9k</value>
+  </data>
+  <data name="Ses.Cfg.Item.sof.Desc" xml:space="preserve">
+    <value>Strength of field: the average iRating of the drivers in the session.</value>
+  </data>
+  <data name="Ses.Cfg.Item.tod" xml:space="preserve">
+    <value>Time of day</value>
+  </data>
+  <data name="Ses.Cfg.Item.tod.Sample" xml:space="preserve">
+    <value>14:32</value>
+  </data>
+  <data name="Ses.Cfg.Item.tod.Desc" xml:space="preserve">
+    <value>Simulated time at the track. Matters in races that go from day to night.</value>
+  </data>
+  <data name="Ses.Cfg.Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Ses.Cfg.Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Ses.Cfg.Layout.Desc" xml:space="preserve">
+    <value>Grid card or a single line</value>
+  </data>
+  <data name="Ses.Cfg.Vertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Ses.Cfg.Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Ses.Cfg.WindRef" xml:space="preserve">
+    <value>Wind direction</value>
+  </data>
+  <data name="Ses.Cfg.WindRef.Desc" xml:space="preserve">
+    <value>What the arrow is relative to</value>
+  </data>
+  <data name="Ses.Cfg.ToCar" xml:space="preserve">
+    <value>To my car</value>
+  </data>
+  <data name="Ses.Cfg.ToNorth" xml:space="preserve">
+    <value>To north</value>
+  </data>
+  <data name="Ses.Cfg.Units" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="Ses.Cfg.Units.Value" xml:space="preserve">
+    <value>From Settings › Units</value>
+  </data>
+  <data name="Ses.Cfg.Scenario.dry" xml:space="preserve">
+    <value>Dry</value>
+  </data>
+  <data name="Ses.Cfg.Scenario.dry.Desc" xml:space="preserve">
+    <value>Sample race: track at 38 °C, up 3° in the last 20 minutes, clear sky.</value>
+  </data>
+  <data name="Ses.Cfg.Scenario.rain" xml:space="preserve">
+    <value>Rain starting</value>
+  </data>
+  <data name="Ses.Cfg.Scenario.rain.Desc" xml:space="preserve">
+    <value>Track getting wet at 29 °C, down 4°, with rain and 88% humidity.</value>
+  </data>
+  <data name="Dlt.Cfg.Item.bar" xml:space="preserve">
+    <value>Delta bar</value>
+  </data>
+  <data name="Dlt.Cfg.Item.bar.Sample" xml:space="preserve">
+    <value>◀▮▶</value>
+  </data>
+  <data name="Dlt.Cfg.Item.bar.Desc" xml:space="preserve">
+    <value>Bar that grows left in green when you are faster than the reference, and right in red when you are slower.</value>
+  </data>
+  <data name="Dlt.Cfg.Item.num" xml:space="preserve">
+    <value>Delta number</value>
+  </data>
+  <data name="Dlt.Cfg.Item.num.Sample" xml:space="preserve">
+    <value>−0.34</value>
+  </data>
+  <data name="Dlt.Cfg.Item.num.Desc" xml:space="preserve">
+    <value>Difference in seconds to the reference lap, at this point of the track, with 2 decimals. After stopping on track, a tow or a pit stop, above 30 s (or 30 % of the reference time) it turns into "—", with the bar empty.</value>
+  </data>
+  <data name="Dlt.Cfg.Item.ref" xml:space="preserve">
+    <value>Reference name</value>
+  </data>
+  <data name="Dlt.Cfg.Item.ref.Sample" xml:space="preserve">
+    <value>vs Your session best</value>
+  </data>
+  <data name="Dlt.Cfg.Item.ref.Desc" xml:space="preserve">
+    <value>Which lap you are comparing against, with its time.</value>
+  </data>
+  <data name="Dlt.Cfg.Item.pred" xml:space="preserve">
+    <value>Predicted lap</value>
+  </data>
+  <data name="Dlt.Cfg.Item.pred.Sample" xml:space="preserve">
+    <value>1:27.248</value>
+  </data>
+  <data name="Dlt.Cfg.Item.pred.Desc" xml:space="preserve">
+    <value>The time the current lap should end with if you keep the pace to the end.</value>
+  </data>
+  <data name="Dlt.Cfg.Item.sectors" xml:space="preserve">
+    <value>Sectors</value>
+  </data>
+  <data name="Dlt.Cfg.Item.sectors.Sample" xml:space="preserve">
+    <value>S1 −0.12</value>
+  </data>
+  <data name="Dlt.Cfg.Item.sectors.Desc" xml:space="preserve">
+    <value>Difference in each sector of the current lap to the reference.</value>
+  </data>
+  <data name="Dlt.Cfg.RefGroup" xml:space="preserve">
+    <value>Reference and scale</value>
+  </data>
+  <data name="Dlt.Cfg.Compare" xml:space="preserve">
+    <value>Compare with</value>
+  </data>
+  <data name="Dlt.Cfg.Compare.Desc" xml:space="preserve">
+    <value>Lap used as the reference</value>
+  </data>
+  <data name="Dlt.Cfg.Range" xml:space="preserve">
+    <value>Bar scale</value>
+  </data>
+  <data name="Dlt.Cfg.Range.Desc" xml:space="preserve">
+    <value>Delta that fills the bar on one side</value>
+  </data>
+  <data name="Dlt.Cfg.colorNum" xml:space="preserve">
+    <value>Colored number</value>
+  </data>
+  <data name="Dlt.Cfg.colorNum.Desc" xml:space="preserve">
+    <value>Number in green or red, besides the bar</value>
+  </data>
+  <data name="Dlt.Cfg.Width" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="Dlt.Cfg.Narrow" xml:space="preserve">
+    <value>Narrow</value>
+  </data>
+  <data name="Dlt.Cfg.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Dlt.Cfg.Wide" xml:space="preserve">
+    <value>Wide</value>
+  </data>
+  <data name="Dlt.Cfg.Scenario.gain" xml:space="preserve">
+    <value>Gaining time</value>
+  </data>
+  <data name="Dlt.Cfg.Scenario.gain.Desc" xml:space="preserve">
+    <value>−0.342 s to the reference, faster in the first two sectors.</value>
+  </data>
+  <data name="Dlt.Cfg.Scenario.lose" xml:space="preserve">
+    <value>Losing time</value>
+  </data>
+  <data name="Dlt.Cfg.Scenario.lose.Desc" xml:space="preserve">
+    <value>+0.215 s to the reference, losing time in the first two sectors.</value>
+  </data>
+  <data name="Rad.Cfg.Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Rad.Cfg.Style.Desc" xml:space="preserve">
+    <value>Top view with the cars, or just two bars at the sides</value>
+  </data>
+  <data name="Rad.Cfg.TopView" xml:space="preserve">
+    <value>Top view</value>
+  </data>
+  <data name="Rad.Cfg.SideBars" xml:space="preserve">
+    <value>Side bars</value>
+  </data>
+  <data name="Rad.Cfg.Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Rad.Cfg.Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Rad.Cfg.Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Rad.Cfg.Large" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Rad.Cfg.Warnings" xml:space="preserve">
+    <value>Warnings</value>
+  </data>
+  <data name="Rad.Cfg.Appear" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Rad.Cfg.Appear.Desc" xml:space="preserve">
+    <value>In the sessions checked under "Show in" (in Appearance): always, only when someone is alongside, or as soon as a car gets close, from behind or ahead. Hides 2 s after the last car moves away (1 s with a car alongside)</value>
+  </data>
+  <data name="Rad.Cfg.Appear.Always" xml:space="preserve">
+    <value>Always</value>
+  </data>
+  <data name="Rad.Cfg.Appear.CarsNearby" xml:space="preserve">
+    <value>With a car alongside</value>
+  </data>
+  <data name="Rad.Cfg.Appear.CarsApproaching" xml:space="preserve">
+    <value>With a car approaching</value>
+  </data>
+  <data name="Rad.Card.CarsNearby" xml:space="preserve">
+    <value>with a car alongside</value>
+  </data>
+  <data name="Rad.Card.CarsApproaching" xml:space="preserve">
+    <value>with a car approaching</value>
+  </data>
+  <data name="Rad.Cfg.Distance" xml:space="preserve">
+    <value>Distance</value>
+  </data>
+  <data name="Rad.Cfg.Cars" xml:space="preserve">
+    <value>{0} cars</value>
+  </data>
+  <data name="Rad.Cfg.textLabel" xml:space="preserve">
+    <value>Warning text</value>
+  </data>
+  <data name="Rad.Cfg.textLabel.Desc" xml:space="preserve">
+    <value>"CAR LEFT", "BOTH SIDES" below the radar</value>
+  </data>
+  <data name="Rad.Cfg.classColor" xml:space="preserve">
+    <value>Class colors</value>
+  </data>
+  <data name="Rad.Cfg.classColor.Desc" xml:space="preserve">
+    <value>Other cars in their class color</value>
+  </data>
+  <data name="Rad.Cfg.fastBehind" xml:space="preserve">
+    <value>Faster car behind arrow</value>
+  </data>
+  <data name="Rad.Cfg.fastBehind.Desc" xml:space="preserve">
+    <value>Yellow arrow when a faster-class car is closing in</value>
+  </data>
+  <data name="Rad.Cfg.sound" xml:space="preserve">
+    <value>Sound alert</value>
+  </data>
+  <data name="Rad.Cfg.sound.Desc" xml:space="preserve">
+    <value>Short beep when a car pulls alongside</value>
+  </data>
+  <data name="Rad.Cfg.Scenario.free" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Rad.Cfg.Scenario.free.Desc" xml:space="preserve">
+    <value>Nobody close. On track, with a car alongside or approaching, the radar hides at this point.</value>
+  </data>
+  <data name="Rad.Cfg.Scenario.coming" xml:space="preserve">
+    <value>Approaching</value>
+  </data>
+  <data name="Rad.Cfg.Scenario.coming.Desc" xml:space="preserve">
+    <value>A GTP 11 m behind, in your lane: which side it will pass on is not known yet.</value>
+  </data>
+  <data name="Rad.Cfg.Scenario.left" xml:space="preserve">
+    <value>Car on the left</value>
+  </data>
+  <data name="Rad.Cfg.Scenario.left.Desc" xml:space="preserve">
+    <value>A car on the left, slightly behind; a GTP is closing in from behind (yellow arrow).</value>
+  </data>
+  <data name="Rad.Cfg.Scenario.both" xml:space="preserve">
+    <value>Both sides</value>
+  </data>
+  <data name="Rad.Cfg.Scenario.both.Desc" xml:space="preserve">
+    <value>A car on each side and a GTP closing in from behind: both sides light up red.</value>
+  </data>
+  <data name="Map.Cfg.Item.me" xml:space="preserve">
+    <value>Highlight you</value>
+  </data>
+  <data name="Map.Cfg.Item.me.Sample" xml:space="preserve">
+    <value>●</value>
+  </data>
+  <data name="Map.Cfg.Item.me.Desc" xml:space="preserve">
+    <value>Your car a bit bigger, with an outline, in the accent color.</value>
+  </data>
+  <data name="Map.Cfg.Item.classColors" xml:space="preserve">
+    <value>Class colors</value>
+  </data>
+  <data name="Map.Cfg.Item.classColors.Sample" xml:space="preserve">
+    <value>GTP · LMP2 · GT3</value>
+  </data>
+  <data name="Map.Cfg.Item.classColors.Desc" xml:space="preserve">
+    <value>Each car in its class color. When off, everyone is gray and only you are colored.</value>
+  </data>
+  <data name="Map.Cfg.Item.numbers" xml:space="preserve">
+    <value>Car numbers</value>
+  </data>
+  <data name="Map.Cfg.Item.numbers.Sample" xml:space="preserve">
+    <value>#27</value>
+  </data>
+  <data name="Map.Cfg.Item.numbers.Desc" xml:space="preserve">
+    <value>Car number inside the dot. Best with medium or large dots.</value>
+  </data>
+  <data name="Map.Cfg.Item.pit" xml:space="preserve">
+    <value>Pit lane and cars in the pits</value>
+  </data>
+  <data name="Map.Cfg.Item.pit.Sample" xml:space="preserve">
+    <value>PIT</value>
+  </data>
+  <data name="Map.Cfg.Item.pit.Desc" xml:space="preserve">
+    <value>Draws the pit lane dashed and shows the cars there, faded.</value>
+  </data>
+  <data name="Map.Cfg.Item.sf" xml:space="preserve">
+    <value>Finish line</value>
+  </data>
+  <data name="Map.Cfg.Item.sf.Sample" xml:space="preserve">
+    <value>▬</value>
+  </data>
+  <data name="Map.Cfg.Item.sf.Desc" xml:space="preserve">
+    <value>Marks the start/finish line.</value>
+  </data>
+  <data name="Map.Cfg.Item.sectors" xml:space="preserve">
+    <value>Sectors</value>
+  </data>
+  <data name="Map.Cfg.Item.sectors.Sample" xml:space="preserve">
+    <value>S1 · S2</value>
+  </data>
+  <data name="Map.Cfg.Item.sectors.Desc" xml:space="preserve">
+    <value>Blue dots where the sectors end.</value>
+  </data>
+  <data name="Map.Cfg.Filter" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Map.Cfg.Filter.Desc" xml:space="preserve">
+    <value>Which cars show on the map</value>
+  </data>
+  <data name="Map.Cfg.All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Map.Cfg.MyClass" xml:space="preserve">
+    <value>My class</value>
+  </data>
+  <data name="Map.Cfg.Near" xml:space="preserve">
+    <value>Near me</value>
+  </data>
+  <data name="Map.Cfg.Dots" xml:space="preserve">
+    <value>Dot size</value>
+  </data>
+  <data name="Map.Cfg.DotSmall" xml:space="preserve">
+    <value>S</value>
+  </data>
+  <data name="Map.Cfg.DotMedium" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="Map.Cfg.DotLarge" xml:space="preserve">
+    <value>L</value>
+  </data>
+  <data name="Map.Cfg.Size" xml:space="preserve">
+    <value>Map size</value>
+  </data>
+  <data name="Map.Cfg.Rotation" xml:space="preserve">
+    <value>Rotation</value>
+  </data>
+  <data name="Map.Cfg.Rotation.Desc" xml:space="preserve">
+    <value>Rotates the track drawing. With a session open, it's saved for that track only (the game map turns each track its own way)</value>
+  </data>
+  <data name="Map.Cfg.Line" xml:space="preserve">
+    <value>Track outline</value>
+  </data>
+  <data name="Map.Cfg.Line.Value" xml:space="preserve">
+    <value>Built on your first lap at each track</value>
+  </data>
+  <data name="Map.Cfg.Scenario.race" xml:space="preserve">
+    <value>In the race</value>
+  </data>
+  <data name="Map.Cfg.Scenario.race.Desc" xml:space="preserve">
+    <value>The 15 cars of the sample race. The preview outline is made up; the real one is recorded on your first lap at each track.</value>
+  </data>
+  <data name="Map.Cfg.Scenario.other" xml:space="preserve">
+    <value>Another moment</value>
+  </data>
+  <data name="Map.Cfg.Scenario.other.Desc" xml:space="preserve">
+    <value>The same race a bit later: everyone further around the lap.</value>
+  </data>
+  <data name="Onb.Step.Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Onb.Step.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Onb.Step.Game" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Onb.Step.Overlays" xml:space="preserve">
+    <value>Overlays</value>
+  </data>
+  <data name="Onb.Step.Prefs" xml:space="preserve">
+    <value>Preferences</value>
+  </data>
+  <data name="Onb.Step.Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Onb.Begin" xml:space="preserve">
+    <value>Get started</value>
+  </data>
+  <data name="Onb.Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Onb.Finish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="Onb.Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Onb.Skip" xml:space="preserve">
+    <value>Skip intro</value>
+  </data>
+  <data name="Onb.OpenEdit" xml:space="preserve">
+    <value>Open edit mode</value>
+  </data>
+  <data name="Onb.GoApp" xml:space="preserve">
+    <value>Go to the app</value>
+  </data>
+  <data name="Onb.WelcomeKicker" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="Onb.WelcomeTitle" xml:space="preserve">
+    <value>Your race data, on screen, your way.</value>
+  </data>
+  <data name="Onb.WelcomeBody" xml:space="preserve">
+    <value>PitWall HUD shows lightweight overlays on top of the game: standings, cars around you, fuel and more. Let's get you set up in under a minute.</value>
+  </data>
+  <data name="Onb.Bullet1" xml:space="preserve">
+    <value>Lightweight: no FPS hit</value>
+  </data>
+  <data name="Onb.Bullet2" xml:space="preserve">
+    <value>Everything you need to race is free</value>
+  </data>
+  <data name="Onb.Bullet3" xml:space="preserve">
+    <value>Only reads the game's official telemetry</value>
+  </data>
+  <data name="Onb.LangTitle" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Onb.LangDetected" xml:space="preserve">
+    <value>We detected {0} from Windows.</value>
+  </data>
+  <data name="Onb.LangAuto" xml:space="preserve">
+    <value>Automatic ({0})</value>
+  </data>
+  <data name="Onb.LangLater" xml:space="preserve">
+    <value>You can change it later in Settings.</value>
+  </data>
+  <data name="Onb.LangName.pt" xml:space="preserve">
+    <value>Portuguese</value>
+  </data>
+  <data name="Onb.LangName.en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Onb.LangName.es" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="Onb.NameTitle" xml:space="preserve">
+    <value>What's your name?</value>
+  </data>
+  <data name="Onb.NameBody" xml:space="preserve">
+    <value>We use your name in the settings previews, so you can see how each overlay will look with you in it.</value>
+  </data>
+  <data name="Onb.NameLabel" xml:space="preserve">
+    <value>Your name</value>
+  </data>
+  <data name="Onb.NameExample" xml:space="preserve">
+    <value>Your Name</value>
+  </data>
+  <data name="Onb.NamePrivacy" xml:space="preserve">
+    <value>It stays on your PC. During a race, the name shown is the one from your game account.</value>
+  </data>
+  <data name="Onb.NameFormat" xml:space="preserve">
+    <value>How to show names in overlays</value>
+  </data>
+  <data name="Onb.PreviewTitle" xml:space="preserve">
+    <value>This is how you'll appear</value>
+  </data>
+  <data name="Onb.GameTitle" xml:space="preserve">
+    <value>Looking for your games</value>
+  </data>
+  <data name="Onb.GameBody" xml:space="preserve">
+    <value>The app connects on its own when the game opens. Nothing to do in the game besides one video setting.</value>
+  </data>
+  <data name="Onb.GameFound" xml:space="preserve">
+    <value>Installed · connects when you open the game</value>
+  </data>
+  <data name="Onb.GameNotFound" xml:space="preserve">
+    <value>Not found on this PC · connects when you open the game</value>
+  </data>
+  <data name="Onb.GameMore" xml:space="preserve">
+    <value>Other games</value>
+  </data>
+  <data name="Onb.GameMoreDesc" xml:space="preserve">
+    <value>Coming soon. We'll let you know.</value>
+  </data>
+  <data name="Onb.TipTitle" xml:space="preserve">
+    <value>One important tip</value>
+  </data>
+  <data name="Onb.TipBody" xml:space="preserve">
+    <value>Run the game in borderless window mode. In exclusive fullscreen, Windows won't let overlays show on top.</value>
+  </data>
+  <data name="Onb.OvTitle" xml:space="preserve">
+    <value>Where to start?</value>
+  </data>
+  <data name="Onb.OvBody" xml:space="preserve">
+    <value>Pick a starting set. You can turn on, off and move any overlay later.</value>
+  </data>
+  <data name="Onb.OvLater" xml:space="preserve">
+    <value>All racing overlays are free. Faded codes: overlays that start off, for you to turn on whenever you want.</value>
+  </data>
+  <data name="Onb.Recommended" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
+  <data name="Onb.Pack.Minimal" xml:space="preserve">
+    <value>Minimal</value>
+  </data>
+  <data name="Onb.Pack.Minimal.Desc" xml:space="preserve">
+    <value>The standings, who's around you and the radar: the basics to race.</value>
+  </data>
+  <data name="Onb.Pack.Essential" xml:space="preserve">
+    <value>Essential</value>
+  </data>
+  <data name="Onb.Pack.Essential.Desc" xml:space="preserve">
+    <value>The basics, plus fuel and the map, for regular and multiclass races.</value>
+  </data>
+  <data name="Onb.Pack.Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Onb.Pack.Complete.Desc" xml:space="preserve">
+    <value>All 9, everything on in each. Great to explore the app and turn off what you don't need.</value>
+  </data>
+  <data name="Onb.PackKept" xml:space="preserve">
+    <value>As they are ({0} on)</value>
+  </data>
+  <data name="Onb.PackBackupFailed" xml:space="preserve">
+    <value>Couldn't save the backup; the overlays were left as they were.</value>
+  </data>
+  <data name="Onb.Scale" xml:space="preserve">
+    <value>Overlay size</value>
+  </data>
+  <data name="Onb.ScaleValue" xml:space="preserve">
+    <value>{0}% · from your screen height; change it in edit mode</value>
+  </data>
+  <data name="Onb.PrefTitle" xml:space="preserve">
+    <value>Just a few more things</value>
+  </data>
+  <data name="Onb.StartWithWindowsDesc" xml:space="preserve">
+    <value>Ready when you open the game</value>
+  </data>
+  <data name="Onb.Theme" xml:space="preserve">
+    <value>App theme</value>
+  </data>
+  <data name="Onb.Liters" xml:space="preserve">
+    <value>Liters</value>
+  </data>
+  <data name="Onb.Gallons" xml:space="preserve">
+    <value>Gallons</value>
+  </data>
+  <data name="Onb.DoneTitle" xml:space="preserve">
+    <value>Let's race!</value>
+  </data>
+  <data name="Onb.DoneTitleName" xml:space="preserve">
+    <value>Let's race, {0}!</value>
+  </data>
+  <data name="Onb.DoneBody" xml:space="preserve">
+    <value>All set. Open the game and the overlays show up on their own. To position them, use edit mode.</value>
+  </data>
+  <data name="Onb.Key.Edit" xml:space="preserve">
+    <value>Edit mode: move and resize</value>
+  </data>
+  <data name="Onb.Key.Hide" xml:space="preserve">
+    <value>Hide or show all</value>
+  </data>
+  <data name="Onb.Key.Profile" xml:space="preserve">
+    <value>Switch profile</value>
+  </data>
+  <data name="Onb.Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Onb.NameInPreviews" xml:space="preserve">
+    <value>Name in previews</value>
+  </data>
+  <data name="Onb.Startup" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="Onb.Startup.Windows" xml:space="preserve">
+    <value>With Windows</value>
+  </data>
+  <data name="Onb.Startup.WindowsMin" xml:space="preserve">
+    <value>With Windows, minimized</value>
+  </data>
+  <data name="Onb.Startup.Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Onb.SupportNote" xml:space="preserve">
+    <value>The app is free. If it helps you, you can support the project on Ko-fi, from the link on the About screen.</value>
+  </data>
+  <data name="Bkp.Intro" xml:space="preserve">
+    <value>Export your settings to a file, take them to another PC or share a layout. Automatic backups go to a local folder, which can be a synced folder (OneDrive, Google Drive…).</value>
+  </data>
+  <data name="Bkp.Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Bkp.ExportHint" xml:space="preserve">
+    <value>Choose what goes in the</value>
+  </data>
+  <data name="Bkp.Part.Layouts" xml:space="preserve">
+    <value>Profiles and layouts</value>
+  </data>
+  <data name="Bkp.Part.Layouts.Desc" xml:space="preserve">
+    <value>Position, size and scale of each overlay in each profile</value>
+  </data>
+  <data name="Bkp.Part.OverlaySettings" xml:space="preserve">
+    <value>Overlay settings</value>
+  </data>
+  <data name="Bkp.Part.OverlaySettings.Desc" xml:space="preserve">
+    <value>Columns, formats, colors and rules of each overlay</value>
+  </data>
+  <data name="Bkp.Part.Hotkeys" xml:space="preserve">
+    <value>Hotkeys</value>
+  </data>
+  <data name="Bkp.Part.Hotkeys.Desc" xml:space="preserve">
+    <value>All hotkeys</value>
+  </data>
+  <data name="Bkp.Part.General" xml:space="preserve">
+    <value>General settings</value>
+  </data>
+  <data name="Bkp.Part.General.Desc" xml:space="preserve">
+    <value>Appearance, language, units, startup and performance</value>
+  </data>
+  <data name="Bkp.Part.Personal" xml:space="preserve">
+    <value>Personal data</value>
+  </data>
+  <data name="Bkp.Part.Personal.Desc" xml:space="preserve">
+    <value>Your name from the intro. Turn off to share a layout</value>
+  </data>
+  <data name="Bkp.ExportAll" xml:space="preserve">
+    <value>Export file</value>
+  </data>
+  <data name="Bkp.ExportCurrent" xml:space="preserve">
+    <value>Export current profile only</value>
+  </data>
+  <data name="Bkp.FileFilter" xml:space="preserve">
+    <value>PitWall HUD backup (*.pwhud)</value>
+  </data>
+  <data name="Bkp.NothingSelected" xml:space="preserve">
+    <value>Check at least one item to export.</value>
+  </data>
+  <data name="Bkp.Exported" xml:space="preserve">
+    <value>Exported: {0}</value>
+  </data>
+  <data name="Bkp.ExportFailed" xml:space="preserve">
+    <value>Could not write the file. Choose another folder.</value>
+  </data>
+  <data name="Bkp.ShowFile" xml:space="preserve">
+    <value>Show in folder</value>
+  </data>
+  <data name="Bkp.Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Bkp.ImportHint" xml:space="preserve">
+    <value>Before applying, the app shows what is in the file and what will change.</value>
+  </data>
+  <data name="Bkp.Drop" xml:space="preserve">
+    <value>Drag a .pwhud file here or click to choose</value>
+  </data>
+  <data name="Bkp.WhenImporting" xml:space="preserve">
+    <value>When importing</value>
+  </data>
+  <data name="Bkp.Merge" xml:space="preserve">
+    <value>Merge</value>
+  </data>
+  <data name="Bkp.Replace" xml:space="preserve">
+    <value>Replace everything</value>
+  </data>
+  <data name="Bkp.MergeDesc" xml:space="preserve">
+    <value>Merge: adds the profiles from the file and keeps yours. Profiles with the same name get the "(imported)" suffix.</value>
+  </data>
+  <data name="Bkp.ReplaceDesc" xml:space="preserve">
+    <value>Replace everything: removes the current settings and uses only the ones in the file. A backup of the current state is made first.</value>
+  </data>
+  <data name="Bkp.ImportedSuffix" xml:space="preserve">
+    <value>imported</value>
+  </data>
+  <data name="Bkp.FileInfo" xml:space="preserve">
+    <value>Created {0} · version {1} · {2}</value>
+  </data>
+  <data name="Bkp.Plan.Removed" xml:space="preserve">
+    <value>Profiles removed: {0}</value>
+  </data>
+  <data name="Bkp.Plan.Added" xml:space="preserve">
+    <value>Profiles added: {0}</value>
+  </data>
+  <data name="Bkp.Plan.Renamed" xml:space="preserve">
+    <value>Renamed because the name already exists: {0}</value>
+  </data>
+  <data name="Bkp.Plan.General" xml:space="preserve">
+    <value>General settings become the ones in the file</value>
+  </data>
+  <data name="Bkp.Plan.Personal" xml:space="preserve">
+    <value>Your name in previews becomes: {0}</value>
+  </data>
+  <data name="Bkp.Plan.Active" xml:space="preserve">
+    <value>Active profile afterwards: {0}</value>
+  </data>
+  <data name="Bkp.Plan.Nothing" xml:space="preserve">
+    <value>Nothing to import with this mode.</value>
+  </data>
+  <data name="Bkp.Plan.KeptNewer" xml:space="preserve">
+    <value>Kept as they are, because they are from a newer version of the app: {0}.</value>
+  </data>
+  <data name="Bkp.Plan.KeptNewerSettings" xml:space="preserve">
+    <value>General settings and your name stay as they are, because they are from a newer version of the app.</value>
+  </data>
+  <data name="Bkp.LeftOutNewer" xml:space="preserve">
+    <value>Left out of the file, because they are from a newer version of the app: {0}.</value>
+  </data>
+  <data name="Bkp.Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Bkp.Imported" xml:space="preserve">
+    <value>Imported. The previous state is in Recent backups.</value>
+  </data>
+  <data name="Bkp.ImportFailed" xml:space="preserve">
+    <value>Could not import. Nothing changed besides the safety backup.</value>
+  </data>
+  <data name="Bkp.Invalid" xml:space="preserve">
+    <value>"{0}" is not a valid PitWall HUD backup.</value>
+  </data>
+  <data name="Bkp.Auto" xml:space="preserve">
+    <value>Automatic backup</value>
+  </data>
+  <data name="Bkp.AutoKeep" xml:space="preserve">
+    <value>Keeps the last 10 backups. Folder:</value>
+  </data>
+  <data name="Bkp.Frequency" xml:space="preserve">
+    <value>Frequency</value>
+  </data>
+  <data name="Bkp.OnClose" xml:space="preserve">
+    <value>When closing the app</value>
+  </data>
+  <data name="Bkp.Daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="Bkp.Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Bkp.ChangeFolder" xml:space="preserve">
+    <value>Change folder</value>
+  </data>
+  <data name="Bkp.Recent" xml:space="preserve">
+    <value>Recent backups</value>
+  </data>
+  <data name="Bkp.NoBackups" xml:space="preserve">
+    <value>No backups yet. They show up here before importing or restoring and, with automatic backup on, by themselves.</value>
+  </data>
+  <data name="Bkp.Kind.Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Bkp.Kind.Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Bkp.Note.OnClose" xml:space="preserve">
+    <value>When closing the app</value>
+  </data>
+  <data name="Bkp.Note.Daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="Bkp.Note.Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Bkp.Note.BeforeImport" xml:space="preserve">
+    <value>Before importing "{0}"</value>
+  </data>
+  <data name="Bkp.Note.BeforeRestore" xml:space="preserve">
+    <value>Before restoring the backup from {0}</value>
+  </data>
+  <data name="Bkp.Note.BeforeReset" xml:space="preserve">
+    <value>Before restoring defaults</value>
+  </data>
+  <data name="Bkp.Note.BeforePack" xml:space="preserve">
+    <value>Before applying the {0} pack</value>
+  </data>
+  <data name="Bkp.Note.Export" xml:space="preserve">
+    <value>Exported</value>
+  </data>
+  <data name="Bkp.Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Bkp.RestoreAsk" xml:space="preserve">
+    <value>Replace everything with this backup?</value>
+  </data>
+  <data name="Bkp.Restored" xml:space="preserve">
+    <value>Backup from {0} restored. The previous state is in the list too.</value>
+  </data>
+  <data name="Bkp.RestoreFailed" xml:space="preserve">
+    <value>Could not restore this backup.</value>
+  </data>
+  <data name="Bkp.SafetyNote" xml:space="preserve">
+    <value>Before restoring or importing, the app always backs up the current state.</value>
+  </data>
+  <data name="Help.SearchLabel" xml:space="preserve">
+    <value>Search help</value>
+  </data>
+  <data name="Help.SearchPlaceholder" xml:space="preserve">
+    <value>Search: fullscreen, VR, hotkeys, FPS…</value>
+  </data>
+  <data name="Help.NoResults" xml:space="preserve">
+    <value>Nothing found. Try another word or send your question with "Report a problem".</value>
+  </data>
+  <data name="Help.Guide.start" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
+  <data name="Help.Guide.start.Desc" xml:space="preserve">
+    <value>Open it with your sim and turn on your first overlay.</value>
+  </data>
+  <data name="Help.Guide.start.Body" xml:space="preserve">
+    <value>1. Run the game in borderless window mode (see the questions below). 2. In Overlays, turn on what you want; the intro already turned on a set. 3. Open the game: the overlays show up on their own when you get in the car and hide in the garage. 4. To move them, use Ctrl+Shift+E.</value>
+  </data>
+  <data name="Help.Guide.position" xml:space="preserve">
+    <value>Positioning overlays</value>
+  </data>
+  <data name="Help.Guide.position.Desc" xml:space="preserve">
+    <value>Edit mode, grid, scale and multiple monitors.</value>
+  </data>
+  <data name="Help.Guide.position.Body" xml:space="preserve">
+    <value>Ctrl+Shift+E turns on edit mode: drag each overlay and pull the corners to resize. Edges snap to the other overlays' edges and to the screen's (a guide shows up) and, away from them, to an 8 px grid; hold Alt to move freely. The arrow keys move 1 px (8 with Shift) and Ctrl+Z undoes. The label of the selected one lets you change the scale (the screen's, 85, 100 or 115%) and go back to the default position and scale. To use another monitor, just drag it there. Press Ctrl+Shift+E again to leave: positions are saved in the current profile.</value>
+  </data>
+  <data name="Help.Guide.profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Help.Guide.profiles.Desc" xml:space="preserve">
+    <value>One layout per type of race.</value>
+  </data>
+  <data name="Help.Guide.profiles.Body" xml:space="preserve">
+    <value>Each profile keeps which overlays are on, where they are and how they are set up. Create one per type of race (sprint, endurance, multiclass) in Overlays › Active profile and switch with Ctrl+Shift+P. There's no limit on profiles, and a profile can turn on by itself by car (Edit profile…).</value>
+  </data>
+  <data name="Help.Guide.hotkeys" xml:space="preserve">
+    <value>Hotkeys</value>
+  </data>
+  <data name="Help.Guide.hotkeys.Desc" xml:space="preserve">
+    <value>Show, hide and switch profile without leaving the car.</value>
+  </data>
+  <data name="Help.Guide.hotkeys.Body" xml:space="preserve">
+    <value>They work with the game in focus: Ctrl+Shift+E edit mode, Ctrl+Shift+H hides or shows all, Ctrl+Shift+P next profile, Ctrl+Shift+M switches Standings between all classes and yours only, and Ctrl+Shift+1 to 9 turn each overlay on and off. To change a key, go to Overlays › Global hotkeys and click it.</value>
+  </data>
+  <data name="Help.Faq" xml:space="preserve">
+    <value>Frequently asked questions</value>
+  </data>
+  <data name="Help.Faq.All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Help.Faq.general" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Help.Faq.general.Desc" xml:space="preserve">
+    <value>Applies to any game.</value>
+  </data>
+  <data name="Help.Faq.iracing" xml:space="preserve">
+    <value>iRacing</value>
+  </data>
+  <data name="Help.Faq.iracing.Desc" xml:space="preserve">
+    <value>Details and limitations specific to iRacing.</value>
+  </data>
+  <data name="Help.Faq.Count" xml:space="preserve">
+    <value>{0} questions</value>
+  </data>
+  <data name="Help.Faq.Note" xml:space="preserve">
+    <value>Each supported game gets its own group here.</value>
+  </data>
+  <data name="Help.Q.fullscreen" xml:space="preserve">
+    <value>The overlay doesn't show on top of the game</value>
+  </data>
+  <data name="Help.Q.fullscreen.A" xml:space="preserve">
+    <value>Put the game in borderless window mode. In exclusive fullscreen, Windows doesn't let other windows stay on top. Use your monitor's native resolution.</value>
+  </data>
+  <data name="Help.Q.vr" xml:space="preserve">
+    <value>Does it work in VR?</value>
+  </data>
+  <data name="Help.Q.vr.A" xml:space="preserve">
+    <value>Not yet. Regular overlays don't show inside the headset; a VR layout is planned and shows as "Soon" in Overlays › Automatic rules.</value>
+  </data>
+  <data name="Help.Q.fps" xml:space="preserve">
+    <value>I lost FPS after turning on the overlays</value>
+  </data>
+  <data name="Help.Q.fps.A" xml:space="preserve">
+    <value>Lower the table refresh rate (10 Hz is enough, in Settings › Performance), turn on Low-CPU mode and turn off overlays you don't use. The app's CPU and memory use shows at the bottom of the menu.</value>
+  </data>
+  <data name="Help.Q.move" xml:space="preserve">
+    <value>How do I move an overlay?</value>
+  </data>
+  <data name="Help.Q.move.A" xml:space="preserve">
+    <value>Press Ctrl+Shift+E to enter edit mode, drag the overlay and pull the corners to resize. Press it again to leave; the position is saved in the current profile.</value>
+  </data>
+  <data name="Help.Q.ban" xml:space="preserve">
+    <value>Can using overlays get me banned?</value>
+  </data>
+  <data name="Help.Q.ban.A" xml:space="preserve">
+    <value>The app only reads telemetry through the official channels each game offers for that and doesn't change anything in the game. See the notes for each game below.</value>
+  </data>
+  <data name="Help.Q.windows" xml:space="preserve">
+    <value>Windows said "unknown publisher" or blocked the app</value>
+  </data>
+  <data name="Help.Q.windows.A" xml:space="preserve">
+    <value>The app is free and has no code-signing certificate, which costs money every year, so Windows warns when you install it. Click "More info" and then "Run anyway". If that option doesn't show, or the app stops opening with "Part of this app has been blocked", that's Windows 11 Smart App Control: turn it off in Windows Security › App &amp; browser control. The step-by-step guide is on the download page.</value>
+  </data>
+  <data name="Help.Q.waiting" xml:space="preserve">
+    <value>The app stays on "Waiting for the game…"</value>
+  </data>
+  <data name="Help.Q.waiting.A" xml:space="preserve">
+    <value>That's normal without the game open: the app waits and connects on its own when the game enters a session (there's no data yet in the game's menu). The status at the top changes to "connected" when data arrives, and the overlays show up when you get in the car, according to each one's "Show in". If the game is in a session and the status doesn't change, create the diagnostic report below and send it with "Report a problem".</value>
+  </data>
+  <data name="Help.Q.updates" xml:space="preserve">
+    <value>How does the app update?</value>
+  </data>
+  <data name="Help.Q.updates.A" xml:space="preserve">
+    <value>With "Update automatically" on (in About; the default), the app checks for a new version every 12 hours outside of races, downloads it in the background and verifies the published SHA-256 and the PitWall HUD signature; without the signature, it installs nothing and shows a link to download from the page. It installs when you close the app, on the next start with Windows, or right away with "Install now". With it off, you check and install from the About screen. It never installs with the game open.</value>
+  </data>
+  <data name="Help.Q.data" xml:space="preserve">
+    <value>Where is my data? How do I uninstall?</value>
+  </data>
+  <data name="Help.Q.data.A" xml:space="preserve">
+    <value>Everything stays on your PC: settings, profiles, backups and logs in Documents\PitWallHUD, and downloaded installers in AppData\Local\PitWallHUD. Telemetry is never sent anywhere. To uninstall, use Windows Settings › Apps; the uninstaller asks whether to also delete the Documents\PitWallHUD folder. Before deleting it, export a backup on the Backup screen.</value>
+  </data>
+  <data name="Help.Q.borderless" xml:space="preserve">
+    <value>How do I run iRacing in a borderless window?</value>
+  </data>
+  <data name="Help.Q.borderless.A" xml:space="preserve">
+    <value>In iRacing's graphics options, uncheck "Fullscreen" and keep the native resolution. The game stays the same size but allows overlays on top.</value>
+  </data>
+  <data name="Help.Q.sdk" xml:space="preserve">
+    <value>Does iRacing allow overlays?</value>
+  </data>
+  <data name="Help.Q.sdk.A" xml:space="preserve">
+    <value>Yes. iRacing offers an official, read-only telemetry SDK used by the community's overlay apps.</value>
+  </data>
+  <data name="Help.Q.incidents" xml:space="preserve">
+    <value>Why can't I see other drivers' incidents?</value>
+  </data>
+  <data name="Help.Q.incidents.A" xml:space="preserve">
+    <value>iRacing only reports your own incidents and your team's live. Everyone else's only show in the final results.</value>
+  </data>
+  <data name="Help.Q.irgain" xml:space="preserve">
+    <value>Is the iRating gain (±iR) exact?</value>
+  </data>
+  <data name="Help.Q.irgain.A" xml:space="preserve">
+    <value>It's an estimate from the current class position and the iRating of the cars in it. The official value only comes out when the race ends.</value>
+  </data>
+  <data name="Help.Q.tires" xml:space="preserve">
+    <value>Why doesn't tire wear show for other cars?</value>
+  </data>
+  <data name="Help.Q.tires.A" xml:space="preserve">
+    <value>iRacing only reports the compound each car uses. Wear and temperature aren't exposed for others, and yours only update when you pit.</value>
+  </data>
+  <data name="Help.MoreHelp" xml:space="preserve">
+    <value>Need more help?</value>
+  </data>
+  <data name="Help.MoreHelpDesc" xml:space="preserve">
+    <value>Problems and ideas go to GitHub: the buttons open the page in your browser, and nothing is sent by the app. The diagnostic report puts the app version, settings and the log of recent sessions in a .zip file, without your name or your user folder; attach it to the issue if you want.</value>
+  </data>
+  <data name="Help.Report" xml:space="preserve">
+    <value>Create diagnostic report</value>
+  </data>
+  <data name="Help.ReviewIntro" xml:space="preserve">
+    <value>Replay the intro</value>
+  </data>
+  <data name="Help.ReportProblem" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="Help.Suggest" xml:space="preserve">
+    <value>Suggest a feature</value>
+  </data>
+  <data name="Help.Community" xml:space="preserve">
+    <value>Community (Discord)</value>
+  </data>
+  <data name="Help.ReportSaved" xml:space="preserve">
+    <value>Report saved: {0}</value>
+  </data>
+  <data name="Help.ReportFailed" xml:space="preserve">
+    <value>Could not save the report. Choose another folder.</value>
+  </data>
+  <data name="Help.Faq.CountOne" xml:space="preserve">
+    <value>{0} question</value>
+  </data>
+  <data name="About.Check" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="About.Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="About.AutoUpdate" xml:space="preserve">
+    <value>Update automatically</value>
+  </data>
+  <data name="About.AutoUpdateDesc" xml:space="preserve">
+    <value>Downloads and installs new versions on its own, outside of races</value>
+  </data>
+  <data name="About.Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="About.Stable" xml:space="preserve">
+    <value>Stable</value>
+  </data>
+  <data name="About.Beta" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="About.NeverDuringGame" xml:space="preserve">
+    <value>Updates are never installed while a game is open.</value>
+  </data>
+  <data name="About.Changes" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="About.ChangeVersion" xml:space="preserve">
+    <value>{0} · first beta</value>
+  </data>
+  <data name="About.Change.010" xml:space="preserve">
+    <value>First public release: all 9 racing overlays with settings screens and live preview (multiclass Standings, Relative with faster-class warning, Fuel with pit window, position after the stop, strategy and pre-race planner, Inputs, Session and weather, Delta, Radar, Track map and Sectors). Edit mode, unlimited profiles with per-car switching, hotkeys, guided intro, manual and automatic backup, automatic updates, 5 colors and 3 languages.</value>
+  </data>
+  <data name="About.Credits" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="About.Credits.1" xml:space="preserve">
+    <value>Made by Guilherme Cruz.</value>
+  </data>
+  <data name="About.Credits.2" xml:space="preserve">
+    <value>Built with .NET and WPF, plus open source libraries from the community. The full list and licenses are under "Third-party licenses".</value>
+  </data>
+  <data name="About.Credits.3" xml:space="preserve">
+    <value>Thanks to everyone who supports the project and to the beta testers.</value>
+  </data>
+  <data name="About.Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="About.Privacy.1" xml:space="preserve">
+    <value>Telemetry is read only on your PC and never leaves it.</value>
+  </data>
+  <data name="About.Privacy.2" xml:space="preserve">
+    <value>Your name from the intro, profiles, saved consumption and backups stay in the local data folder.</value>
+  </data>
+  <data name="About.Privacy.3" xml:space="preserve">
+    <value>The app only uses the internet to check for and download updates from GitHub.</value>
+  </data>
+  <data name="About.Privacy.4" xml:space="preserve">
+    <value>The app sends nothing: problems and ideas go through GitHub, in your browser, and the diagnostic report only leaves your PC if you attach it yourself.</value>
+  </data>
+  <data name="About.Brands" xml:space="preserve">
+    <value>Trademarks and affiliation</value>
+  </data>
+  <data name="About.Brands.1" xml:space="preserve">
+    <value>Independent project, not affiliated with the developers of the supported games.</value>
+  </data>
+  <data name="About.Brands.2" xml:space="preserve">
+    <value>iRacing is a registered trademark of iRacing.com Motorsport Simulations, LLC. Other trademarks mentioned, including car manufacturer names and logos, belong to their owners.</value>
+  </data>
+  <data name="About.Brands.3" xml:space="preserve">
+    <value>The app doesn't change any game file or behavior: it only reads the data the games officially provide.</value>
+  </data>
+  <data name="About.ThirdParty" xml:space="preserve">
+    <value>Third-party licenses</value>
+  </data>
+  <data name="About.Site" xml:space="preserve">
+    <value>Project website</value>
+  </data>
+  <data name="About.Terms" xml:space="preserve">
+    <value>Terms of use</value>
+  </data>
+  <data name="Time.Today" xml:space="preserve">
+    <value>today</value>
+  </data>
+  <data name="Time.Yesterday" xml:space="preserve">
+    <value>yesterday</value>
+  </data>
+  <data name="Time.Days" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="Time.Week" xml:space="preserve">
+    <value>1 week ago</value>
+  </data>
+  <data name="Time.Weeks" xml:space="preserve">
+    <value>{0} weeks ago</value>
+  </data>
+  <data name="Time.Month" xml:space="preserve">
+    <value>1 month ago</value>
+  </data>
+  <data name="Time.Months" xml:space="preserve">
+    <value>{0} months ago</value>
+  </data>
+  <data name="Time.Years" xml:space="preserve">
+    <value>{0} years ago</value>
+  </data>
+  <data name="About.NoticesTitle" xml:space="preserve">
+    <value>Credits and notices</value>
+  </data>
+  <data name="Profiles.AddCar" xml:space="preserve">
+    <value>+ Current car</value>
+  </data>
+  <data name="Profiles.ClearCars" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Storage.SaveFailedText" xml:space="preserve">
+    <value>Could not save your settings: the file is in use by another program (antivirus, OneDrive syncing).</value>
+  </data>
+  <data name="Storage.SaveFailedNote" xml:space="preserve">
+    <value>Your changes apply until you close the app, and the next change will try to save again. Details are in the log.</value>
+  </data>
+  <data name="Storage.NewerText" xml:space="preserve">
+    <value>Some settings were saved by a newer version of PitWall HUD.</value>
+  </data>
+  <data name="Storage.NewerNote" xml:space="preserve">
+    <value>They were opened as far as possible, and this version won't save over them: changes to these files only last until you close the app. Install the newer version to pick up where you left off.</value>
+  </data>
+  <data name="Storage.Dismiss" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="Std.Cfg.ClassChip" xml:space="preserve">
+    <value>Cl</value>
+  </data>
+  <data name="Profiles.DefaultName" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="About.OpenNotices" xml:space="preserve">
+    <value>Open the full texts</value>
+  </data>
+  <data name="About.Update.NotConfigured" xml:space="preserve">
+    <value>update checks are off in this build</value>
+  </data>
+  <data name="About.Update.Checking" xml:space="preserve">
+    <value>checking for updates…</value>
+  </data>
+  <data name="About.Update.UpToDate" xml:space="preserve">
+    <value>you're on the latest version</value>
+  </data>
+  <data name="About.Update.Available" xml:space="preserve">
+    <value>version {0} available</value>
+  </data>
+  <data name="About.Update.Downloading" xml:space="preserve">
+    <value>downloading version {0}… {1}%</value>
+  </data>
+  <data name="About.Update.Ready" xml:space="preserve">
+    <value>version {0} ready to install</value>
+  </data>
+  <data name="About.Update.CheckFailed" xml:space="preserve">
+    <value>couldn't check right now; try again later</value>
+  </data>
+  <data name="About.Update.DownloadFailed" xml:space="preserve">
+    <value>the download didn't work; try again</value>
+  </data>
+  <data name="About.Update.ReadyAuto" xml:space="preserve">
+    <value>It installs by itself when you close the app or when it starts with Windows.</value>
+  </data>
+  <data name="About.Update.InGame" xml:space="preserve">
+    <value>Close the game to install.</value>
+  </data>
+  <data name="About.Update.Download" xml:space="preserve">
+    <value>Download and install</value>
+  </data>
+  <data name="About.Update.Install" xml:space="preserve">
+    <value>Install now</value>
+  </data>
+  <data name="About.Update.Notes" xml:space="preserve">
+    <value>See what's new</value>
+  </data>
+  <data name="About.Update.Rejected" xml:space="preserve">
+    <value>version {0} was refused: the installer doesn't carry the PitWall HUD signature</value>
+  </data>
+  <data name="About.Update.RejectedDetail" xml:space="preserve">
+    <value>Nothing was installed and nothing of it was left on your PC. Get the new version from the PitWall HUD page.</value>
+  </data>
+  <data name="About.Update.DownloadPage" xml:space="preserve">
+    <value>Open the download page</value>
+  </data>
+  <data name="Tray.UpdateTitle" xml:space="preserve">
+    <value>PitWall HUD {0} is ready</value>
+  </data>
+  <data name="Tray.UpdateText" xml:space="preserve">
+    <value>The update installs when you close the app. Click to see it in About.</value>
+  </data>
+  <data name="Std.Cfg.TeamName" xml:space="preserve">
+    <value>Team races</value>
+  </data>
+  <data name="Std.Cfg.TeamName.Desc" xml:space="preserve">
+    <value>What the Driver column shows when the car belongs to a team. Also applies to the Relative.</value>
+  </data>
+  <data name="Std.Cfg.TeamName.Team" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Std.Cfg.TeamName.Driver" xml:space="preserve">
+    <value>Current driver</value>
+  </data>
+  <data name="Std.Cfg.TeamName.Both" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="Settings.WindowSize" xml:space="preserve">
+    <value>Window size</value>
+  </data>
+  <data name="Settings.WindowSizeDesc" xml:space="preserve">
+    <value>Always 16:9. If it doesn't fit the monitor, the window shrinks keeping the ratio. You can also drag the edges.</value>
+  </data>
+  <data name="Fuel.Strat.Head" xml:space="preserve">
+    <value>STRATEGY</value>
+  </data>
+  <data name="Fuel.Strat.Early" xml:space="preserve">
+    <value>Pit early · L{0}</value>
+  </data>
+  <data name="Fuel.Strat.Late" xml:space="preserve">
+    <value>Pit late · L{0}</value>
+  </data>
+  <data name="Fuel.Strat.Save" xml:space="preserve">
+    <value>Save {0}</value>
+  </data>
+  <data name="Fuel.Strat.StopLine" xml:space="preserve">
+    <value>{0} · ~{1}s stopped · final stint of {2}</value>
+  </data>
+  <data name="Fuel.Strat.NoFuel" xml:space="preserve">
+    <value>no fuel</value>
+  </data>
+  <data name="Fuel.Strat.EarlyNote" xml:space="preserve">
+    <value>Worth it if your tires are worn or you can pass someone who hasn't stopped yet (undercut).</value>
+  </data>
+  <data name="Fuel.Strat.LateNote" xml:space="preserve">
+    <value>More flexible: if a yellow or safety car comes first, the stop gets cheaper. Fresher tires at the end.</value>
+  </data>
+  <data name="Fuel.Strat.Worth" xml:space="preserve">
+    <value>worth it</value>
+  </data>
+  <data name="Fuel.Strat.NotWorth" xml:space="preserve">
+    <value>not worth it</value>
+  </data>
+  <data name="Fuel.Strat.SaveAvoidLine" xml:space="preserve">
+    <value>Target {0} to the end · skips the stop (−~{1}s)</value>
+  </data>
+  <data name="Fuel.Strat.SaveAvoidNote" xml:space="preserve">
+    <value>Costs ~{0}s on track lifting before the braking zones. Estimated gain: ~{1}s.</value>
+  </data>
+  <data name="Fuel.Strat.SaveAvoidNoteBad" xml:space="preserve">
+    <value>Costs ~{0}s on track lifting before the braking zones: more than the stop.</value>
+  </data>
+  <data name="Fuel.Strat.SaveLine" xml:space="preserve">
+    <value>Target {0} until L{1} · {2} less (−{3}s in the pits)</value>
+  </data>
+  <data name="Fuel.Strat.SaveNote" xml:space="preserve">
+    <value>Costs ~{0}s on track. Only worth it to stretch the stint by +{1} if the window is tight.</value>
+  </data>
+  <data name="Fuel.Strat.SaveNoteNoGain" xml:space="preserve">
+    <value>Costs ~{0}s on track and doesn't stretch the stint.</value>
+  </data>
+  <data name="Fuel.Strat.Waiting" xml:space="preserve">
+    <value>Compares the options after 2 valid laps.</value>
+  </data>
+  <data name="Fuel.Strat.NoStop" xml:space="preserve">
+    <value>No stop in this race: nothing to compare.</value>
+  </data>
+  <data name="Fuel.Plan.Title" xml:space="preserve">
+    <value>PLANNER</value>
+  </data>
+  <data name="Fuel.Plan.Saved" xml:space="preserve">
+    <value>Saved consumption</value>
+  </data>
+  <data name="Fuel.Plan.OneRace" xml:space="preserve">
+    <value>1 race</value>
+  </data>
+  <data name="Fuel.Plan.Races" xml:space="preserve">
+    <value>{0} races</value>
+  </data>
+  <data name="Fuel.Plan.Race" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="Fuel.Plan.Timed" xml:space="preserve">
+    <value>{0} · estimated</value>
+  </data>
+  <data name="Fuel.Plan.Stops" xml:space="preserve">
+    <value>Stops</value>
+  </data>
+  <data name="Fuel.Plan.None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Fuel.Plan.Tank" xml:space="preserve">
+    <value>tank {0}</value>
+  </data>
+  <data name="Fuel.Plan.Start" xml:space="preserve">
+    <value>Start with</value>
+  </data>
+  <data name="Fuel.Plan.StartEven" xml:space="preserve">
+    <value>split evenly over {0} stints · {1} margin</value>
+  </data>
+  <data name="Fuel.Plan.StartAll" xml:space="preserve">
+    <value>covers the whole race, with a {0} margin</value>
+  </data>
+  <data name="Fuel.Cfg.PlannerOn" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="Fuel.Cfg.PlannerOff" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="Fuel.Cfg.SavedTitle" xml:space="preserve">
+    <value>Saved consumption</value>
+  </data>
+  <data name="Fuel.Cfg.SavedEmpty" xml:space="preserve">
+    <value>No combos saved yet. Consumption is saved at the end of each race with at least 3 valid laps.</value>
+  </data>
+  <data name="Fuel.Cfg.SavedMeta" xml:space="preserve">
+    <value>{0} · last one {1}</value>
+  </data>
+  <data name="Fuel.Cfg.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Fuel.Cfg.ConfirmDelete" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Fuel.Plan.NoSaved" xml:space="preserve">
+    <value>No saved consumption for this car at this track yet. The planner learns at the end of each race.</value>
+  </data>
+  <data name="Map.Cfg.Background" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="Map.Cfg.Background.Desc" xml:space="preserve">
+    <value>Without a background, only the track and the cars show over the game</value>
+  </data>
+  <data name="Map.Cfg.WithBackground" xml:space="preserve">
+    <value>With background</value>
+  </data>
+  <data name="Map.Cfg.NoBackground" xml:space="preserve">
+    <value>No background</value>
+  </data>
+  <data name="Map.Cfg.Rotation.Track" xml:space="preserve">
+    <value>Saved for {0}, the track open now</value>
+  </data>
+  <data name="Map.Cfg.View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="Map.Cfg.View.Desc" xml:space="preserve">
+    <value>Next corners shows only the stretch ahead of you, turning with the car; Whole track shows the full layout</value>
+  </data>
+  <data name="Map.Cfg.NextTurns" xml:space="preserve">
+    <value>Next corners</value>
+  </data>
+  <data name="Map.Cfg.WholeTrack" xml:space="preserve">
+    <value>Whole track</value>
+  </data>
+  <data name="Map.Cfg.Ahead" xml:space="preserve">
+    <value>Reach ahead</value>
+  </data>
+  <data name="Map.Cfg.Ahead.Desc" xml:space="preserve">
+    <value>Sets the zoom: a straight this long reaches the top edge. The track continues to the edge, ahead and behind. Next corners only</value>
+  </data>
+  <data name="Map.Cfg.Shape" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="Map.Cfg.Shape.Desc" xml:space="preserve">
+    <value>Round or rectangular. Next corners only: Whole track is always rectangular</value>
+  </data>
+  <data name="Map.Cfg.Round" xml:space="preserve">
+    <value>Round</value>
+  </data>
+  <data name="Map.Cfg.Rectangle" xml:space="preserve">
+    <value>Rectangular</value>
+  </data>
+  <data name="Map.Cfg.sideBorder" xml:space="preserve">
+    <value>Car alongside on the edge</value>
+  </data>
+  <data name="Map.Cfg.sideBorder.Desc" xml:space="preserve">
+    <value>The left or right side of the map edge lights up when a car is alongside, in the Radar colors: orange on one side, red on both. With no background, only the lit side shows. Next corners only</value>
+  </data>
+  <data name="Map.Cfg.Filter.NextTurns" xml:space="preserve">
+    <value>Which cars show on the map. Near me only applies to Whole track: in Next corners, the stretch itself already shows who is close</value>
+  </data>
+  <data name="Map.Cfg.Scenario.side" xml:space="preserve">
+    <value>Car alongside</value>
+  </data>
+  <data name="Map.Cfg.Scenario.side.Desc" xml:space="preserve">
+    <value>A car on your left, 3 m behind. In Next corners, with car alongside on the edge turned on, the left side of the edge turns orange.</value>
+  </data>
+  <data name="Rad.Cfg.sideZones" xml:space="preserve">
+    <value>Side zones</value>
+  </data>
+  <data name="Rad.Cfg.sideZones.Desc" xml:space="preserve">
+    <value>In the top view, that side of the circle lights up with a car alongside (amber on one side, red on both)</value>
+  </data>
+  <data name="Overlay.sectors" xml:space="preserve">
+    <value>Sectors</value>
+  </data>
+  <data name="Ovl.Desc.sectors" xml:space="preserve">
+    <value>Each sector's time and the ideal lap</value>
+  </data>
+  <data name="Sec.Title" xml:space="preserve">
+    <value>SECTORS</value>
+  </data>
+  <data name="Sec.Sector" xml:space="preserve">
+    <value>S{0}</value>
+  </data>
+  <data name="Sec.Lap" xml:space="preserve">
+    <value>Lap</value>
+  </data>
+  <data name="Sec.Row.cur" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Sec.Row.last" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Sec.Row.best" xml:space="preserve">
+    <value>Best</value>
+  </data>
+  <data name="Sec.Row.Class" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="Sec.Row.Session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Sec.Thirds" xml:space="preserve">
+    <value>thirds of the lap</value>
+  </data>
+  <data name="Sec.Ideal" xml:space="preserve">
+    <value>Ideal lap {0}</value>
+  </data>
+  <data name="Sec.IdealGain" xml:space="preserve">
+    <value>Ideal lap {0} · {1} off your best</value>
+  </data>
+  <data name="Sec.IdealWaiting" xml:space="preserve">
+    <value>Ideal lap: do a clean run through each sector</value>
+  </data>
+  <data name="Sec.Cfg.Item.cur" xml:space="preserve">
+    <value>Current lap</value>
+  </data>
+  <data name="Sec.Cfg.Item.cur.Sample" xml:space="preserve">
+    <value>28.912</value>
+  </data>
+  <data name="Sec.Cfg.Item.cur.Desc" xml:space="preserve">
+    <value>Sectors already closed on this lap and the running time of the current one.</value>
+  </data>
+  <data name="Sec.Cfg.Item.last" xml:space="preserve">
+    <value>Last lap</value>
+  </data>
+  <data name="Sec.Cfg.Item.last.Sample" xml:space="preserve">
+    <value>29.105</value>
+  </data>
+  <data name="Sec.Cfg.Item.last.Desc" xml:space="preserve">
+    <value>Each sector of the last lap: purple is the class (or session) best, green your best, yellow slower.</value>
+  </data>
+  <data name="Sec.Cfg.Item.best" xml:space="preserve">
+    <value>Your best</value>
+  </data>
+  <data name="Sec.Cfg.Item.best.Sample" xml:space="preserve">
+    <value>28.874</value>
+  </data>
+  <data name="Sec.Cfg.Item.best.Desc" xml:space="preserve">
+    <value>Your best time in each sector this session. Practice, qualifying and race start from scratch.</value>
+  </data>
+  <data name="Sec.Cfg.Item.fastest" xml:space="preserve">
+    <value>Class best</value>
+  </data>
+  <data name="Sec.Cfg.Item.fastest.Sample" xml:space="preserve">
+    <value>28.640</value>
+  </data>
+  <data name="Sec.Cfg.Item.fastest.Desc" xml:space="preserve">
+    <value>The best time in each sector in your class (or the whole session), by any driver.</value>
+  </data>
+  <data name="Sec.Cfg.Item.lap" xml:space="preserve">
+    <value>Lap column</value>
+  </data>
+  <data name="Sec.Cfg.Item.lap.Sample" xml:space="preserve">
+    <value>1:27.688</value>
+  </data>
+  <data name="Sec.Cfg.Item.lap.Desc" xml:space="preserve">
+    <value>The full lap time on each row; on the purple row, the sum of the best sectors.</value>
+  </data>
+  <data name="Sec.Cfg.Item.ideal" xml:space="preserve">
+    <value>Ideal lap</value>
+  </data>
+  <data name="Sec.Cfg.Item.ideal.Sample" xml:space="preserve">
+    <value>1:27.357</value>
+  </data>
+  <data name="Sec.Cfg.Item.ideal.Desc" xml:space="preserve">
+    <value>The sum of your best sectors and how much it beats your best lap.</value>
+  </data>
+  <data name="Sec.Cfg.CompareGroup" xml:space="preserve">
+    <value>Comparison</value>
+  </data>
+  <data name="Sec.Cfg.Compare" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Sec.Cfg.Compare.Desc" xml:space="preserve">
+    <value>The best time in each sector in your class or the whole session</value>
+  </data>
+  <data name="Sec.Cfg.Compare.Class" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="Sec.Cfg.Compare.Session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Sec.Cfg.Values" xml:space="preserve">
+    <value>Values</value>
+  </data>
+  <data name="Sec.Cfg.Values.Desc" xml:space="preserve">
+    <value>Each sector's time or the gap to purple</value>
+  </data>
+  <data name="Sec.Cfg.Values.Times" xml:space="preserve">
+    <value>Times</value>
+  </data>
+  <data name="Sec.Cfg.Values.Differences" xml:space="preserve">
+    <value>Gaps</value>
+  </data>
+  <data name="Sec.Cfg.Scenario.lap" xml:space="preserve">
+    <value>Mid-lap</value>
+  </data>
+  <data name="Sec.Cfg.Scenario.lap.Desc" xml:space="preserve">
+    <value>In sector 2: the first one is closed, and the last lap had the class purple in S2 and your best in S3.</value>
+  </data>
+  <data name="Sec.Cfg.Scenario.many" xml:space="preserve">
+    <value>Track with 7 sectors</value>
+  </data>
+  <data name="Sec.Cfg.Scenario.many.Desc" xml:space="preserve">
+    <value>Long tracks have more sectors; the overlay grows sideways.</value>
+  </data>
+  <data name="Sec.Cfg.Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Sec.Cfg.Layout.Desc" xml:space="preserve">
+    <value>Vertical, like in the game: one sector per row. Horizontal: one sector per column</value>
+  </data>
+  <data name="Sec.Cfg.Vertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Sec.Cfg.Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Screen.Group" xml:space="preserve">
+    <value>Overlay screen</value>
+  </data>
+  <data name="Screen.Desc" xml:space="preserve">
+    <value>Which screen the overlays start on: in a new profile, after "Reset to defaults" and with the intro packs. Overlays that already have a place stay where they are.</value>
+  </data>
+  <data name="Screen.Game" xml:space="preserve">
+    <value>On the game's screen</value>
+  </data>
+  <data name="Screen.Missing" xml:space="preserve">
+    <value>Chosen screen disconnected</value>
+  </data>
+  <data name="Screen.Name" xml:space="preserve">
+    <value>Screen {0} · {1}×{2}</value>
+  </data>
+  <data name="Screen.Primary" xml:space="preserve">
+    <value>main</value>
+  </data>
+  <data name="Screen.StatusGame" xml:space="preserve">
+    <value>The game is on **Screen {0}**: the overlays start there.</value>
+  </data>
+  <data name="Screen.StatusNoGame" xml:space="preserve">
+    <value>With the game closed, the overlays start on the main screen (**Screen {0}**). If the game opens on another screen, the app asks once whether to bring them there.</value>
+  </data>
+  <data name="Screen.StatusChosen" xml:space="preserve">
+    <value>The overlays start on **Screen {0}**.</value>
+  </data>
+  <data name="Screen.StatusMissing" xml:space="preserve">
+    <value>The chosen screen isn't connected: the overlays start on the main one (**Screen {0}**).</value>
+  </data>
+  <data name="Screen.BringAll" xml:space="preserve">
+    <value>Bring all to this screen</value>
+  </data>
+  <data name="Screen.BringAllDesc" xml:space="preserve">
+    <value>Moves the profile's overlays to Screen {0}. Each one keeps its distance from the nearest edge, and the ones in the middle stay in the middle. The app saves a backup of the profiles first.</value>
+  </data>
+  <data name="Screen.BringDone" xml:space="preserve">
+    <value>Overlays moved to Screen {0}. The backup from before is in Backup › Recent backups.</value>
+  </data>
+  <data name="Screen.BringFailed" xml:space="preserve">
+    <value>Couldn't save the backup; the overlays stayed where they were.</value>
+  </data>
+  <data name="Screen.Prompt" xml:space="preserve">
+    <value>The game is on Screen {0}. Bring the overlays there?</value>
+  </data>
+  <data name="Screen.PromptNote" xml:space="preserve">
+    <value>Each overlay keeps its distance from the nearest edge, and the ones in the middle stay in the middle. The app saves a backup first. This question shows up once; after that, use Settings › Overlay screen.</value>
+  </data>
+  <data name="Screen.PromptYes" xml:space="preserve">
+    <value>Bring the overlays</value>
+  </data>
+  <data name="Screen.PromptNo" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Bkp.Note.BeforeScreen" xml:space="preserve">
+    <value>Before bringing the overlays to Screen {0}</value>
+  </data>
+  <data name="Nav.Analysis" xml:space="preserve">
+    <value>Analysis</value>
+  </data>
+  <data name="Nav.AnalysisSoonTip" xml:space="preserve">
+    <value>Analysis (coming soon)</value>
+  </data>
+  <data name="Nav.Soon" xml:space="preserve">
+    <value>soon</value>
+  </data>
+  <data name="Profiles.Selector" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Profiles.Edit" xml:space="preserve">
+    <value>Edit profile…</value>
+  </data>
+  <data name="Profiles.AutoCars" xml:space="preserve">
+    <value>Cars for automatic switching</value>
+  </data>
+  <data name="Overlays.BackgroundOpacity" xml:space="preserve">
+    <value>Background opacity</value>
+  </data>
+  <data name="Overlays.SameForAll" xml:space="preserve">
+    <value>Same for all</value>
+  </data>
+  <data name="Overlays.ShortcutsSummary" xml:space="preserve">
+    <value>{0} hotkeys · all default</value>
+  </data>
+  <data name="Overlays.ShortcutsSummaryChanged" xml:space="preserve">
+    <value>{0} hotkeys · {1} changed</value>
+  </data>
+  <data name="Overlays.PackName" xml:space="preserve">
+    <value>{0} pack</value>
+  </data>
+  <data name="Profiles.SelectorName" xml:space="preserve">
+    <value>Profile: {0}</value>
+  </data>
+  <data name="ShowIn.Card.All" xml:space="preserve">
+    <value>Practice, qualifying and race</value>
+  </data>
+  <data name="ShowIn.Card.PracticeQualify" xml:space="preserve">
+    <value>Practice and qualifying</value>
+  </data>
+  <data name="ShowIn.Card.PracticeRace" xml:space="preserve">
+    <value>Practice and race</value>
+  </data>
+  <data name="ShowIn.Card.QualifyRace" xml:space="preserve">
+    <value>Qualifying and race</value>
+  </data>
+  <data name="ShowIn.Card.Practice" xml:space="preserve">
+    <value>Practice only</value>
+  </data>
+  <data name="ShowIn.Card.Qualify" xml:space="preserve">
+    <value>Qualifying only</value>
+  </data>
+  <data name="ShowIn.Card.Race" xml:space="preserve">
+    <value>Race only</value>
+  </data>
+  <data name="ShowIn.Card.None" xml:space="preserve">
+    <value>In no session</value>
+  </data>
+  <data name="Rad.CardShort.CarsApproaching" xml:space="preserve">
+    <value>car approaching</value>
+  </data>
+  <data name="Rad.CardShort.CarsNearby" xml:space="preserve">
+    <value>car alongside</value>
+  </data>
+  <data name="Cfg.Sections" xml:space="preserve">
+    <value>Sections</value>
+  </data>
+  <data name="Cfg.RestoreSection" xml:space="preserve">
+    <value>Restore this section</value>
+  </data>
+  <data name="Cfg.ChangedCount" xml:space="preserve">
+    <value>{0} changed</value>
+  </data>
+  <data name="Cfg.ChangedCountOne" xml:space="preserve">
+    <value>1 changed</value>
+  </data>
+  <data name="Cfg.LiveNote" xml:space="preserve">
+    <value>Changes apply right away, on the overlay over the game too.</value>
+  </data>
+  <data name="Cfg.BarChanged" xml:space="preserve">
+    <value>{0} options changed</value>
+  </data>
+  <data name="Cfg.BarChangedOne" xml:space="preserve">
+    <value>1 option changed</value>
+  </data>
+  <data name="Cfg.BarNothing" xml:space="preserve">
+    <value>Nothing changed</value>
+  </data>
+  <data name="Cfg.BarPack" xml:space="preserve">
+    <value>{0} · **{1}** pack default</value>
+  </data>
+  <data name="Cfg.BarFactory" xml:space="preserve">
+    <value>{0} · **factory default**</value>
+  </data>
+  <data name="Cfg.RestoreAllPack" xml:space="preserve">
+    <value>Every section goes back to the {0} pack default. The size goes back to the screen default and the position on screen stays.</value>
+  </data>
+  <data name="Cfg.RestoreAllFactory" xml:space="preserve">
+    <value>Every section goes back to the factory default. The size goes back to the screen default and the position on screen stays.</value>
+  </data>
+  <data name="Cfg.RestoreSectionNamed" xml:space="preserve">
+    <value>Restore the {0} section</value>
+  </data>
+  <data name="Cfg.RestoreSectionDesc" xml:space="preserve">
+    <value>Only this section's options. The others stay as they are.</value>
+  </data>
+  <data name="Cfg.RestoreButton" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Cfg.SwitchOverlay" xml:space="preserve">
+    <value>Switch overlay</value>
+  </data>
+  <data name="Cfg.Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Cfg.OnLower" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="Cfg.OffLower" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="Cfg.OpacityGeneralShort" xml:space="preserve">
+    <value>general opacity</value>
+  </data>
+  <data name="Cfg.OpacityOwnShort" xml:space="preserve">
+    <value>opacity {0}</value>
+  </data>
+  <data name="Cfg.HelpTarget" xml:space="preserve">
+    <value>{0}: the option with the "?" open</value>
+  </data>
+  <data name="Common.ListAnd" xml:space="preserve">
+    <value>{0} and {1}</value>
+  </data>
+  <data name="When.Title" xml:space="preserve">
+    <value>When it shows</value>
+  </data>
+  <data name="When.Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="When.Step1Suffix" xml:space="preserve">
+    <value>which sessions</value>
+  </data>
+  <data name="When.Step2Suffix" xml:space="preserve">
+    <value>within those sessions</value>
+  </data>
+  <data name="When.WarmupNote" xml:space="preserve">
+    <value>Warmup counts as practice.</value>
+  </data>
+  <data name="When.AutoRules" xml:space="preserve">
+    <value>The automatic rules still apply on top: hide when out of the car and during replays.</value>
+  </data>
+  <data name="When.SeeRules" xml:space="preserve">
+    <value>See rules</value>
+  </data>
+  <data name="When.HotkeyToggle" xml:space="preserve">
+    <value>Hotkey to turn on and off</value>
+  </data>
+  <data name="When.HotkeyRecord" xml:space="preserve">
+    <value>Re-record the hotkey {0}</value>
+  </data>
+  <data name="When.Sessions.All" xml:space="preserve">
+    <value>in **practice, qualifying and race**</value>
+  </data>
+  <data name="When.Sessions.PracticeQualify" xml:space="preserve">
+    <value>in **practice and qualifying**</value>
+  </data>
+  <data name="When.Sessions.PracticeRace" xml:space="preserve">
+    <value>in **practice and race**</value>
+  </data>
+  <data name="When.Sessions.QualifyRace" xml:space="preserve">
+    <value>in **qualifying and race**</value>
+  </data>
+  <data name="When.Sessions.Practice" xml:space="preserve">
+    <value>**only in practice**</value>
+  </data>
+  <data name="When.Sessions.Qualify" xml:space="preserve">
+    <value>**only in qualifying**</value>
+  </data>
+  <data name="When.Sessions.Race" xml:space="preserve">
+    <value>**only in race**</value>
+  </data>
+  <data name="When.Sessions.None" xml:space="preserve">
+    <value>**in no session**</value>
+  </data>
+  <data name="When.ResultRadar.CarsApproaching" xml:space="preserve">
+    <value>The Radar shows {0}, when a car gets within **{1} cars** or is alongside you.</value>
+  </data>
+  <data name="When.ResultRadar.CarsNearby" xml:space="preserve">
+    <value>The Radar shows {0}, only when a car is **alongside you**, and hides 1 s later.</value>
+  </data>
+  <data name="When.ResultRadar.Always" xml:space="preserve">
+    <value>The Radar shows {0}, **all the time**, with or without a car nearby.</value>
+  </data>
+  <data name="Rad.Cfg.Appear.Always.Desc" xml:space="preserve">
+    <value>Stays on screen all the time</value>
+  </data>
+  <data name="Rad.Cfg.Appear.CarsNearby.Desc" xml:space="preserve">
+    <value>Only when someone pulls alongside · hides 1 s later</value>
+  </data>
+  <data name="Rad.Cfg.Appear.CarsApproaching.Desc" xml:space="preserve">
+    <value>Before pulling alongside, from ahead or behind · hides 2 s later</value>
+  </data>
+  <data name="Map.Cfg.CarsMarks" xml:space="preserve">
+    <value>Cars and marks</value>
+  </data>
+  <data name="Map.Cfg.ViewOptions" xml:space="preserve">
+    <value>{0} options</value>
+  </data>
+  <data name="Map.Cfg.NextTurns.Desc" xml:space="preserve">
+    <value>Only the stretch ahead of you, turning with the car.</value>
+  </data>
+  <data name="Map.Cfg.WholeTrack.Desc" xml:space="preserve">
+    <value>The whole layout, still, like the game's map.</value>
+  </data>
+  <data name="Map.Stored.WholeTrack" xml:space="preserve">
+    <value>**Kept for Whole track:** {0}. They come back when you switch views.</value>
+  </data>
+  <data name="Map.Stored.NextTurns" xml:space="preserve">
+    <value>**Kept for Next corners:** {0}. They come back when you switch views.</value>
+  </data>
+  <data name="Map.Stored.Item" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Map.Stored.Filter" xml:space="preserve">
+    <value>{0} › {1}</value>
+  </data>
+  <data name="Map.Cfg.Sum.Items" xml:space="preserve">
+    <value>{0} of {1} items</value>
+  </data>
+  <data name="Cfg.Sum.ColumnsOn" xml:space="preserve">
+    <value>{0} of {1} on</value>
+  </data>
+  <data name="Std.Cfg.Sum.All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Std.Cfg.Sum.Mine" xml:space="preserve">
+    <value>Mine only</value>
+  </data>
+  <data name="Fuel.Cfg.PlannerShort" xml:space="preserve">
+    <value>Planner</value>
+  </data>
+  <data name="Ses.Cfg.WindSection" xml:space="preserve">
+    <value>Wind and units</value>
+  </data>
+  <data name="When.Sum.All" xml:space="preserve">
+    <value>All sessions</value>
+  </data>
+  <data name="Cfg.Sum.OrderDefault" xml:space="preserve">
+    <value>Default order</value>
+  </data>
+  <data name="Cfg.Sum.OrderCustom" xml:space="preserve">
+    <value>Custom order</value>
+  </data>
+  <data name="Cfg.Sum.Info" xml:space="preserve">
+    <value>{0} top · {1} bottom</value>
+  </data>
+  <data name="Fuel.Cfg.Sum.Avg" xml:space="preserve">
+    <value>{0}-lap average</value>
+  </data>
+  <data name="Fuel.Cfg.Sum.AvgRace" xml:space="preserve">
+    <value>whole-race average</value>
+  </data>
+  <data name="Settings.Subtitle" xml:space="preserve">
+    <value>They apply to the whole app, in every profile</value>
+  </data>
+  <data name="Settings.HelpName" xml:space="preserve">
+    <value>Help: {0}</value>
+  </data>
+  <data name="Settings.Help.appearance" xml:space="preserve">
+    <value>The window shrinks, keeping 16:9, when it doesn't fit the monitor. The accent color can be any of the 5.</value>
+  </data>
+  <data name="Settings.Help.screens" xml:space="preserve">
+    <value>With "On the game's screen", the first time the game opens on a screen other than the overlays', the app asks once whether to bring them over. The starting size (85 % on a 1080 px tall screen, in proportion to the height, never above 100 %) is measured on the screen in use.</value>
+  </data>
+  <data name="Settings.Help.startup" xml:space="preserve">
+    <value>With "Close to tray", the X hides the window and the app stays in the icon next to the Windows clock; from there you can open the window, enter edit mode and quit.</value>
+  </data>
+  <data name="Settings.Help.language" xml:space="preserve">
+    <value>"Automatic" follows the Windows language: Portuguese and Spanish open in those languages, any other in English. The change applies right away, without restarting the app.</value>
+  </data>
+  <data name="Settings.Help.units" xml:space="preserve">
+    <value>They apply to every overlay and profile: track and air temperatures, speed and fuel.</value>
+  </data>
+  <data name="Settings.Help.performance" xml:space="preserve">
+    <value>Tables redraw at the chosen rate. Low-CPU mode caps tables at 5 Hz and inputs at 30 Hz. GPU acceleration applies after reopening the app.</value>
+  </data>
+  <data name="Settings.Help.notifications" xml:space="preserve">
+    <value>The update notice never shows during a session.</value>
+  </data>
+  <data name="Settings.Help.data" xml:space="preserve">
+    <value>Profiles, settings, saved fuel use and backups live in this folder, on this PC only. "Reset to defaults" saves a backup first.</value>
+  </data>
+  <data name="Settings.Sum.GpuOn" xml:space="preserve">
+    <value>GPU on</value>
+  </data>
+  <data name="Settings.Sum.GpuOff" xml:space="preserve">
+    <value>GPU off</value>
+  </data>
+  <data name="Settings.NotifyCount" xml:space="preserve">
+    <value>{0} of {1} on</value>
+  </data>
+  <data name="Screen.Now" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="Screen.ScaleNote" xml:space="preserve">
+    <value>Starting size **{0}%** · the screen is **{1}** px tall</value>
+  </data>
+  <data name="Screen.GameNote" xml:space="preserve">
+    <value>The app finds the screen when the game opens. With the game closed, the main one is used (Screen {0}).</value>
+  </data>
+  <data name="Screen.DefaultBadge" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Screen.Number" xml:space="preserve">
+    <value>Screen {0}</value>
+  </data>
+  <data name="Screen.GameHere" xml:space="preserve">
+    <value>the game is here</value>
+  </data>
+  <data name="Screen.BornHere" xml:space="preserve">
+    <value>the overlays start here</value>
+  </data>
+  <data name="Screen.ChooseName" xml:space="preserve">
+    <value>Choose Screen {0}, {1}×{2}</value>
+  </data>
+  <data name="Screen.Layout" xml:space="preserve">
+    <value>Screen layout</value>
+  </data>
+  <data name="Screen.LegendTarget" xml:space="preserve">
+    <value>screen in use now</value>
+  </data>
+  <data name="Screen.LegendGame" xml:space="preserve">
+    <value>game's screen</value>
+  </data>
+  <data name="Screen.ClickToChoose" xml:space="preserve">
+    <value>Click a screen to choose it</value>
+  </data>
+  <data name="Screen.BringAllTo" xml:space="preserve">
+    <value>Bring all to Screen {0}</value>
+  </data>
+  <data name="Screen.Numbering" xml:space="preserve">
+    <value>Screen 1 is the Windows main screen; the others are numbered from left to right.</value>
+  </data>
+  <data name="Screen.SumGame" xml:space="preserve">
+    <value>Game's screen · now Screen {0}</value>
+  </data>
+  <data name="Onb.ScreenQuestion" xml:space="preserve">
+    <value>Which screen do the overlays start on?</value>
+  </data>
+  <data name="Onb.ScreenLater" xml:space="preserve">
+    <value>You can change it later in Settings › Overlay screen.</value>
+  </data>
+  <data name="Onb.PackCount" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Cfg.Changed" xml:space="preserve">
+    <value>changed</value>
+  </data>
+  <data name="Cfg.FormatOf" xml:space="preserve">
+    <value>{0} format: {1}</value>
+  </data>
+  <data name="Cfg.PreviewSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Cfg.PreviewSessionName" xml:space="preserve">
+    <value>Preview session</value>
+  </data>
+  <data name="Cfg.PreviewScene" xml:space="preserve">
+    <value>Scene</value>
+  </data>
+  <data name="Cfg.PreviewSceneName" xml:space="preserve">
+    <value>Preview scene</value>
+  </data>
+  <data name="Cfg.PreviewSize" xml:space="preserve">
+    <value>Preview size</value>
+  </data>
+  <data name="Cfg.PreviewFit" xml:space="preserve">
+    <value>Fit · {0}%</value>
+  </data>
+  <data name="Cfg.PreviewReal" xml:space="preserve">
+    <value>Actual size</value>
+  </data>
+  <data name="Cfg.PreviewHidden.Practice" xml:space="preserve">
+    <value>Hidden in practice: Practice isn't checked in When it shows.</value>
+  </data>
+  <data name="Cfg.PreviewHidden.Qualify" xml:space="preserve">
+    <value>Hidden in qualifying: Qualifying isn't checked in When it shows.</value>
+  </data>
+  <data name="Cfg.PreviewHidden.Race" xml:space="preserve">
+    <value>Hidden in the race: Race isn't checked in When it shows.</value>
+  </data>
+  <data name="Rad.Seq.Marked.Practice" xml:space="preserve">
+    <value>Practice is checked</value>
+  </data>
+  <data name="Rad.Seq.Marked.Qualify" xml:space="preserve">
+    <value>Qualifying is checked</value>
+  </data>
+  <data name="Rad.Seq.Marked.Race" xml:space="preserve">
+    <value>Race is checked</value>
+  </data>
+  <data name="Rad.Seq.NotMarked.Practice" xml:space="preserve">
+    <value>Practice isn't checked</value>
+  </data>
+  <data name="Rad.Seq.NotMarked.Qualify" xml:space="preserve">
+    <value>Qualifying isn't checked</value>
+  </data>
+  <data name="Rad.Seq.NotMarked.Race" xml:space="preserve">
+    <value>Race isn't checked</value>
+  </data>
+  <data name="Rad.Seq.Always" xml:space="preserve">
+    <value>Show: always</value>
+  </data>
+  <data name="Rad.Seq.Alongside" xml:space="preserve">
+    <value>Car alongside</value>
+  </data>
+  <data name="Rad.Seq.NoneAlongside" xml:space="preserve">
+    <value>Nobody alongside</value>
+  </data>
+  <data name="Rad.Seq.Within" xml:space="preserve">
+    <value>Car {0} m away, within {1} m</value>
+  </data>
+  <data name="Rad.Seq.Beyond" xml:space="preserve">
+    <value>Car {0} m away, beyond {1} m</value>
+  </data>
+  <data name="Rad.Seq.NoneNear" xml:space="preserve">
+    <value>Nobody within {0} m</value>
+  </data>
+  <data name="Rad.Seq.Shows" xml:space="preserve">
+    <value>The Radar shows</value>
+  </data>
+  <data name="Rad.Seq.Hides" xml:space="preserve">
+    <value>The Radar stays hidden</value>
+  </data>
+  <data name="Rad.Cfg.PreviewCaption" xml:space="preserve">
+    <value>Sample data, radar enlarged. Switch the session and the scene to see when it shows and when it hides.</value>
+  </data>
+  <data name="Map.Stored.ItemChanged" xml:space="preserve">
+    <value>{0} ({1}, {2})</value>
+  </data>
+  <data name="Map.Stored.FilterChanged" xml:space="preserve">
+    <value>{0} › {1} ({2})</value>
+  </data>
+  <data name="Std.Cfg.Col.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Std.Cfg.Col.name.Desc" xml:space="preserve">
+    <value>Always shown. The button picks the format: full, initial and last name, last name only or the abbreviation.</value>
+  </data>
+  <data name="Rel.Cfg.Col.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Rel.Cfg.Col.name.Desc" xml:space="preserve">
+    <value>Always shown. The button picks the format: full, initial and last name, last name only or the abbreviation.</value>
+  </data>
+  <data name="Map.Stored.RotationOthers" xml:space="preserve">
+    <value>other tracks with their own rotation</value>
+  </data>
+  <data name="Map.Cfg.Rotation.Others" xml:space="preserve">
+    <value>Other tracks have their own saved rotation.</value>
+  </data>
+  <data name="Map.Stored.RotationGeneral" xml:space="preserve">
+    <value>the general one is {0}°</value>
+  </data>
+  <data name="Map.Stored.RotationOwn" xml:space="preserve">
+    <value>saved for this track</value>
+  </data>
+  <data name="Map.Cfg.Rotation.General" xml:space="preserve">
+    <value>The general rotation is {0}°.</value>
+  </data>
+  <data name="Map.Cfg.Rotation.Own" xml:space="preserve">
+    <value>This track has its own saved rotation.</value>
+  </data>
+  <data name="About.Kofi" xml:space="preserve">
+    <value>Support on Ko-fi</value>
+  </data>
+  <data name="About.Source" xml:space="preserve">
+    <value>Source code</value>
+  </data>
+  <data name="About.Donation" xml:space="preserve">
+    <value>Donations</value>
+  </data>
+  <data name="About.Donation.1" xml:space="preserve">
+    <value>The whole app is free, and donating unlocks nothing: it's just a way to say thanks, if you want to.</value>
+  </data>
+  <data name="About.Donation.2" xml:space="preserve">
+    <value>Donations happen on Ko-fi, in the browser. No card or payment data goes through the app.</value>
+  </data>
+</root>

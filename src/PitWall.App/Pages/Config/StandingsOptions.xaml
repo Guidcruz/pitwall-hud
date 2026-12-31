@@ -1,0 +1,220 @@
+<!-- Opções do Standings (docs/04 §1, canvas Config-Standings): o corpo da seção aberta — Classes, Colunas, Ordem das
+     colunas, Informações, Destaques e pit e a parte própria da Aparência. "Quando aparece", a opacidade e a escala são da
+     página (iguais nos 9). -->
+<UserControl x:Class="PitWall.App.Pages.Config.StandingsOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:cfg="clr-namespace:PitWall.App.Pages.Config"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=cfg:StandingsConfigViewModel}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="Box" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource Surface1}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderSoft}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="12" />
+                <Setter Property="Margin" Value="0,0,0,8" />
+            </Style>
+            <Style x:Key="StepValue" TargetType="TextBlock">
+                <Setter Property="MinWidth" Value="96" />
+                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- ===== Classes ===== -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=classes}">
+            <DockPanel Margin="6,0,6,6">
+                <ui:ChangedMark DockPanel.Dock="Right" On="{Binding Changes[standings.mode]}" />
+                <TextBlock Text="{ui:Tr Std.Cfg.Mode}" Style="{StaticResource SubHeading}" Margin="0" />
+            </DockPanel>
+            <RadioButton GroupName="StdMode" Style="{StaticResource RadioCard}" Content="{ui:Tr Std.Cfg.ModeAll}"
+                         ui:Ui.Description="{ui:Tr Std.Cfg.ModeAllDesc}"
+                         IsChecked="{Binding ModeChoices.Options[0].IsSelected}" />
+            <RadioButton GroupName="StdMode" Style="{StaticResource RadioCard}" Content="{ui:Tr Std.Cfg.ModeMine}"
+                         ui:Ui.Description="{ui:Tr Std.Cfg.ModeMineDesc}"
+                         IsChecked="{Binding ModeChoices.Options[1].IsSelected}" />
+
+            <TextBlock Text="{ui:Tr Std.Cfg.Limits}" Style="{StaticResource SubHeading}" Margin="6,12,6,6" />
+            <Border Style="{StaticResource Box}" BorderBrush="{DynamicResource AppAccBd}">
+                <StackPanel>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Style="{StaticResource IconButton}" Content="−" Command="{Binding MyClassLessCommand}" />
+                            <TextBlock Text="{Binding MyClassTop}" Style="{StaticResource StepValue}" />
+                            <Button Style="{StaticResource IconButton}" Content="+" Command="{Binding MyClassMoreCommand}" />
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                            <WrapPanel>
+                                <TextBlock Text="{ui:Tr Std.Cfg.MyClass}" FontSize="15" FontWeight="SemiBold" Margin="0,0,8,0" />
+                                <ui:ChangedMark On="{Binding Changes[standings.myClassTop]}" />
+                            </WrapPanel>
+                            <TextBlock Text="{ui:Tr Std.Cfg.MyClassDesc}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border BorderBrush="{DynamicResource BorderSoft}" BorderThickness="0,1,0,0" Margin="0,10,0,0" Padding="0,10,0,0">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Style="{StaticResource IconButton}" Content="−" Command="{Binding AroundLessCommand}" />
+                                <TextBlock Text="{Binding Around}" Style="{StaticResource StepValue}" />
+                                <Button Style="{StaticResource IconButton}" Content="+" Command="{Binding AroundMoreCommand}" />
+                            </StackPanel>
+                            <WrapPanel VerticalAlignment="Center">
+                                <TextBlock Text="{ui:Tr Std.Cfg.Around}" FontSize="14" VerticalAlignment="Center" TextWrapping="Wrap"
+                                           Margin="0,0,8,0" />
+                                <ui:ChangedMark On="{Binding Changes[standings.around]}" />
+                            </WrapPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Box}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource IconButton}" Content="−" Command="{Binding OtherClassesLessCommand}" />
+                        <TextBlock Text="{Binding OtherClassesTop}" Style="{StaticResource StepValue}" />
+                        <Button Style="{StaticResource IconButton}" Content="+" Command="{Binding OtherClassesMoreCommand}" />
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                        <WrapPanel>
+                            <TextBlock Text="{ui:Tr Std.Cfg.OtherClasses}" FontSize="15" FontWeight="SemiBold" Margin="0,0,8,0" />
+                            <ui:ChangedMark On="{Binding Changes[standings.otherClassesTop]}" />
+                        </WrapPanel>
+                        <TextBlock Text="{ui:Tr Std.Cfg.OtherClassesDesc}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <TextBlock Text="{ui:Tr Std.Cfg.LimitsNote}" Style="{StaticResource Note}" />
+        </StackPanel>
+
+        <!-- ===== Colunas ===== -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=columns}">
+            <TextBlock Text="{ui:Tr Std.Cfg.GroupPosition}" Style="{StaticResource SubHeading}" Margin="6,0,6,4" />
+            <ItemsControl ItemsSource="{Binding PositionColumns}" Focusable="False" />
+
+            <TextBlock Text="{ui:Tr Std.Cfg.GroupDriver}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding DriverColumns}" Focusable="False" />
+            <HeaderedContentControl Style="{StaticResource DescribedPills}" Header="{ui:Tr Std.Cfg.TeamName}" Margin="0,4,0,0"
+                                    ui:Ui.Description="{ui:Tr Std.Cfg.TeamName.Desc}" ui:Ui.IsChanged="{Binding Changes[standings.teamName]}">
+                <ItemsControl ItemsSource="{Binding TeamNameChoices.Options}" Style="{StaticResource Pills}" />
+            </HeaderedContentControl>
+
+            <TextBlock Text="{ui:Tr Std.Cfg.GroupRating}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding RatingColumns}" Focusable="False" />
+            <Border Style="{StaticResource Box}" Margin="0,4,0,8">
+                <StackPanel>
+                    <HeaderedContentControl Style="{StaticResource LabeledPills}" ui:Ui.IsChanged="{Binding Changes[standings.ratingGrouping]}">
+                        <HeaderedContentControl.Header>
+                            <TextBlock Text="{ui:Tr Std.Cfg.Assembly}" FontWeight="SemiBold" />
+                        </HeaderedContentControl.Header>
+                        <ItemsControl ItemsSource="{Binding GroupingChoices.Options}" Style="{StaticResource Pills}" />
+                    </HeaderedContentControl>
+                    <StackPanel Visibility="{Binding IsCombined, Converter={StaticResource BoolToVisibility}}" Margin="0,8,0,0">
+                        <TextBlock Text="{ui:Tr Std.Cfg.Presets}" FontSize="13" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,6" />
+                        <WrapPanel>
+                            <Button Style="{StaticResource Button.Small}" Margin="0,0,6,6" Content="{ui:Tr Std.Cfg.PresetIr}"
+                                    Command="{Binding RatingPresetCommand}" CommandParameter="ir" />
+                            <Button Style="{StaticResource Button.Small}" Margin="0,0,6,6" Content="{ui:Tr Std.Cfg.PresetLic}"
+                                    Command="{Binding RatingPresetCommand}" CommandParameter="lic" />
+                            <Button Style="{StaticResource Button.Small}" Margin="0,0,6,6" Content="{ui:Tr Std.Cfg.PresetGain}"
+                                    Command="{Binding RatingPresetCommand}" CommandParameter="gain" />
+                            <Button Style="{StaticResource Button.Small}" Margin="0,0,6,6" Content="{ui:Tr Std.Cfg.PresetIrGain}"
+                                    Command="{Binding RatingPresetCommand}" CommandParameter="irGain" />
+                            <Button Style="{StaticResource Button.Small}" Margin="0,0,6,6" Content="{ui:Tr Std.Cfg.PresetAll}"
+                                    Command="{Binding RatingPresetCommand}" CommandParameter="all" />
+                        </WrapPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{ui:Tr Std.Cfg.RatingNote}" Style="{StaticResource Note}" />
+
+            <TextBlock Text="{ui:Tr Std.Cfg.GroupRace}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding RaceColumns}" Focusable="False" />
+
+            <TextBlock Text="{ui:Tr Std.Cfg.GroupTimes}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding TimeColumns}" Focusable="False" />
+        </StackPanel>
+
+        <!-- ===== Ordem das colunas ===== -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=order}">
+            <TextBlock Text="{ui:Tr Std.Cfg.OrderNote}" Style="{StaticResource Note}" Margin="2,0,2,8" />
+            <Border Background="{DynamicResource Inset}" BorderBrush="{DynamicResource BorderSoft}" BorderThickness="1"
+                    CornerRadius="8" Padding="8,6" Margin="0,0,0,8">
+                <WrapPanel>
+                    <Border Background="{DynamicResource ChipBg}" CornerRadius="5" Padding="7,2" Margin="0,2,4,2">
+                        <TextBlock Text="{ui:Tr Std.Cfg.ClassChip}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" />
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding OrderEditor.Chips}" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource AppAccBg}" CornerRadius="5" Padding="7,2" Margin="0,2,4,2">
+                                    <TextBlock Text="{Binding}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AppAccText}" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </WrapPanel>
+            </Border>
+            <Border Background="{DynamicResource Surface1}" BorderBrush="{DynamicResource BorderSoft}" BorderThickness="1"
+                    CornerRadius="8" Padding="10,8" Margin="0,0,0,6" Opacity="0.7">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{ui:Tr Std.Cfg.AlwaysFirst}" FontSize="12" Foreground="{DynamicResource TextMuted}"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="{ui:Tr Std.Cfg.ClassPosition}" FontSize="14" VerticalAlignment="Center" Margin="28,0,0,0" />
+                </DockPanel>
+            </Border>
+            <ItemsControl ItemsSource="{Binding OrderEditor.Rows}" ItemTemplate="{StaticResource OrderRowTemplate}" Focusable="False" />
+            <!-- A ordem é uma opção só (uma lista): o "alterada" ao lado do "Restaurar ordem padrão" -->
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                <Button Style="{StaticResource Button.Small}" Content="{ui:Tr Std.Cfg.ResetOrder}" Command="{Binding ResetOrderCommand}" />
+                <ui:ChangedMark Margin="10,0,0,0" On="{Binding Changes[standings.columnOrder]}" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ===== Informações ===== -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=info}">
+            <!-- Os itens são uma opção só (uma lista): o "alterada" ao lado da nota -->
+            <DockPanel Margin="2,0,2,4">
+                <ui:ChangedMark DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Top" On="{Binding Changes[standings.info]}" />
+                <TextBlock Text="{ui:Tr Std.Cfg.InfoNote}" Style="{StaticResource Note}" Margin="0" />
+            </DockPanel>
+            <TextBlock Text="{ui:Tr Std.Cfg.InfoTop}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding Info.Top}" ItemTemplate="{StaticResource OrderRowTemplate}" Focusable="False" />
+            <TextBlock Text="{ui:Tr Std.Cfg.InfoBottom}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding Info.Bottom}" ItemTemplate="{StaticResource OrderRowTemplate}" Focusable="False" />
+            <TextBlock Text="{ui:Tr Std.Cfg.InfoHidden}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding Info.Hidden}" ItemTemplate="{StaticResource OrderRowTemplate}" Focusable="False" />
+            <TextBlock Text="{ui:Tr Std.Cfg.IncidentsNote}" Style="{StaticResource Note}" />
+        </StackPanel>
+
+        <!-- ===== Destaques e pit ===== -->
+        <ItemsControl ItemsSource="{Binding Highlights}" Focusable="False"
+                      Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=highlights}" />
+
+        <!-- ===== Aparência (depois da opacidade e da escala, que são da página) ===== -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=look}">
+            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Std.Cfg.Density}"
+                                    ui:Ui.IsChanged="{Binding Changes[standings.density]}">
+                <ItemsControl ItemsSource="{Binding DensityChoices.Options}" Style="{StaticResource Pills}" />
+            </HeaderedContentControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

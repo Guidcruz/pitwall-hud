@@ -1,0 +1,79 @@
+<!-- Tela dos overlays na introdução (L.20; passo 4 redesenhado na L.23, docs/03 §7, canvas Intro-Passo4.dc.html): à
+     esquerda "Em qual tela os overlays nascem?", as pílulas ("Na tela do jogo" e cada tela), a frase do que vale e "Dá para
+     mudar depois…"; à direita a miniatura de 230×130 com a tela que vale agora em destaque. As Configurações mostram a
+     mesma escolha em cartões (ScreenSection). DataContext = ScreenPickerViewModel. -->
+<UserControl x:Class="PitWall.App.Pages.ScreenPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:pages="clr-namespace:PitWall.App.Pages"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=pages:ScreenPickerViewModel}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Config/ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel>
+        <!-- Miniatura: cada tela no lugar dela, com o número; a tela dos overlays agora no acento. -->
+        <StackPanel DockPanel.Dock="Right" Margin="24,0,0,0" VerticalAlignment="Top">
+            <ItemsControl ItemsSource="{Binding Thumbs}" Width="{Binding BoxWidth}" Height="{Binding BoxHeight}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                        <Setter Property="Canvas.Top" Value="{Binding Top}" />
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type pages:ScreenThumbItem}">
+                        <Border x:Name="Screen" Width="{Binding Width}" Height="{Binding Height}" Background="{DynamicResource Surface3}"
+                                BorderBrush="{DynamicResource BorderStrong}" BorderThickness="1" CornerRadius="5">
+                            <Grid Margin="2">
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+                                    <TextBlock x:Name="Number" Text="{Binding Number}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold"
+                                               FontSize="20" Foreground="{DynamicResource Text2}" />
+                                </Viewbox>
+                                <!-- O jogo está nesta tela -->
+                                <Ellipse x:Name="Game" Width="6" Height="6" Fill="{DynamicResource SuccessText}" HorizontalAlignment="Right"
+                                         VerticalAlignment="Top" Margin="0,2,2,0" Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsTarget}" Value="True">
+                                <Setter TargetName="Screen" Property="Background" Value="{DynamicResource AppAccBg}" />
+                                <Setter TargetName="Screen" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                                <Setter TargetName="Screen" Property="BorderThickness" Value="2" />
+                                <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource AppAccHi}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding HasGame}" Value="True">
+                                <Setter TargetName="Game" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <Border Width="12" Height="12" CornerRadius="3" BorderThickness="2" BorderBrush="{DynamicResource AppAccText}"
+                        Background="{DynamicResource AppAccBg}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBlock Text="{ui:Tr Screen.LegendTarget}" FontSize="12" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+        <StackPanel>
+            <TextBlock Text="{ui:Tr Onb.ScreenQuestion}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold" FontSize="20"
+                       LineHeight="22" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap" />
+            <ItemsControl x:Name="ScreenPills" ItemsSource="{Binding Options}" Style="{StaticResource Pills}" Margin="0,10,0,0"
+                          AutomationProperties.Name="{ui:Tr Screen.Group}" />
+            <TextBlock x:Name="ScreenStatus" ui:Emphasis.Text="{Binding Status}" FontSize="14" LineHeight="20" TextWrapping="Wrap" Margin="0,10,0,0" />
+            <TextBlock Text="{ui:Tr Onb.ScreenLater}" FontSize="13" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,30 @@
+{
+  "standings": {
+    "columns": { "overall": true, "gained": true, "best": true },
+    "info": [
+      { "key": "stype", "position": "Top" }, { "key": "ttemp", "position": "Top" }, { "key": "atemp", "position": "Top" },
+      { "key": "wet", "position": "Top" }, { "key": "wind", "position": "Top" }, { "key": "sof", "position": "Top" },
+      { "key": "track", "position": "Bottom" }, { "key": "tod", "position": "Bottom" }, { "key": "pitproj", "position": "Bottom" },
+      { "key": "time", "position": "Hidden" }, { "key": "lap", "position": "Hidden" }, { "key": "laps", "position": "Hidden" },
+      { "key": "inc", "position": "Hidden" }, { "key": "myir", "position": "Hidden" }
+    ]
+  },
+  "relative": {
+    "columns": { "trend": true },
+    "info": [
+      { "key": "time", "position": "Top" }, { "key": "lap", "position": "Top" }, { "key": "inc", "position": "Top" },
+      { "key": "laps", "position": "Bottom" }, { "key": "myir", "position": "Bottom" },
+      { "key": "track", "position": "Hidden" }, { "key": "stype", "position": "Hidden" }, { "key": "ttemp", "position": "Hidden" },
+      { "key": "atemp", "position": "Hidden" }, { "key": "wet", "position": "Hidden" }, { "key": "wind", "position": "Hidden" },
+      { "key": "tod", "position": "Hidden" }, { "key": "sof", "position": "Hidden" }, { "key": "pitproj", "position": "Hidden" }
+    ]
+  },
+  "inputs": { "items": { "clutch": true, "steeringDegrees": true }, "showPercent": true },
+  "fuel": { "items": { "stops": true, "stretch": true, "pitMath": true } },
+  "session": {
+    "items": { "sessionType": true, "timeRemaining": true, "lapsRemaining": true, "humidity": true, "sof": true, "timeOfDay": true }
+  },
+  "delta": { "items": { "predicted": true, "sectors": true } },
+  "radar": { "classColors": true, "warningText": true, "fasterCarBehind": true },
+  "map": { "items": { "numbers": true, "sectors": true } }
+}

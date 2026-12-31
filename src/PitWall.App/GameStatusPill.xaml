@@ -1,0 +1,59 @@
+<!-- Status do jogo na barra de cima: verde conectado, azul reproduzindo gravação, cinza aguardando (sem o nome do jogo,
+     regra 2). As cores vêm do tema (chip*, successText, infoText; L.25): no tema claro a pílula era escura, com o texto
+     quase invisível. DataContext = MainViewModel (GameStatus e GameStatusText). -->
+<UserControl x:Class="PitWall.App.GameStatusPill"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:app="clr-namespace:PitWall.App"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=app:MainViewModel}">
+    <Border x:Name="Pill" Padding="12,0" Height="30" VerticalAlignment="Center" BorderThickness="1" ui:Ui.Pill="True">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource ChipBg}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ChipBd}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding GameStatus}" Value="Connected">
+                        <Setter Property="Background" Value="{DynamicResource ChipSuccessBg}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource ChipSuccessBd}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse x:Name="Dot" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center">
+                <Ellipse.Style>
+                    <Style TargetType="Ellipse">
+                        <Setter Property="Fill" Value="{DynamicResource TextMuted}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding GameStatus}" Value="Connected">
+                                <Setter Property="Fill" Value="{DynamicResource SuccessText}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding GameStatus}" Value="Replay">
+                                <Setter Property="Fill" Value="{DynamicResource InfoText}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Ellipse.Style>
+            </Ellipse>
+            <TextBlock x:Name="StatusText" Text="{Binding GameStatusText}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding GameStatus}" Value="Connected">
+                                <Setter Property="Foreground" Value="{DynamicResource SuccessText}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding GameStatus}" Value="Replay">
+                                <Setter Property="Foreground" Value="{DynamicResource InfoText}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+    </Border>
+</UserControl>

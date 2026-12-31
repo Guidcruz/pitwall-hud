@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configuração do Standings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0F13}
+a{color:#F5A524}a:hover{color:#FFC35C}
+button{font:inherit}
+</style>
+</helmet>
+<div style="min-height: 1060px; background: #0D0F13; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px solid #2A2F3A; background: #12151B">
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-weight: 600">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      Overlays
+    </a>
+    <span style="color: #5A6170">/</span>
+    <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px">Standings</h1>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #16241D; color: #3DD68C">Ativo</span>
+    <button type="button" onClick="{{toggleSup}}" aria-expanded="{{supOpen}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px dashed #5A4520; background: #1A1710; color: #F5A524; font-size: 13px; font-weight: 600; cursor: pointer">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{supChev}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      Recursos de apoiador · 4
+    </button>
+    <div style="flex: 1 1 0"></div>
+    <span style="font-size: 13px; color: #9AA1AD">Perfil: <strong style="color: #E8EAEE">Endurance multiclasse</strong></span>
+    <button type="button" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">Restaurar padrão</button>
+  </header>
+  <sc-if value="{{supOpen}}" hint-placeholder-val="{{false}}">
+    <section aria-label="Recursos de apoiador" style="padding: 16px 24px; border-bottom: 1px solid #2A2F3A; background: #15130E">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px">
+        <sc-for list="{{supItems}}" as="si" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #1A1710; border: 1px solid #3A2F18">
+            <span style="font-size: 14px; font-weight: 600; color: #E8EAEE">{{si.t}}</span>
+            <span style="font-size: 12px; line-height: 1.45; color: #9AA1AD">{{si.d}}</span>
+            <span style="font-size: 11px; color: #F5A524">{{si.where}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; font-size: 13px; color: #C9CED6">
+        <span style="flex: 1 1 320px">O resto do Standings é grátis e completo, incluindo ±iR, stint, pneus e status. Aqui na prévia você pode testar tudo; na pista, estes 4 recursos funcionam com o app ativado.</span>
+        <a href="Main.dc.html" style="font-weight: 600">Como apoiar →</a>
+      </div>
+    </section>
+  </sc-if>
+
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1 1 auto">
+
+    <aside aria-label="Opções" style="flex: 1 1 420px; max-width: 480px; border-right: 1px solid #2A2F3A; background: #12151B; display: flex; flex-direction: column">
+
+      <div role="tablist" aria-label="Grupos de opções" style="display: flex; gap: 2px; padding: 10px 14px 0; border-bottom: 1px solid #2A2F3A; overflow-x: auto">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+          <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+
+      <div style="padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 900px; overflow-y: auto; scrollbar-color: #3A404C #12151B">
+
+        <!-- ABA CLASSES -->
+        <sc-if value="{{tabClasses}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Classes e linhas</h2>
+          <div style="display: flex; gap: 6px">
+            <button type="button" onClick="{{openAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Abrir tudo</button>
+            <button type="button" onClick="{{closeAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Fechar tudo</button>
+          </div>
+        </div>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkMode.toggle}}" aria-expanded="{{bkMode.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkMode.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Modo multiclasse</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkMode.count}}</span>
+          </button>
+          <sc-if value="{{bkMode.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+            <div role="group" aria-label="Modo multiclasse" style="display: flex; flex-direction: column; gap: 6px">
+              <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+                <button type="button" onClick="{{m.pick}}" aria-pressed="{{m.sel}}" style="{{m.style}}">
+                  <span style="{{m.radioStyle}}"><span style="{{m.dotStyle}}"></span></span>
+                  <span style="display: flex; flex-direction: column; gap: 2px; text-align: left">
+                    <span style="font-weight: 600; font-size: 15px">{{m.label}}</span>
+                    <span style="font-size: 13px; color: #9AA1AD">{{m.desc}}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkLim.toggle}}" aria-expanded="{{bkLim.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkLim.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Carros por classe</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkLim.count}}</span>
+          </button>
+          <sc-if value="{{bkLim.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+            <sc-for list="{{classLimits}}" as="c" hint-placeholder-count="3">
+              <div style="{{c.boxStyle}}">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+                  <span style="{{c.chipStyle}}">{{c.name}}</span>
+                  <span style="font-size: 13px; color: #9AA1AD">{{c.sub}}</span>
+                  <span style="flex: 1 1 auto"></span>
+                  <div style="display: flex; align-items: center; gap: 6px">
+                    <button type="button" onClick="{{c.dec}}" aria-label="Menos carros" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 18px; cursor: pointer">−</button>
+                    <span style="min-width: 88px; text-align: center; font-weight: 600; font-size: 14px">{{c.valTxt}}</span>
+                    <button type="button" onClick="{{c.inc}}" aria-label="Mais carros" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 18px; cursor: pointer">+</button>
+                  </div>
+                </div>
+                <sc-if value="{{c.mine}}" hint-placeholder-val="{{false}}">
+                  <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #262B35">
+                    <span style="font-size: 14px; flex: 1 1 auto">Carros ao redor de você</span>
+                    <div style="display: flex; align-items: center; gap: 6px">
+                      <button type="button" onClick="{{c.decA}}" aria-label="Menos carros ao redor" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 18px; cursor: pointer">−</button>
+                      <span style="min-width: 88px; text-align: center; font-weight: 600; font-size: 14px">{{c.aroundTxt}}</span>
+                      <button type="button" onClick="{{c.incA}}" aria-label="Mais carros ao redor" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 18px; cursor: pointer">+</button>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+            <p style="margin: 0; font-size: 13px; color: #9AA1AD; line-height: 1.45">"Top N" sempre mostra os primeiros da classe. Na sua classe, os carros ao redor de você entram também, com "· · ·" marcando o salto. Em corrida de classe única, só a sua classe aparece.</p>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkHl.toggle}}" aria-expanded="{{bkHl.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkHl.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Destaques e projeção</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkHl.count}}</span>
+          </button>
+          <sc-if value="{{bkHl.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+            <sc-for list="{{switches}}" as="w" hint-placeholder-count="2">
+              <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 4px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 15px">{{w.label}}<sc-if value="{{w.sup}}" hint-placeholder-val="{{false}}"><span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></sc-if></span>
+                  <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                </span>
+                <span style="{{w.trackStyle}}"><span style="{{w.knobStyle}}"></span></span>
+              </button>
+            </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        </sc-if>
+
+        <!-- ABA COLUNAS -->
+        <sc-if value="{{tabCols}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Colunas por grupo</h2>
+          <div style="display: flex; gap: 6px">
+            <button type="button" onClick="{{openAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Abrir tudo</button>
+            <button type="button" onClick="{{closeAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Fechar tudo</button>
+          </div>
+        </div>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkPos.toggle}}" aria-expanded="{{bkPos.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkPos.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Posição e status</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkPos.count}}</span>
+          </button>
+          <sc-if value="{{bkPos.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{bkPos.cols}}" as="c" hint-placeholder-count="3">
+                <div style="border: 1px solid #262B35; border-radius: 8px; background: #12151B">
+                  <div style="display: flex; align-items: center; gap: 4px; padding-right: 4px">
+                    <button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" title="{{c.desc}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                      <span style="{{c.boxStyle}}">
+                        <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                        </sc-if>
+                      </span>
+                      <span style="font-size: 14px">{{c.label}}</span><sc-if value="{{c.sup}}" hint-placeholder-val="{{false}}"><span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></sc-if>
+                      <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{c.sample}}</span>
+                    </button>
+                    <button type="button" onClick="{{c.toggleHelp}}" aria-expanded="{{c.helpOpen}}" aria-label="{{c.helpLabel}}" title="{{c.desc}}" style="{{c.helpBtnStyle}}">?</button>
+                  </div>
+                  <sc-if value="{{c.helpOpen}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 0; padding: 0 12px 10px 38px; font-size: 13px; line-height: 1.5; color: #B6BCC7">{{c.desc}}</p>
+                  </sc-if>
+                  <sc-if value="{{c.showFmt}}" hint-placeholder-val="{{false}}">
+                    <div role="group" aria-label="{{c.fmtLabel}}" style="display: flex; flex-wrap: wrap; gap: 4px; margin: 0 8px 8px 36px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                      <sc-for list="{{c.fmtOpts}}" as="o" hint-placeholder-count="3">
+                        <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkPil.toggle}}" aria-expanded="{{bkPil.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkPil.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Piloto e carro</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkPil.count}}</span>
+          </button>
+          <sc-if value="{{bkPil.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{bkPil.cols}}" as="c" hint-placeholder-count="3">
+                <div style="border: 1px solid #262B35; border-radius: 8px; background: #12151B">
+                  <div style="display: flex; align-items: center; gap: 4px; padding-right: 4px">
+                    <button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" title="{{c.desc}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                      <span style="{{c.boxStyle}}">
+                        <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                        </sc-if>
+                      </span>
+                      <span style="font-size: 14px">{{c.label}}</span><sc-if value="{{c.sup}}" hint-placeholder-val="{{false}}"><span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></sc-if>
+                      <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{c.sample}}</span>
+                    </button>
+                    <button type="button" onClick="{{c.toggleHelp}}" aria-expanded="{{c.helpOpen}}" aria-label="{{c.helpLabel}}" title="{{c.desc}}" style="{{c.helpBtnStyle}}">?</button>
+                  </div>
+                  <sc-if value="{{c.helpOpen}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 0; padding: 0 12px 10px 38px; font-size: 13px; line-height: 1.5; color: #B6BCC7">{{c.desc}}</p>
+                  </sc-if>
+                  <sc-if value="{{c.showFmt}}" hint-placeholder-val="{{false}}">
+                    <div role="group" aria-label="{{c.fmtLabel}}" style="display: flex; flex-wrap: wrap; gap: 4px; margin: 0 8px 8px 36px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                      <sc-for list="{{c.fmtOpts}}" as="o" hint-placeholder-count="3">
+                        <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+                <span style="font-size: 14px">Nome do piloto</span>
+                <div role="group" aria-label="Nome do piloto" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                  <sc-for list="{{nameOpts}}" as="o" hint-placeholder-count="3">
+                    <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkRat.toggle}}" aria-expanded="{{bkRat.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkRat.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Rating (iR, ±iR, licença)</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkRat.count}}</span>
+          </button>
+          <sc-if value="{{bkRat.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{bkRat.cols}}" as="c" hint-placeholder-count="3">
+                <div style="border: 1px solid #262B35; border-radius: 8px; background: #12151B">
+                  <div style="display: flex; align-items: center; gap: 4px; padding-right: 4px">
+                    <button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" title="{{c.desc}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                      <span style="{{c.boxStyle}}">
+                        <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                        </sc-if>
+                      </span>
+                      <span style="font-size: 14px">{{c.label}}</span><sc-if value="{{c.sup}}" hint-placeholder-val="{{false}}"><span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></sc-if>
+                      <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{c.sample}}</span>
+                    </button>
+                    <button type="button" onClick="{{c.toggleHelp}}" aria-expanded="{{c.helpOpen}}" aria-label="{{c.helpLabel}}" title="{{c.desc}}" style="{{c.helpBtnStyle}}">?</button>
+                  </div>
+                  <sc-if value="{{c.helpOpen}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 0; padding: 0 12px 10px 38px; font-size: 13px; line-height: 1.5; color: #B6BCC7">{{c.desc}}</p>
+                  </sc-if>
+                  <sc-if value="{{c.showFmt}}" hint-placeholder-val="{{false}}">
+                    <div role="group" aria-label="{{c.fmtLabel}}" style="display: flex; flex-wrap: wrap; gap: 4px; margin: 0 8px 8px 36px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                      <sc-for list="{{c.fmtOpts}}" as="o" hint-placeholder-count="3">
+                        <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 4px; padding: 12px; border-radius: 10px; background: #12151B; border: 1px solid #262B35">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+              <span style="font-size: 14px; font-weight: 600">Montagem da coluna</span>
+              <div role="group" aria-label="Agrupamento" style="display: flex; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                <sc-for list="{{groupOpts}}" as="o" hint-placeholder-count="2">
+                  <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+
+            <sc-if value="{{comboMode}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <div style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 8px; background: #39414F">
+                  <span style="{{sampleBoxStyle}}">
+                    <span style="{{sampleCellStyle}}">
+                      <sc-for list="{{sampleSegs}}" as="sg" hint-placeholder-count="2">
+                        <span style="{{sg.style}}">
+                          <sc-for list="{{sg.parts}}" as="pt" hint-placeholder-count="2">
+                            <span style="display: inline-flex; align-items: center; gap: 0.35em">
+                              <sc-if value="{{pt.dot}}" hint-placeholder-val="{{false}}"><span style="opacity: 0.55">·</span></sc-if>
+                              <span style="{{pt.style}}">{{pt.txt}}</span>
+                            </span>
+                          </sc-for>
+                        </span>
+                      </sc-for>
+                      <sc-if value="{{sampleEmpty}}" hint-placeholder-val="{{false}}"><span style="color: #9AA1AD; font-family: 'Barlow', sans-serif">Nada selecionado</span></sc-if>
+                    </span>
+                  </span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 13px; color: #9AA1AD">Atalhos</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{presets}}" as="p" hint-placeholder-count="6">
+                      <button type="button" onClick="{{p.pick}}" style="min-height: 36px; padding: 6px 10px; border-radius: 999px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">{{p.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 13px; color: #9AA1AD">Itens, ordem e o que fica dentro da pílula</span>
+                  <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 8px; background: #0F1116; border: 1px solid #262B35; font-size: 12px; line-height: 1.45; color: #C9CED6">
+                    <span><strong style="color: #3DD68C">Grátis:</strong> escolher quais itens aparecem (caixas de seleção), os atalhos Só iR, Só Lic, Só ±iR, iR + ±iR e Tudo na pílula, e os formatos de iRating e licença.</span>
+                    <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span> mudar a ordem (setas), tirar itens da pílula, disposição empilhada e cor neutra. Sem apoio, o padrão é a pílula pronta na ordem Lic · iR · ±iR.</span>
+                  </div>
+                  <sc-for list="{{builder}}" as="b" hint-placeholder-count="3">
+                    <div style="{{b.rowStyle}}">
+                      <div style="display: flex; flex-direction: column">
+                        <button type="button" onClick="{{b.up}}" aria-label="Mover para a esquerda" style="{{b.upStyle}}">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                        </button>
+                        <button type="button" onClick="{{b.down}}" aria-label="Mover para a direita" style="{{b.downStyle}}">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                        </button>
+                      </div>
+                      <button type="button" onClick="{{b.toggle}}" aria-pressed="{{b.on}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                        <span style="{{b.boxStyle}}">
+                          <sc-if value="{{b.on}}" hint-placeholder-val="{{true}}">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                          </sc-if>
+                        </span>
+                        <span style="font-size: 14px">{{b.label}}</span>
+                      </button>
+                      <button type="button" onClick="{{b.togglePill}}" aria-pressed="{{b.pill}}" style="{{b.pillBtnStyle}}">{{b.pillLabel}}</button>
+                    </div>
+                  </sc-for>
+                  <p style="margin: 0; font-size: 12px; color: #9AA1AD; line-height: 1.45">Itens marcados como "Na pílula" e vizinhos na ordem ficam juntos no mesmo selo. O Relative (e outros overlays com iRating) usam esta mesma configuração.</p>
+                </div>
+
+                <sc-for list="{{builderPills}}" as="g" hint-placeholder-count="2">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                    <span style="font-size: 14px">{{g.label}}</span>
+                    <div role="group" aria-label="{{g.label}}" style="display: flex; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                      <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                        <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+                <span style="font-size: 14px">Formato do iRating</span>
+                <div role="group" aria-label="Formato do iRating" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                  <sc-for list="{{irFmtOpts}}" as="o" hint-placeholder-count="3">
+                    <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+                <span style="font-size: 14px">Formato da licença</span>
+                <div role="group" aria-label="Formato da licença" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                  <sc-for list="{{licFmtOpts}}" as="o" hint-placeholder-count="3">
+                    <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <p style="margin: 0; font-size: 12px; color: #9AA1AD; line-height: 1.45">O ganho de iR é uma estimativa ao vivo, calculada pela posição atual na classe e pelo iRating dos carros dela.</p>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkCor.toggle}}" aria-expanded="{{bkCor.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkCor.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Corrida e box</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkCor.count}}</span>
+          </button>
+          <sc-if value="{{bkCor.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{bkCor.cols}}" as="c" hint-placeholder-count="3">
+                <div style="border: 1px solid #262B35; border-radius: 8px; background: #12151B">
+                  <div style="display: flex; align-items: center; gap: 4px; padding-right: 4px">
+                    <button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" title="{{c.desc}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                      <span style="{{c.boxStyle}}">
+                        <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                        </sc-if>
+                      </span>
+                      <span style="font-size: 14px">{{c.label}}</span><sc-if value="{{c.sup}}" hint-placeholder-val="{{false}}"><span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></sc-if>
+                      <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{c.sample}}</span>
+                    </button>
+                    <button type="button" onClick="{{c.toggleHelp}}" aria-expanded="{{c.helpOpen}}" aria-label="{{c.helpLabel}}" title="{{c.desc}}" style="{{c.helpBtnStyle}}">?</button>
+                  </div>
+                  <sc-if value="{{c.helpOpen}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 0; padding: 0 12px 10px 38px; font-size: 13px; line-height: 1.5; color: #B6BCC7">{{c.desc}}</p>
+                  </sc-if>
+                  <sc-if value="{{c.showFmt}}" hint-placeholder-val="{{false}}">
+                    <div role="group" aria-label="{{c.fmtLabel}}" style="display: flex; flex-wrap: wrap; gap: 4px; margin: 0 8px 8px 36px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                      <sc-for list="{{c.fmtOpts}}" as="o" hint-placeholder-count="3">
+                        <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkTem.toggle}}" aria-expanded="{{bkTem.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkTem.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Tempos e ritmo</span>
+            <span style="font-size: 12px; color: #9AA1AD">{{bkTem.count}}</span>
+          </button>
+          <sc-if value="{{bkTem.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{bkTem.cols}}" as="c" hint-placeholder-count="3">
+                <div style="border: 1px solid #262B35; border-radius: 8px; background: #12151B">
+                  <div style="display: flex; align-items: center; gap: 4px; padding-right: 4px">
+                    <button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" title="{{c.desc}}" style="flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px; border: 0; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                      <span style="{{c.boxStyle}}">
+                        <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                        </sc-if>
+                      </span>
+                      <span style="font-size: 14px">{{c.label}}</span><sc-if value="{{c.sup}}" hint-placeholder-val="{{false}}"><span style="flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: #241F14; color: #F5A524">Apoiador</span></sc-if>
+                      <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{c.sample}}</span>
+                    </button>
+                    <button type="button" onClick="{{c.toggleHelp}}" aria-expanded="{{c.helpOpen}}" aria-label="{{c.helpLabel}}" title="{{c.desc}}" style="{{c.helpBtnStyle}}">?</button>
+                  </div>
+                  <sc-if value="{{c.helpOpen}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 0; padding: 0 12px 10px 38px; font-size: 13px; line-height: 1.5; color: #B6BCC7">{{c.desc}}</p>
+                  </sc-if>
+                  <sc-if value="{{c.showFmt}}" hint-placeholder-val="{{false}}">
+                    <div role="group" aria-label="{{c.fmtLabel}}" style="display: flex; flex-wrap: wrap; gap: 4px; margin: 0 8px 8px 36px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                      <sc-for list="{{c.fmtOpts}}" as="o" hint-placeholder-count="3">
+                        <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkOrd.toggle}}" aria-expanded="{{bkOrd.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkOrd.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Ordem das colunas</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkOrd.count}}</span>
+          </button>
+          <sc-if value="{{bkOrd.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px 14px">
+              <p style="margin: 0 2px 2px; font-size: 13px; color: #9AA1AD; line-height: 1.45">Só aparecem as colunas que você ligou acima. Use as setas para mudar a ordem da esquerda para a direita; a prévia muda na hora.</p>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 8px; background: #0F1116; border: 1px solid #262B35">
+                <span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #262B35; color: #9AA1AD">Cl</span>
+                <sc-for list="{{ordChips}}" as="oc" hint-placeholder-count="8">
+                  <span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #241F14; color: #F5A524; white-space: nowrap">{{oc}}</span>
+                </sc-for>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: #12151B; border: 1px dashed #262B35; opacity: 0.7">
+                <span style="width: 28px; text-align: center; color: #6C7380">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                </span>
+                <span style="flex: 1 1 auto; font-size: 14px">Posição na classe (Cl)</span>
+                <span style="font-size: 12px; color: #9AA1AD">sempre a primeira</span>
+              </div>
+              <sc-for list="{{ordRows}}" as="orw" hint-placeholder-count="10">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 2px; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                  <div style="display: flex; flex-direction: column">
+                    <button type="button" onClick="{{orw.up}}" aria-label="{{orw.upLabel}}" style="{{orw.upStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                    </button>
+                    <button type="button" onClick="{{orw.down}}" aria-label="{{orw.downLabel}}" style="{{orw.downStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                    </button>
+                  </div>
+                  <span style="width: 22px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6C7380">{{orw.n}}</span>
+                  <span style="flex: 1 1 auto; font-size: 14px">{{orw.label}}</span>
+                  <span style="font-size: 12px; color: #6C7380; font-family: 'JetBrains Mono', monospace">{{orw.head}}</span>
+                </div>
+              </sc-for>
+              <button type="button" onClick="{{resetOrder}}" style="align-self: flex-start; margin-top: 4px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Restaurar ordem padrão</button>
+            </div>
+          </sc-if>
+        </section>
+        </sc-if>
+
+        <!-- ABA INFORMAÇÕES -->
+        <sc-if value="{{tabInfo}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Informações da sessão</h2>
+          <div style="display: flex; gap: 6px">
+            <button type="button" onClick="{{openAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Abrir tudo</button>
+            <button type="button" onClick="{{closeAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Fechar tudo</button>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #9AA1AD; line-height: 1.45">Cada item fica no topo, no rodapé ou oculto. Use Topo / Rodapé / Ocultar para mover entre os grupos e as setas para mudar a ordem dentro do grupo.</p>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkITop.toggle}}" aria-expanded="{{bkITop.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkITop.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Topo do overlay</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkITop.count}}</span>
+          </button>
+          <sc-if value="{{bkITop.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{bkITop.items}}" as="i" hint-placeholder-count="3">
+                <div style="{{i.rowStyle}}">
+                  <div style="display: flex; flex-direction: column; gap: 0">
+                    <button type="button" onClick="{{i.up}}" aria-label="Mover para cima" style="{{i.upStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                    </button>
+                    <button type="button" onClick="{{i.down}}" aria-label="Mover para baixo" style="{{i.downStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                    </button>
+                  </div>
+                  <span style="flex: 1 1 auto; font-size: 14px">{{i.label}}</span>
+                  <div role="group" aria-label="{{i.label}}" style="display: flex; gap: 2px; padding: 2px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 7px">
+                    <sc-for list="{{i.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{bkITop.empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: #6C7380">Nenhum item aqui.</p></sc-if>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkIBot.toggle}}" aria-expanded="{{bkIBot.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkIBot.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Rodapé do overlay</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkIBot.count}}</span>
+          </button>
+          <sc-if value="{{bkIBot.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{bkIBot.items}}" as="i" hint-placeholder-count="3">
+                <div style="{{i.rowStyle}}">
+                  <div style="display: flex; flex-direction: column; gap: 0">
+                    <button type="button" onClick="{{i.up}}" aria-label="Mover para cima" style="{{i.upStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                    </button>
+                    <button type="button" onClick="{{i.down}}" aria-label="Mover para baixo" style="{{i.downStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                    </button>
+                  </div>
+                  <span style="flex: 1 1 auto; font-size: 14px">{{i.label}}</span>
+                  <div role="group" aria-label="{{i.label}}" style="display: flex; gap: 2px; padding: 2px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 7px">
+                    <sc-for list="{{i.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{bkIBot.empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: #6C7380">Nenhum item aqui.</p></sc-if>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkIOff.toggle}}" aria-expanded="{{bkIOff.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkIOff.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Ocultos</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkIOff.count}}</span>
+          </button>
+          <sc-if value="{{bkIOff.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <sc-for list="{{bkIOff.items}}" as="i" hint-placeholder-count="3">
+                <div style="{{i.rowStyle}}">
+                  <div style="display: flex; flex-direction: column; gap: 0">
+                    <button type="button" onClick="{{i.up}}" aria-label="Mover para cima" style="{{i.upStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+                    </button>
+                    <button type="button" onClick="{{i.down}}" aria-label="Mover para baixo" style="{{i.downStyle}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                    </button>
+                  </div>
+                  <span style="flex: 1 1 auto; font-size: 14px">{{i.label}}</span>
+                  <div role="group" aria-label="{{i.label}}" style="display: flex; gap: 2px; padding: 2px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 7px">
+                    <sc-for list="{{i.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{bkIOff.empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: #6C7380">Nenhum item aqui.</p></sc-if>
+            </div>
+          </sc-if>
+        </section>
+        <p style="margin: 0; font-size: 12px; color: #9AA1AD; line-height: 1.45">Incidentes: o iRacing só expõe ao vivo as suas incidências (e as da sua equipe), não as dos outros pilotos.</p>
+        </sc-if>
+
+        <!-- ABA APARÊNCIA -->
+        <sc-if value="{{tabLook}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Aparência e comportamento</h2>
+          <div style="display: flex; gap: 6px">
+            <button type="button" onClick="{{openAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Abrir tudo</button>
+            <button type="button" onClick="{{closeAll}}" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 13px; cursor: pointer">Fechar tudo</button>
+          </div>
+        </div>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkVis.toggle}}" aria-expanded="{{bkVis.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkVis.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Visual</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkVis.count}}</span>
+          </button>
+          <sc-if value="{{bkVis.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+            <sc-if value="{{opNotice}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; margin: 4px 0; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                  <span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 14px">Opacidade do fundo: <strong>{{opGlobalTxt}}</strong> (geral)</span>
+                    <span style="font-size: 12px; color: #9AA1AD">Vem de Overlays › Aparência geral, igual para todos os overlays.</span>
+                  </span>
+                  <button type="button" onClick="{{opOverrideOn}}" style="min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Ajustar só neste overlay</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{opOverridden}}" hint-placeholder-val="{{false}}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 2px; font-size: 12px; color: #F5A524">
+                  <span style="flex: 1 1 auto">Este overlay usa opacidade própria (ignora a geral).</span>
+                  <button type="button" onClick="{{opOverrideOff}}" style="min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid #5A4520; background: transparent; color: #F5A524; font-size: 12px; font-weight: 600; cursor: pointer">Voltar a usar a geral</button>
+                </div>
+              </sc-if>
+              <sc-for list="{{pillGroups}}" as="g" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                <span style="font-size: 14px">{{g.label}}</span>
+                <div role="group" aria-label="{{g.label}}" style="display: flex; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                  <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                    <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+              <span style="font-size: 14px">Fonte</span>
+              <span style="font-size: 14px; color: #C9CED6; padding: 8px 12px; border-radius: 8px; background: #0F1116; border: 1px solid #2A2F3A">JetBrains Mono ▾</span>
+            </div>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkBeh.toggle}}" aria-expanded="{{bkBeh.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkBeh.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.02em">Comportamento</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkBeh.count}}</span>
+          </button>
+          <sc-if value="{{bkBeh.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 14px">
+              <div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #222731"><span>Taxa de atualização</span><span style="color: #C9CED6">10 Hz</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #222731"><span>Mostrar em</span><span style="color: #C9CED6">Quali, Corrida</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #222731"><span>Treino / quali ordenam por</span><span style="color: #C9CED6">Melhor volta</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #222731"><span>Cores de classe</span><span style="color: #C9CED6">Do iRacing</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0"><span>Atalho</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9CED6">Ctrl+Shift+1</span></div>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+        </sc-if>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 600px; min-width: 0; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px">
+        <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Prévia ao vivo</h2>
+        <span style="font-size: 13px; color: #9AA1AD">Dados de exemplo · 3 classes · 15 carros</span>
+      </div>
+
+      <div style="flex: 1 1 auto; overflow-x: auto; border-radius: 14px; background: #39414F; padding: 28px; min-height: 600px">
+        <div style="{{overlayStyle}}">
+
+          <sc-if value="{{hasTop}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em 1em; padding: 0.55em 0.8em; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Barlow', sans-serif; font-size: 0.95em">
+              <sc-for list="{{topItems}}" as="i" hint-placeholder-count="5">
+                <span style="color: #B6BCC7; white-space: nowrap">{{i.pre}} <strong style="{{i.valStyle}}">{{i.val}}</strong></span>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; align-items: center; gap: 0.5em; padding: 0.35em 0.8em; font-family: 'Barlow', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA1AD">
+            <span style="flex: 0 0 auto; width: 2.4em; text-align: center"><span style="font-size: 0.78em">Cl</span></span>
+            <sc-if value="{{f.status}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.status}}; {{statusCellStyle}}"></span></sc-if>
+            <sc-if value="{{f.overall}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 2.4em; text-align: center; order: {{ord.overall}}"><span style="font-size: 0.78em">Ger</span></span></sc-if>
+            <sc-if value="{{f.num}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 3.2em; text-align: center; order: {{ord.num}}"><span style="font-size: 0.78em">Nº</span></span></sc-if>
+            <sc-if value="{{f.flag}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.flag}}; {{flagHeadStyle}}"></span></sc-if>
+            <span style="order: {{ord.name}}; {{nameHeadStyle}}"><span style="font-size: 0.78em">Piloto</span></span>
+            <sc-if value="{{f.car}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.car}}; {{carHeadStyle}}"><span style="font-size: 0.78em">Carro</span></span></sc-if>
+            <sc-if value="{{f.ir}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.rating}}; {{irHeadStyle}}"><span style="font-size: 0.78em">iR</span></span></sc-if>
+            <sc-if value="{{f.irGain}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 3.6em; text-align: center; order: {{ord.rating}}"><span style="font-size: 0.78em">±iR</span></span></sc-if>
+            <sc-if value="{{f.lic}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.rating}}; {{licHeadStyle}}"><span style="font-size: 0.78em">Lic</span></span></sc-if>
+            <sc-if value="{{combo}}" hint-placeholder-val="{{false}}"><span style="order: {{ord.rating}}; {{comboHeadStyle}}"><span style="font-size: 0.78em">{{comboHeadTxt}}</span></span></sc-if>
+            <sc-if value="{{f.gain}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 2.8em; text-align: center; order: {{ord.gain}}"><span style="font-size: 0.78em">Pos</span></span></sc-if>
+            <sc-if value="{{f.pit}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 3em; text-align: center; order: {{ord.pit}}"><span style="font-size: 0.78em">Pit</span></span></sc-if>
+            <sc-if value="{{f.tire}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.tire}}; {{tireCellStyle}}"><span style="font-size: 0.78em">Pneu</span></span></sc-if>
+            <sc-if value="{{f.stint}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.stint}}; {{stintCellStyle}}"><span style="font-size: 0.78em">Stint</span></span></sc-if>
+            <sc-if value="{{f.last}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 5.4em; text-align: center; order: {{ord.last}}"><span style="font-size: 0.78em">Última</span></span></sc-if>
+            <sc-if value="{{f.best}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 5.4em; text-align: center; order: {{ord.best}}"><span style="font-size: 0.78em">Melhor</span></span></sc-if>
+            <sc-if value="{{f.gap}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 5em; text-align: center; order: {{ord.gap}}"><span style="font-size: 0.78em">Gap</span></span></sc-if>
+            <sc-if value="{{f.int}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 4.8em; text-align: center; order: {{ord.int}}"><span style="font-size: 0.78em">Int</span></span></sc-if>
+            <sc-if value="{{f.trend}}" hint-placeholder-val="{{true}}"><span style="order: {{ord.trend}}; {{trendCellStyle}}"><span style="font-size: 0.78em">Ritmo</span></span></sc-if>
+          </div>
+
+          <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+            <div>
+              <div style="{{g.headStyle}}">
+                <span style="{{g.chipStyle}}">{{g.name}}</span>
+                <span style="{{g.metaStyle}}">{{g.meta}}</span>
+              </div>
+              <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4">
+                <div>
+                  <sc-if value="{{r.isSep}}" hint-placeholder-val="{{false}}">
+                    <div style="padding: 0.1em 0.8em; color: #6C7380; font-size: 0.85em; text-align: center; letter-spacing: 0.3em">· · ·</div>
+                  </sc-if>
+                  <sc-if value="{{r.isRow}}" hint-placeholder-val="{{true}}">
+                    <div style="{{r.rowStyle}}">
+                      <span style="{{r.posStyle}}">{{r.cp}}</span>
+                      <sc-if value="{{r.f.status}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.status}}; {{statusCellStyle}}"><sc-if value="{{r.hasStatus}}" hint-placeholder-val="{{false}}"><span style="{{r.statusStyle}}" title="{{r.statusTitle}}"><span style="{{r.statusInner}}">{{r.statusTxt}}</span></span></sc-if></span></sc-if>
+                      <sc-if value="{{r.f.overall}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 2.4em; text-align: center; color: #9AA1AD; order: {{r.ord.overall}}">{{r.o}}</span></sc-if>
+                      <sc-if value="{{r.f.num}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.num}}; {{r.numStyle}}"><span style="font-size: 0.9em">{{r.num}}</span></span></sc-if>
+                      <sc-if value="{{r.f.flag}}" hint-placeholder-val="{{true}}">
+                        <span style="order: {{r.ord.flag}}; {{r.flagCellStyle}}">
+                          <sc-if value="{{r.flagIsImg}}" hint-placeholder-val="{{true}}">
+                            <span style="{{r.flagStyle}}"><span style="{{r.diamondStyle}}"></span><span style="{{r.globeStyle}}"></span></span>
+                          </sc-if>
+                          <sc-if value="{{r.flagIsCode}}" hint-placeholder-val="{{false}}">
+                            <span style="font-size: 0.78em; color: #B6BCC7">{{r.cc}}</span>
+                          </sc-if>
+                        </span>
+                      </sc-if>
+                      <span style="order: {{r.ord.name}}; {{r.nameStyle}}"><span style="{{r.nameTxtStyle}}">{{r.nameTxt}}</span></span>
+                      <sc-if value="{{r.f.car}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.car}}; {{carCellStyle}}"><sc-if value="{{r.carHasLogo}}" hint-placeholder-val="{{true}}"><span style="{{r.carLogoStyle}}" title="{{r.carBrand}}"><span style="font-size: 0.62em">{{r.carMono}}</span></span></sc-if><sc-if value="{{r.carHasTxt}}" hint-placeholder-val="{{false}}"><span style="{{r.carTxtStyle}}">{{r.carTxt}}</span></sc-if></span></sc-if>
+                      <sc-if value="{{r.f.ir}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.rating}}; {{r.irStyle}}">{{r.irTxt}}</span></sc-if>
+                      <sc-if value="{{r.f.irGain}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.rating}}; {{r.irdStyle}}"><span style="font-size: 0.92em">{{r.irdTxt}}</span></span></sc-if>
+                      <sc-if value="{{r.f.lic}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.rating}}; {{r.licCellStyle}}"><span style="{{r.licStyle}}">{{r.licTxt}}</span></span></sc-if>
+                      <sc-if value="{{r.combo}}" hint-placeholder-val="{{false}}">
+                        <span style="order: {{r.ord.rating}}; {{r.comboCellStyle}}">
+                          <sc-for list="{{r.segs}}" as="sg" hint-placeholder-count="2">
+                            <span style="{{sg.style}}">
+                              <sc-for list="{{sg.parts}}" as="pt" hint-placeholder-count="2">
+                                <span style="display: inline-flex; align-items: center; gap: 0.35em">
+                                  <sc-if value="{{pt.dot}}" hint-placeholder-val="{{false}}"><span style="opacity: 0.55">·</span></sc-if>
+                                  <span style="{{pt.style}}">{{pt.txt}}</span>
+                                </span>
+                              </sc-for>
+                            </span>
+                          </sc-for>
+                        </span>
+                      </sc-if>
+                      <sc-if value="{{r.f.gain}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.gain}}; {{r.gainStyle}}"><span style="font-size: 0.9em">{{r.gainTxt}}</span></span></sc-if>
+                      <sc-if value="{{r.f.pit}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 3em; display: flex; justify-content: center; order: {{r.ord.pit}}"><span style="{{r.pitStyle}}">{{r.pit}}</span></span></sc-if>
+                      <sc-if value="{{r.f.tire}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.tire}}; {{tireCellStyle}}"><sc-if value="{{tireShowIcon}}" hint-placeholder-val="{{true}}"><span style="{{r.tireIconStyle}}"><span style="font-size: 0.62em">{{r.tireLetter}}</span></span></sc-if><sc-if value="{{tireShowName}}" hint-placeholder-val="{{false}}"><span style="{{r.tireNameStyle}}">{{r.tireName}}</span></sc-if><sc-if value="{{tireShowAge}}" hint-placeholder-val="{{true}}"><span style="{{r.tireAgeStyle}}">{{r.tireAge}}</span></sc-if></span></sc-if>
+                      <sc-if value="{{r.f.stint}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.stint}}; {{stintCellStyle}}"><span style="{{r.stintStyle}}">{{r.stintTxt}}</span></span></sc-if>
+                      <sc-if value="{{r.f.last}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 5.4em; text-align: center; order: {{r.ord.last}}">{{r.last}}</span></sc-if>
+                      <sc-if value="{{r.f.best}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.best}}; {{r.bestStyle}}">{{r.best}}</span></sc-if>
+                      <sc-if value="{{r.f.gap}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 5em; text-align: center; order: {{r.ord.gap}}">{{r.gap}}</span></sc-if>
+                      <sc-if value="{{r.f.int}}" hint-placeholder-val="{{true}}"><span style="flex: 0 0 auto; width: 4.8em; text-align: center; color: #C9CED6; order: {{r.ord.int}}">{{r.int}}</span></sc-if>
+                      <sc-if value="{{r.f.trend}}" hint-placeholder-val="{{true}}"><span style="order: {{r.ord.trend}}; {{trendCellStyle}}"><span style="{{r.trendStyle}}">{{r.trendTxt}}</span></span></sc-if>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{r.isGhost}}" hint-placeholder-val="{{false}}">
+                    <div style="display: flex; flex-direction: column; gap: 0.2em; margin: 0.15em 0.8em; padding: 0.35em 0.6em; border: 1px dashed rgba(245,165,36,0.75); border-radius: 0.35em; background: rgba(245,165,36,0.08); color: #FFC35C; font-family: 'Barlow', sans-serif; white-space: nowrap">
+                      <div style="display: flex; align-items: center; gap: 0.6em">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v9a4 4 0 0 0 4 4h12"></path><path d="M16 13l4 4-4 4"></path></svg>
+                        <span style="font-weight: 700; font-size: 0.9em; letter-spacing: 0.04em">VOCÊ APÓS O PIT</span>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700">{{r.ghostPos}}</span>
+                        <span style="font-size: 0.88em; color: #D9C08F">{{r.ghostTxt}}</span>
+                      </div>
+                      <sc-if value="{{r.ghostDetail}}" hint-placeholder-val="{{true}}">
+                      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.6em; font-size: 0.82em; color: #D9C08F">
+                        <span style="font-size: 0.9em; font-weight: 700; padding: 0.05em 0.45em; border-radius: 999px; background: rgba(245,165,36,0.22); color: #FFC35C">dados do Combustível</span>
+                        <span>{{r.ghostBreak}}</span>
+                        <span style="color: #9AA1AD">·</span>
+                        <span>{{r.ghostAlt}}</span>
+                      </div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+
+          <sc-if value="{{hasBottom}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em 1em; padding: 0.5em 0.8em; margin-top: 0.3em; border-top: 1px solid rgba(255,255,255,0.08); font-family: 'Barlow', sans-serif; font-size: 0.88em">
+              <sc-for list="{{bottomItems}}" as="i" hint-placeholder-count="3">
+                <span style="color: #B6BCC7; white-space: nowrap">{{i.pre}} <strong style="{{i.valStyle}}">{{i.val}}</strong></span>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #9AA1AD">
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #C79BFF"></span>Melhor volta da classe</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F5A524"></span>Sua linha</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #3DD68C"></span>Ganho de iR estimado</span>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'cols',
+      opOverride: false,
+      supOpen: false,
+      colOrder: ['status', 'overall', 'num', 'flag', 'name', 'car', 'rating', 'gain', 'pit', 'tire', 'stint', 'last', 'best', 'gap', 'int', 'trend'],
+      openBlocks: { ord: true, pos: true, pil: false, rat: false, cor: false, tem: false, mode: true, lim: true, hl: false, itop: true, ibot: true, ioff: false, vis: true, beh: false },
+      help: null,
+      mode: 'all',
+      limits: { gtp: 1, lmp2: 1, gt3: 3 },
+      around: 1,
+      highlight: true,
+      fastBest: true,
+      carFmt: 'logo',
+      stintFmt: 'laps',
+      tireFmt: 'iconAge',
+      trendFmt: 'arrowVal',
+      pitProj: true, pitProjDetail: true,
+      cols: { flag: true, car: true, overall: false, num: true, ir: true, irGain: true, lic: true, gain: false, status: true, trend: true, pit: true, tire: true, stint: true, last: true, best: false, gap: true, int: true },
+      nameFmt: 'initial',
+      irGroup: 'combined',
+      irOrder: ['lic', 'ir', 'irGain'],
+      inPill: { lic: true, ir: true, irGain: true },
+      comboLayout: 'row',
+      pillColor: 'lic',
+      flagFmt: 'flag',
+      irFmt: 'short',
+      licFmt: 'full',
+      info: [
+        { k: 'track', pos: 'top' }, { k: 'stype', pos: 'top' }, { k: 'time', pos: 'top' },
+        { k: 'ttemp', pos: 'top' }, { k: 'atemp', pos: 'top' }, { k: 'sof', pos: 'top' },
+        { k: 'wet', pos: 'off' }, { k: 'tod', pos: 'off' }, { k: 'lap', pos: 'bottom' },
+        { k: 'laps', pos: 'off' }, { k: 'inc', pos: 'bottom' }, { k: 'myir', pos: 'bottom' }, { k: 'pitproj', pos: 'bottom' }
+      ],
+      theme: 'dark',
+      density: 'normal',
+      opacity: 85,
+      scale: 100
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const f = s.cols;
+    const classes = [
+      { id: 'gtp', name: 'GTP', color: '#E8C547', on: '#241C02', sof: '4.1k', drivers: [
+        { o: 1, num: '01', first: 'Rafael', last: 'Almeida', cc: 'BRA', ir: 4310, ird: 12, lic: 'A', sr: '4.12', gain: 1, pit: '1', lastLap: '1:14.812', best: '1:14.390', gap: 'Líder', int: '—' },
+        { o: 2, num: '6', first: 'Klaus', last: 'Brandt', cc: 'DEU', ir: 4020, ird: -8, lic: 'A', sr: '3.65', gain: -1, pit: '1', lastLap: '1:15.004', best: '1:14.288', gap: '+3.412', int: '+3.412', fast: true },
+        { o: 3, num: '10', first: 'Luca', last: 'Moretti', cc: 'ITA', ir: 3905, ird: -4, lic: 'A', sr: '2.98', gain: 0, pit: '1', lastLap: '1:15.230', best: '1:14.701', gap: '+9.880', int: '+6.468' }
+      ] },
+      { id: 'lmp2', name: 'LMP2', color: '#4DA3FF', on: '#04172B', sof: '3.2k', drivers: [
+        { o: 4, num: '22', first: 'Pedro', last: 'Costa', cc: 'PRT', ir: 3410, ird: 21, lic: 'A', sr: '3.10', gain: 0, pit: '1', lastLap: '1:18.441', best: '1:17.902', gap: 'Líder', int: '—', fast: true },
+        { o: 5, num: '31', first: 'Julien', last: 'Dupont', cc: 'FRA', ir: 3002, ird: 5, lic: 'B', sr: '3.77', gain: 2, pit: 'PIT', lastLap: '1:31.090', best: '1:18.005', gap: '+2.104', int: '+2.104', inPit: true }
+      ] },
+      { id: 'gt3', name: 'GT3', color: '#FF5C8A', on: '#2B0612', sof: '2.6k', mine: true, drivers: [
+        { o: 6, num: '88', first: 'Masato', last: 'Tanaka', cc: 'JPN', ir: 3120, ird: 44, lic: 'A', sr: '3.30', gain: 3, pit: '1', lastLap: '1:27.612', best: '1:27.140', gap: 'Líder', int: '—', fast: true },
+        { o: 7, num: '44', first: 'Stefan', last: 'Novak', cc: 'AUT', ir: 2910, ird: 18, lic: 'A', sr: '2.51', gain: 0, pit: '1', lastLap: '1:27.880', best: '1:27.355', gap: '+1.902', int: '+1.902' },
+        { o: 8, num: '7', first: 'André', last: 'Ribeiro', cc: 'BRA', ir: 2805, ird: 9, lic: 'B', sr: '4.02', gain: -2, pit: '1', lastLap: '1:27.701', best: '1:27.410', gap: '+5.330', int: '+3.428' },
+        { o: 9, num: '19', first: 'David', last: 'Okafor', cc: 'NGA', ir: 2630, ird: 3, lic: 'A', sr: '3.08', gain: 1, pit: '1', lastLap: '1:28.010', best: '1:27.598', gap: '+8.019', int: '+2.689' },
+        { o: 10, num: '3', first: 'Tim', last: 'van Dijk', cc: 'NLD', ir: 2511, ird: -2, lic: 'B', sr: '3.40', gain: 0, pit: '1', lastLap: '1:27.954', best: '1:27.612', gap: '+11.204', int: '+3.185' },
+        { o: 11, num: '27', first: 'Lucas', last: 'Pereira', cc: 'BRA', ir: 2412, ird: 27, lic: 'B', sr: '3.21', gain: 2, pit: '1', lastLap: '1:27.803', best: '1:27.590', gap: '+12.460', int: '+1.256', me: true },
+        { o: 12, num: '55', first: 'Emilio', last: 'Rossi', cc: 'ITA', ir: 2380, ird: -6, lic: 'B', sr: '2.87', gain: -1, pit: '1', lastLap: '1:28.230', best: '1:27.801', gap: '+13.381', int: '+0.921' },
+        { o: 13, num: '12', first: 'Henryk', last: 'Kowalski', cc: 'POL', ir: 2205, ird: -19, lic: 'C', sr: '3.95', gain: -3, pit: 'PIT', lastLap: '1:44.120', best: '1:27.988', gap: '+19.770', int: '+6.389', inPit: true },
+        { o: 14, num: '91', first: 'Felix', last: 'Weber', cc: 'DEU', ir: 2110, ird: -11, lic: 'B', sr: '2.40', gain: 0, pit: '1', lastLap: '1:28.405', best: '1:28.002', gap: '+55.115', int: '+35.345' },
+        { o: 15, num: '68', first: 'Carlos', last: 'Duarte', cc: 'ARG', ir: 1930, ird: 2, lic: 'C', sr: '3.02', gain: 1, pit: '1', lastLap: '1:28.660', best: '1:28.190', gap: '+1L', int: '+1L' }
+      ] }
+    ];
+
+    const pillStyle = (sel, small) => 'min-height: ' + (small ? '34px' : '36px') + '; min-width: 44px; padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ' + (sel ? 'background: #F5A524; color: #1A1204' : 'background: transparent; color: #B6BCC7');
+
+    /* abas */
+    const tabDefs = [{ v: 'classes', label: 'Classes' }, { v: 'cols', label: 'Colunas' }, { v: 'info', label: 'Informações' }, { v: 'look', label: 'Aparência' }];
+    const tabs = tabDefs.map((t) => {
+      const sel = s.tab === t.v;
+      return { label: t.label, sel: sel, pick: () => this.setState({ tab: t.v }), style: 'min-height: 44px; padding: 8px 14px; border: 0; background: transparent; cursor: pointer; font-weight: 600; font-size: 14px; white-space: nowrap; ' + (sel ? 'color: #F5A524; box-shadow: inset 0 -2px 0 #F5A524' : 'color: #9AA1AD') };
+    });
+
+    /* formatos */
+    const licColorBg = { A: '#2B6BE0', B: '#2BB34A', C: '#E8C547' };
+    const licColorFg = { A: '#FFFFFF', B: '#06210E', C: '#241C02' };
+    const licColorTx = { A: '#7FAEFF', B: '#5AD67A', C: '#E8C547' };
+    const fmtName = (d) => {
+      const lastWord = d.last.split(' ').pop();
+      if (s.nameFmt === 'full') return d.first + ' ' + d.last;
+      if (s.nameFmt === 'last') return d.last;
+      if (s.nameFmt === 'abbr') return lastWord.slice(0, 3).toUpperCase();
+      return d.first[0] + '. ' + d.last;
+    };
+    const nameW = { full: '10.5em', initial: '8.8em', last: '7em', abbr: '3.6em' }[s.nameFmt];
+    const irW = s.irFmt === 'short' ? '3.6em' : '3.8em';
+    const licW = s.licFmt === 'full' ? '4.4em' : (s.licFmt === 'letter' ? '2.2em' : '3.2em');
+    const flagW = s.flagFmt === 'flag' ? '1.9em' : '2.6em';
+    const flagBg = {
+      ITA: 'linear-gradient(90deg,#009246 33.3%,#FFFFFF 33.3% 66.6%,#CE2B37 66.6%)',
+      DEU: 'linear-gradient(180deg,#000000 33.3%,#DD0000 33.3% 66.6%,#FFCE00 66.6%)',
+      FRA: 'linear-gradient(90deg,#0055A4 33.3%,#FFFFFF 33.3% 66.6%,#EF4135 66.6%)',
+      NLD: 'linear-gradient(180deg,#AE1C28 33.3%,#FFFFFF 33.3% 66.6%,#21468B 66.6%)',
+      POL: 'linear-gradient(180deg,#FFFFFF 50%,#DC143C 50%)',
+      ARG: 'linear-gradient(180deg,#74ACDF 33.3%,#FFFFFF 33.3% 66.6%,#74ACDF 66.6%)',
+      NGA: 'linear-gradient(90deg,#008751 33.3%,#FFFFFF 33.3% 66.6%,#008751 66.6%)',
+      AUT: 'linear-gradient(180deg,#ED2939 33.3%,#FFFFFF 33.3% 66.6%,#ED2939 66.6%)',
+      PRT: 'linear-gradient(90deg,#006600 40%,#FF0000 40%)',
+      JPN: 'radial-gradient(circle at 50% 50%,#BC002D 0 27%,#FFFFFF 28%)',
+      BRA: '#009C3B'
+    };
+
+    /* carro */
+    const carByNum = {
+      '01': ['Porsche', '963'], '6': ['BMW', 'M Hybrid V8'], '10': ['Cadillac', 'V-Series.R'],
+      '22': ['Dallara', 'P217'], '31': ['Dallara', 'P217'],
+      '88': ['Porsche', '911 GT3 R'], '44': ['Ferrari', '296 GT3'], '7': ['Mercedes-AMG', 'AMG GT3'],
+      '19': ['BMW', 'M4 GT3'], '3': ['McLaren', '720S GT3'], '27': ['Ferrari', '296 GT3'],
+      '55': ['Lamborghini', 'Huracán GT3'], '12': ['Audi', 'R8 LMS'], '91': ['Ford', 'Mustang GT3'],
+      '68': ['Aston Martin', 'Vantage GT3']
+    };
+    const fmtCar = (d) => {
+      const c = carByNum[d.num] || ['—', '—'];
+      if (s.carFmt === 'brand') return c[0];
+      if (s.carFmt === 'abbr') return c[0].replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
+      if (s.carFmt === 'full') return c[0] + ' ' + c[1];
+      return c[1];
+    };
+    const carHasLogo = s.carFmt === 'logo' || s.carFmt === 'logoModel';
+    const carHasTxt = s.carFmt !== 'logo';
+    const carW = { logo: '3.8em', logoModel: '10.2em', model: '8.4em', brand: '7.4em', abbr: '3.4em', full: '12.4em' }[s.carFmt];
+    const carCellStyle = 'flex: 0 0 auto; width: ' + carW + '; display: flex; align-items: center; justify-content: center; gap: 0.4em; overflow: hidden; white-space: nowrap';
+
+    /* stint: voltas / tempo desde a última parada */
+    const stintLapsByNum = { '01': 18, '6': 18, '10': 17, '22': 21, '31': 0, '88': 12, '44': 12, '7': 25, '19': 11, '3': 26, '27': 12, '55': 13, '12': 0, '91': 10, '68': 27 };
+    const lapSecByClass = { gtp: 75, lmp2: 78, gt3: 88 };
+    const fmtMin = (sec) => Math.floor(sec / 60) + ':' + String(Math.round(sec % 60)).padStart(2, '0');
+    const stintW = { laps: '3.4em', time: '4.2em', both: '7.6em' }[s.stintFmt];
+    const stintCellStyle = 'flex: 0 0 auto; width: ' + stintW + '; text-align: center; white-space: nowrap';
+    const stintFor = (d, classId) => {
+      const laps = stintLapsByNum[d.num] || 0;
+      const sec = laps * (lapSecByClass[classId] || 85);
+      if (d.inPit) return { txt: s.stintFmt === 'time' ? '0:00' : (s.stintFmt === 'both' ? '0v · 0:00' : '0v'), style: 'color: #6C7380' };
+      const txt = s.stintFmt === 'laps' ? laps + 'v' : (s.stintFmt === 'time' ? fmtMin(sec) : laps + 'v · ' + fmtMin(sec));
+      return { txt: txt, style: laps >= 24 ? 'color: #F5A524; font-weight: 700' : 'color: #C9CED6' };
+    };
+
+    /* pneus: composto (exposto pelo SDK) + idade estimada */
+    const tireByNum = { '68': 'W' };
+    const tireAgeByNum = { '7': 49, '3': 52 };
+    const tireShowIcon = s.tireFmt === 'icon' || s.tireFmt === 'iconAge';
+    const tireShowName = s.tireFmt === 'textAge';
+    const tireShowAge = s.tireFmt !== 'icon';
+    const tireW = { icon: '2.6em', iconAge: '4.6em', textAge: '6.6em', age: '3em' }[s.tireFmt];
+    const tireCellStyle = 'flex: 0 0 auto; width: ' + tireW + '; display: flex; align-items: center; justify-content: center; gap: 0.35em; white-space: nowrap';
+    const tireFor = (d) => {
+      const comp = tireByNum[d.num] || 'D';
+      const age = d.inPit ? 0 : (tireAgeByNum[d.num] != null ? tireAgeByNum[d.num] : (stintLapsByNum[d.num] || 0));
+      const ring = comp === 'W' ? '#4DA3FF' : '#E8EAEE';
+      return {
+        tireLetter: comp === 'W' ? 'C' : 'S',
+        tireName: comp === 'W' ? 'Chuva' : 'Seco',
+        tireAge: age + 'v',
+        tireIconStyle: 'flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 1.35em; height: 1.35em; border-radius: 50%; box-sizing: border-box; border: 0.18em solid ' + ring + '; color: ' + ring + '; font-weight: 700; background: #15181E',
+        tireNameStyle: 'font-family: \'Barlow\', sans-serif; font-weight: 600; color: ' + (comp === 'W' ? '#7FBDFF' : '#E8EAEE'),
+        tireAgeStyle: 'font-size: 0.9em; ' + (age >= 30 ? 'color: #F5A524; font-weight: 700' : 'color: #9AA1AD')
+      };
+    };
+
+    /* status do carro (bandeiras individuais, fora da pista, reboque, offline) */
+    const statusByNum = { '91': 'off', '68': 'meat', '19': 'black', '3': 'blue' };
+    const statusCellStyle = 'flex: 0 0 auto; width: 2.4em; display: flex; align-items: center; justify-content: center';
+    const statusDefs = {
+      off: { title: 'Fora da pista', txt: 'OFF', style: 'display: inline-flex; align-items: center; justify-content: center; height: 1.3em; padding: 0 0.3em; border-radius: 0.2em; background: #F5A524; color: #1A1204; font-weight: 700', inner: 'font-size: 0.62em' },
+      tow: { title: 'Sendo rebocado ao box', txt: 'REB', style: 'display: inline-flex; align-items: center; justify-content: center; height: 1.3em; padding: 0 0.3em; border-radius: 0.2em; background: #5A6170; color: #FFFFFF; font-weight: 700', inner: 'font-size: 0.62em' },
+      offline: { title: 'Desconectado', txt: 'DC', style: 'display: inline-flex; align-items: center; justify-content: center; height: 1.3em; padding: 0 0.3em; border-radius: 0.2em; background: #2C323D; color: #9AA1AD; font-weight: 700', inner: 'font-size: 0.62em' },
+      meat: { title: 'Reparo obrigatório (meatball)', txt: '', style: 'display: inline-flex; align-items: center; justify-content: center; width: 1.05em; height: 1.05em; border-radius: 50%; background: #FF8A1F', inner: 'display: block; width: 0.42em; height: 0.42em; border-radius: 50%; background: #000000' },
+      black: { title: 'Bandeira preta (punição)', txt: '', style: 'display: inline-block; width: 1.1em; height: 0.8em; border-radius: 0.1em; background: #000000; box-shadow: 0 0 0 1px #9AA1AD', inner: 'display: none' },
+      blue: { title: 'Bandeira azul (carro mais rápido chegando)', txt: '', style: 'display: inline-block; width: 1.1em; height: 0.8em; border-radius: 0.1em; background: #2B6BE0; box-shadow: 0 0 0 1px #7FAEFF', inner: 'display: none' }
+    };
+    const statusFor = (d) => {
+      const k = d.inPit ? null : statusByNum[d.num];
+      const sd = k ? statusDefs[k] : null;
+      return { hasStatus: !!sd, statusTitle: sd ? sd.title : '', statusTxt: sd ? sd.txt : '', statusStyle: sd ? sd.style : '', statusInner: sd ? sd.inner : '' };
+    };
+
+    /* tendência de ritmo vs carro da frente (s/volta, negativo = ganhando) */
+    const trendByNum = { '6': -0.21, '10': 0.15, '44': -0.08, '7': 0.31, '19': -0.12, '3': 0.05, '27': -0.27, '55': -0.35, '91': 0.10, '68': 0.45 };
+    const trendCellStyle = 'flex: 0 0 auto; width: ' + (s.trendFmt === 'arrow' ? '2.6em' : '4.6em') + '; text-align: center; white-space: nowrap';
+    const trendFor = (d) => {
+      const v = trendByNum[d.num];
+      if (v == null || d.inPit || d.int === '—') return { trendTxt: '—', trendStyle: 'color: #6C7380' };
+      if (Math.abs(v) < 0.06) return { trendTxt: s.trendFmt === 'arrow' ? '=' : '= ' + Math.abs(v).toFixed(2), trendStyle: 'color: #9AA1AD' };
+      const gaining = v < 0;
+      return { trendTxt: (gaining ? '▲' : '▼') + (s.trendFmt === 'arrow' ? '' : ' ' + Math.abs(v).toFixed(2)), trendStyle: 'font-weight: 700; color: ' + (gaining ? '#3DD68C' : '#FF7A7A') };
+    };
+
+    /* projeção após o pit */
+    /* perda no pit, cruzada com o overlay Combustível e o menu de pit */
+    const pitLane = 18;            /* medido nas suas paradas nesta pista */
+    const fuelToAdd = 82.3;        /* "quanto abastecer" do overlay Combustível */
+    const fuelRate = 4.0;          /* vazão de abastecimento do carro, L/s */
+    const tireTime = 8;            /* troca de 4 pneus marcada no menu de pit */
+    const fuelTime = fuelToAdd / fuelRate;
+    const pitLoss = pitLane + fuelTime + tireTime;
+    const pitLossNoTires = pitLane + fuelTime;
+    const fmtN = (v) => v.toFixed(1).replace('.', ',');
+    const gapNum = (g) => g === 'Líder' ? 0 : (/L$/.test(g) ? 9999 : parseFloat(g));
+
+    /* iR + ±iR + Lic: separados ou numa coluna só */
+    const sepMode = s.irGroup === 'separate';
+    const fCols = sepMode ? f : Object.assign({}, f, { ir: false, irGain: false, lic: false });
+    const combo = !sepMode && (f.ir || f.irGain || f.lic);
+    const stack = s.comboLayout === 'stack';
+    const itemLabel = { ir: 'iR', irGain: '±iR', lic: 'Lic' };
+    const enabledOrder = s.irOrder.filter((k) => f[k]);
+    const comboHeadParts = enabledOrder.map((k) => itemLabel[k]);
+    const fmtLic = (d) => s.licFmt === 'full' ? d.lic + ' ' + d.sr : (s.licFmt === 'letter' ? d.lic : d.sr);
+    const fmtIr = (d) => s.irFmt === 'short' ? (d.ir / 1000).toFixed(1) + 'k' : String(d.ir);
+    const fmtIrd = (d) => (d.ird > 0 ? '+' : '') + d.ird;
+    const irdColor = (d) => d.ird > 0 ? '#3DD68C' : (d.ird < 0 ? '#FF7A7A' : '#9AA1AD');
+    /* monta os segmentos (selos e itens soltos) na ordem escolhida */
+    const buildSegs = (d) => {
+      const segs = [];
+      let cur = null;
+      enabledOrder.forEach((k) => {
+        const inPill = !!s.inPill[k];
+        const txt = k === 'ir' ? fmtIr(d) : (k === 'lic' ? fmtLic(d) : fmtIrd(d));
+        if (inPill) {
+          let st;
+          if (k === 'irGain') st = 'display: inline-block; min-width: 3ch; text-align: center; font-weight: 700; padding: 0 0.3em; border-radius: 0.2em; background: rgba(8,10,14,0.55); color: ' + irdColor(d);
+          else st = 'font-weight: 700';
+          if (!cur) {
+            const bg = s.pillColor === 'lic' ? licColorBg[d.lic] : '#2C323D';
+            const fg = s.pillColor === 'lic' ? licColorFg[d.lic] : '#E8EAEE';
+            cur = { parts: [], style: 'display: inline-flex; align-items: center; gap: 0.35em; height: 1.5em; padding: 0 0.45em; border-radius: 0.3em; white-space: nowrap; font-size: ' + (stack ? '0.78em' : '0.85em') + '; background: ' + bg + '; color: ' + fg };
+            segs.push(cur);
+          }
+          cur.parts.push({ txt: txt, style: st, dot: cur.parts.length > 0 });
+        } else {
+          cur = null;
+          let st;
+          if (k === 'ir') st = 'color: #C9CED6';
+          else if (k === 'irGain') st = 'display: inline-block; min-width: 3ch; text-align: center; font-weight: 700; color: ' + irdColor(d);
+          else st = s.licFmt === 'sr' ? 'font-weight: 700; color: ' + licColorTx[d.lic] : 'font-size: 0.85em; font-weight: 700; padding: 0.1em 0.4em; border-radius: 0.25em; background: ' + licColorBg[d.lic] + '; color: ' + licColorFg[d.lic];
+          segs.push({ parts: [{ txt: txt, style: st, dot: false }], style: 'display: inline-flex; align-items: center; white-space: nowrap; font-size: ' + (stack ? '0.82em' : '1em') });
+        }
+      });
+      return segs;
+    };
+    /* largura da coluna estimada pelo conteúdo mais longo */
+    const lenOf = { ir: 4, irGain: 3, lic: s.licFmt === 'full' ? 6 : (s.licFmt === 'letter' ? 1 : 4) };
+    const segWidths = [];
+    let pillAcc = null;
+    enabledOrder.forEach((k) => {
+      if (s.inPill[k]) {
+        if (!pillAcc) { pillAcc = { w: 0.9, n: 0 }; segWidths.push(pillAcc); }
+        pillAcc.w += lenOf[k] * 0.62 * 0.85 + (pillAcc.n > 0 ? 1.0 : 0) + (k === 'irGain' ? 0.5 : 0);
+        pillAcc.n += 1;
+      } else {
+        pillAcc = null;
+        segWidths.push({ w: lenOf[k] * 0.62 + (k === 'lic' && s.licFmt !== 'sr' ? 0.8 : 0) });
+      }
+    });
+    const totalW = stack ? Math.max(0, ...segWidths.map((x) => x.w)) * 0.95 : segWidths.reduce((a, x) => a + x.w, 0) + Math.max(0, segWidths.length - 1) * 0.45;
+    const comboW = (Math.max(totalW, comboHeadParts.join(' · ').length * 0.5) + 0.4).toFixed(2) + 'em';
+    const comboCellBase = 'flex: 0 0 auto; display: flex; ' + (stack ? 'flex-direction: column; align-items: center; gap: 0.1em; line-height: 1.05' : 'align-items: center; gap: 0.45em') + '; justify-content: center';
+
+    /* ordem das colunas */
+    const ORD_DEFAULT = ['status', 'overall', 'num', 'flag', 'name', 'car', 'rating', 'gain', 'pit', 'tire', 'stint', 'last', 'best', 'gap', 'int', 'trend'];
+    const order = (s.colOrder || ORD_DEFAULT);
+    const ord = {};
+    order.forEach((k, i) => { ord[k] = String(i + 1); });
+
+    /* grupos e linhas */
+    const dense = s.density === 'compact';
+    const broadcast = s.theme === 'broadcast';
+    const visible = s.mode === 'mine' ? classes.filter((c) => c.mine) : classes;
+    const groups = [];
+    visible.forEach((c) => {
+      const all = c.drivers.map((d, i) => Object.assign({}, d, { cp: i + 1 }));
+      const lim = Math.min(s.limits[c.id], all.length);
+      const meIdx = all.findIndex((d) => d.me);
+      const keep = all.filter((d, i) => i < lim || (c.mine && meIdx >= 0 && Math.abs(i - meIdx) <= s.around));
+      if (keep.length === 0) return;
+      const rows = [];
+      let lastI = -1;
+      keep.forEach((d) => {
+        const i = d.cp - 1;
+        if (lastI >= 0 && i - lastI > 1) rows.push({ isSep: true, isRow: false });
+        rows.push(d); lastI = i;
+      });
+      const hidden = all.length - keep.length;
+      if (c.mine && s.pitProj && meIdx >= 0) {
+        const meD = all[meIdx];
+        const proj = gapNum(meD.gap) + pitLoss;
+        const projNT = gapNum(meD.gap) + pitLossNoTires;
+        const others = all.filter((d) => !d.me);
+        const ahead = others.filter((d) => gapNum(d.gap) < proj);
+        const behind = others.filter((d) => gapNum(d.gap) >= proj);
+        const newPos = ahead.length + 1;
+        const delta = newPos - meD.cp;
+        const parts = [];
+        if (ahead.length) parts.push(fmtN(proj - gapNum(ahead[ahead.length - 1].gap)) + 's atrás do #' + ahead[ahead.length - 1].num);
+        if (behind.length && gapNum(behind[0].gap) < 9999) parts.push(fmtN(gapNum(behind[0].gap) - proj) + 's à frente do #' + behind[0].num);
+        const dTxt = (n) => 'P' + n + ' (' + (n - meD.cp > 0 ? '−' + (n - meD.cp) : (n - meD.cp < 0 ? '+' + (meD.cp - n) : '=')) + ')';
+        const posNT = others.filter((d) => gapNum(d.gap) < projNT).length + 1;
+        const ghost = { isGhost: true, isSep: false, isRow: false, ghostPos: dTxt(newPos), ghostTxt: parts.join(' · '),
+          ghostBreak: 'pit lane ' + pitLane + 's + ' + fmtN(fuelToAdd) + ' L (~' + Math.round(fuelTime) + 's) + 4 pneus (~' + tireTime + 's) = ~' + Math.round(pitLoss) + 's',
+          ghostDetail: !!s.pitProjDetail,
+          ghostAlt: 'sem trocar pneus: ' + dTxt(posNT) + ' · ~' + Math.round(pitLossNoTires) + 's' };
+        let at = rows.findIndex((r) => !r.isSep && !r.me && gapNum(r.gap) >= proj);
+        if (at < 0) at = rows.length;
+        else if (at > 0 && rows[at - 1].isSep) at = at - 1;
+        rows.splice(at, 0, ghost);
+      }
+      const out = rows.map((d) => {
+        if (d.isSep || d.isGhost) return d;
+        const me = d.me && s.highlight;
+        const flagIsImg = s.flagFmt === 'flag';
+        const licTxt = s.licFmt === 'full' ? d.lic + ' ' + d.sr : (s.licFmt === 'letter' ? d.lic : d.sr);
+        return Object.assign({}, d, {
+          isSep: false, isRow: true, f: fCols, ord: ord,
+          ...tireFor(d),
+          ...statusFor(d),
+          ...trendFor(d),
+          isGhost: false,
+          stintTxt: stintFor(d, c.id).txt,
+          stintStyle: stintFor(d, c.id).style,
+          carTxt: s.carFmt === 'logoModel' ? (carByNum[d.num] || ['', '—'])[1] : fmtCar(d),
+          carHasLogo: carHasLogo, carHasTxt: carHasTxt,
+          carBrand: (carByNum[d.num] || ['—'])[0],
+          carMono: (carByNum[d.num] || ['—'])[0].replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase(),
+          carLogoStyle: 'flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 1.55em; height: 1.55em; border-radius: 0.3em; background: #2C323D; border: 1px dashed rgba(255,255,255,0.4); color: #C9CED6; font-weight: 700',
+          carTxtStyle: s.carFmt === 'abbr' ? 'font-size: 0.8em; font-weight: 700; padding: 0.1em 0.4em; border-radius: 0.25em; background: #2C323D; color: #E8EAEE' : 'font-family: \'Barlow\', sans-serif; font-size: 0.95em; color: #C9CED6',
+          combo: combo,
+          segs: combo ? buildSegs(d) : [],
+          comboCellStyle: comboCellBase + '; width: ' + comboW,
+          nameTxt: fmtName(d),
+          irTxt: s.irFmt === 'short' ? (d.ir / 1000).toFixed(1) + 'k' : String(d.ir),
+          irdTxt: (d.ird > 0 ? '+' : '') + d.ird,
+          licTxt: licTxt,
+          flagIsImg: flagIsImg,
+          flagIsCode: !flagIsImg,
+          last: d.lastLap,
+          gainTxt: d.gain > 0 ? '▲' + d.gain : (d.gain < 0 ? '▼' + Math.abs(d.gain) : '—'),
+          rowStyle: 'display: flex; align-items: center; gap: 0.5em; padding: 0 0.8em; height: ' + (dense ? '1.85em' : '2.3em') + '; ' + (me ? 'background: rgba(245,165,36,0.20); box-shadow: inset 0 0 0 1px rgba(245,165,36,0.55)' : ''),
+          posStyle: 'flex: 0 0 auto; width: 2.4em; text-align: center; font-weight: 700; ' + (me ? 'color: #FFC35C' : 'color: #E8EAEE'),
+          numStyle: 'flex: 0 0 auto; width: 3.2em; display: flex; justify-content: center; align-items: center; height: 1.45em; border-radius: 0.25em; font-weight: 700; background: ' + c.color + '; color: ' + c.on,
+          flagCellStyle: 'flex: 0 0 auto; width: ' + flagW + '; display: flex; justify-content: center; align-items: center',
+          flagStyle: 'position: relative; display: inline-block; width: 1.5em; height: 1em; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); background: ' + (flagBg[d.cc] || '#555'),
+          diamondStyle: d.cc === 'BRA' ? 'position: absolute; inset: 0; background: #FFDF00; clip-path: polygon(50% 12%, 90% 50%, 50% 88%, 10% 50%)' : 'display: none',
+          globeStyle: d.cc === 'BRA' ? 'position: absolute; left: 34%; top: 28%; width: 32%; height: 44%; border-radius: 50%; background: #002776' : 'display: none',
+          nameStyle: 'flex: 0 0 auto; width: ' + nameW + '; overflow: hidden; white-space: nowrap; text-overflow: ellipsis',
+          nameTxtStyle: 'font-family: \'Barlow\', sans-serif; font-weight: 600; font-size: 1.05em; ' + (me ? 'color: #FFC35C' : 'color: #E8EAEE'),
+          irStyle: 'flex: 0 0 auto; width: ' + irW + '; text-align: center; color: #C9CED6',
+          irdStyle: 'flex: 0 0 auto; width: 3.6em; text-align: center; font-weight: 700; color: ' + (d.ird > 0 ? '#3DD68C' : (d.ird < 0 ? '#FF7A7A' : '#9AA1AD')),
+          licCellStyle: 'flex: 0 0 auto; width: ' + licW + '; display: flex; justify-content: center',
+          licStyle: s.licFmt === 'sr' ? 'font-size: 0.9em; font-weight: 700; color: ' + licColorTx[d.lic] : 'font-size: 0.8em; font-weight: 700; padding: 0.1em 0.4em; border-radius: 0.25em; background: ' + licColorBg[d.lic] + '; color: ' + licColorFg[d.lic],
+          gainStyle: 'flex: 0 0 auto; width: 2.8em; text-align: center; color: ' + (d.gain > 0 ? '#3DD68C' : (d.gain < 0 ? '#FF7A7A' : '#6C7380')),
+          pitStyle: d.inPit ? 'font-size: 0.8em; font-weight: 700; padding: 0.1em 0.4em; border-radius: 0.25em; background: #F5A524; color: #1A1204' : 'font-size: 0.9em; color: #9AA1AD',
+          bestStyle: 'flex: 0 0 auto; width: 5.4em; text-align: center; ' + (d.fast && s.fastBest ? 'color: #C79BFF; font-weight: 700' : '')
+        });
+      });
+      const metaParts = [c.drivers.length + ' carros', 'SOF ' + c.sof];
+      if (hidden > 0) metaParts.push(hidden + (hidden === 1 ? ' oculto' : ' ocultos'));
+      groups.push({
+        name: c.name,
+        meta: metaParts.join(' · '),
+        rows: out,
+        headStyle: 'display: flex; align-items: center; gap: 0.7em; margin-top: 0.35em; padding: 0.3em 0.8em; ' + (broadcast ? 'background: ' + c.color : 'border-top: 1px solid rgba(255,255,255,0.08)'),
+        chipStyle: 'font-family: \'Barlow Condensed\', sans-serif; font-weight: 700; font-size: 1em; letter-spacing: 0.06em; padding: 0.05em 0.5em; border-radius: 0.25em; ' + (broadcast ? 'color: ' + c.on : 'background: ' + c.color + '; color: ' + c.on),
+        metaStyle: 'font-family: \'Barlow\', sans-serif; font-size: 0.82em; ' + (broadcast ? 'color: ' + c.on : 'color: #9AA1AD')
+      });
+    });
+
+    /* aba classes */
+    const modeDefs = [
+      { v: 'all', label: 'Todas as classes', desc: 'Cada classe com a quantidade definida abaixo' },
+      { v: 'mine', label: 'Só minha classe', desc: 'Esconde as outras classes por completo' }
+    ];
+    const modes = modeDefs.map((m) => {
+      const sel = s.mode === m.v;
+      return Object.assign({}, m, {
+        sel: sel,
+        pick: () => this.setState({ mode: m.v }),
+        style: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; border-radius: 10px; cursor: pointer; color: #E8EAEE; ' + (sel ? 'background: #241F14; border: 1px solid #8A6420' : 'background: #161920; border: 1px solid #2A2F3A'),
+        radioStyle: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid ' + (sel ? '#F5A524' : '#5A6170'),
+        dotStyle: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (sel ? '#F5A524' : 'transparent')
+      });
+    });
+    const setLimit = (id, v) => this.setState({ limits: Object.assign({}, this.state.limits, { [id]: v }) });
+    const classLimits = classes.map((c) => {
+      const n = c.drivers.length;
+      const cur = Math.min(s.limits[c.id], n);
+      const dim = s.mode === 'mine' && !c.mine;
+      return {
+        name: c.name,
+        mine: !!c.mine,
+        sub: c.mine ? 'sua classe · ' + n + ' carros' : (dim ? 'oculta neste modo' : n + ' carros'),
+        valTxt: cur === 0 ? (c.mine ? 'Só ao redor' : 'Ocultar') : (cur >= n ? 'Todos (' + n + ')' : 'Top ' + cur),
+        dec: () => setLimit(c.id, Math.max(0, Math.min(this.state.limits[c.id], n) - 1)),
+        inc: () => setLimit(c.id, Math.min(n, this.state.limits[c.id] + 1)),
+        aroundTxt: s.around === 0 ? 'Nenhum' : '± ' + s.around,
+        decA: () => this.setState({ around: Math.max(0, this.state.around - 1) }),
+        incA: () => this.setState({ around: Math.min(4, this.state.around + 1) }),
+        boxStyle: 'padding: 12px; border-radius: 10px; background: #161920; border: 1px solid ' + (c.mine ? '#5A4520' : '#2A2F3A') + '; opacity: ' + (dim ? '0.5' : '1'),
+        chipStyle: 'font-family: \'Barlow Condensed\', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.06em; padding: 1px 8px; border-radius: 4px; background: ' + c.color + '; color: ' + c.on
+      };
+    });
+    const swDefs = [
+      { k: 'highlight', label: 'Destacar minha linha', desc: 'Cor de destaque na sua posição' },
+      { k: 'fastBest', label: 'Destacar melhor volta da classe', desc: 'Tempo em roxo na coluna "Melhor"' },
+      { k: 'pitProj', sup: true, label: 'Projeção após o pit', desc: 'Onde você voltaria se parasse agora. Cruza o "quanto abastecer" do Combustível com o tempo de pit lane e os pneus marcados no menu de pit' },
+      { k: 'pitProjDetail', label: 'Mostrar detalhes do cálculo', desc: 'Segunda linha da projeção: pit lane, combustível, pneus e a opção sem trocar pneus' }
+    ];
+    const switches = swDefs.map((w) => {
+      const on = !!s[w.k];
+      return Object.assign({}, w, {
+        sup: !!w.sup,
+        on: on,
+        toggle: () => this.setState({ [w.k]: !this.state[w.k] }),
+        trackStyle: 'flex: 0 0 auto; position: relative; width: 44px; height: 24px; border-radius: 999px; background: ' + (on ? '#F5A524' : '#3A404C'),
+        knobStyle: 'position: absolute; top: 3px; left: ' + (on ? '23px' : '3px') + '; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: left .15s'
+      });
+    });
+
+    /* aba colunas */
+    const colDefs = [
+      { k: 'overall', label: 'Posição geral', sample: '11', desc: 'Posição do carro na corrida inteira, somando todas as classes. A posição grande à esquerda (Cl) é sempre a posição dentro da classe.' },
+      { k: 'num', label: 'Número do carro', sample: '#27', desc: 'Número do carro, num quadro com a cor da classe. Ajuda a reconhecer quem é quem nos retrovisores e no relative.' },
+      { k: 'flag', label: 'Bandeira / país', sample: 'BRA', desc: 'País do piloto, conforme o cadastro no iRacing. Pode aparecer como bandeira ou como código de três letras (veja Formato abaixo).' },
+      { k: 'car', label: 'Carro', sample: '296 GT3', desc: 'Carro que o piloto está usando. Em classes com vários fabricantes (GT3, GT4, GTP) ajuda a saber contra quem você está andando. Pode mostrar o modelo, a marca, marca + modelo ou uma sigla curta (veja Formato abaixo). No app real também dá para usar o logo do fabricante.' },
+      { k: 'ir', label: 'iRating', sample: '2.4k', desc: 'Índice de habilidade do piloto na categoria (road, oval…). Quanto maior, mais forte o piloto. É o valor de antes da corrida começar.' },
+      { k: 'irGain', label: 'Ganho de iR (ao vivo)', sample: '+27', desc: 'Estimativa de quanto iRating o piloto ganharia ou perderia se a corrida terminasse agora, calculada pela posição atual na classe e pelo iRating dos adversários da mesma classe. Verde = ganho, vermelho = perda.' },
+      { k: 'lic', label: 'Licença / SR', sample: 'B 3.21', desc: 'Classe da licença (R, D, C, B, A, Pro) e Safety Rating (de 0 a 4.99). O SR mede o quanto o piloto evita incidentes. A cor segue o padrão do iRacing.' },
+      { k: 'gain', label: 'Posições ganhas', sample: '▲2', desc: 'Quantas posições o piloto ganhou (▲) ou perdeu (▼) dentro da classe desde a largada.' },
+      { k: 'pit', label: 'Pit / paradas', sample: 'PIT', desc: 'Número de paradas já feitas. Mostra o selo PIT quando o carro está no pit lane neste momento.' },
+      { k: 'status', label: 'Status do carro', sample: 'OFF', desc: 'Ícone ao lado da posição quando algo acontece com o carro: fora da pista (OFF), sendo rebocado (REB), desconectado (DC), bandeira preta (punição), bandeira azul e meatball (reparo obrigatório, círculo laranja). Vem do SDK para todos os carros. Fica vazio quando está tudo normal.' },
+      { k: 'trend', label: 'Tendência de ritmo', sample: '▲ 0.27', desc: 'Se o carro está ganhando (▲ verde) ou perdendo (▼ vermelho) tempo para o carro da frente na classe, em segundos por volta, pela média das últimas 3 voltas. "=" quando a diferença é mínima. Mostra quem está pressionando e quem está caindo de rendimento.' },
+      { k: 'tire', label: 'Pneu', sample: 'S 12v', desc: 'Composto que o carro está usando (S = seco, C = chuva; em carros com vários compostos secos, mostra qual) e a idade estimada do jogo em voltas. O composto vem do iRacing. A idade é estimada pelo app a partir das paradas: uma parada curta demais para trocar pneus conta como pneus mantidos (em laranja quando o jogo está velho). Desgaste e temperatura dos outros carros não são expostos pelo iRacing.' },
+      { k: 'stint', label: 'Stint atual', sample: '12v', desc: 'Quanto o carro já rodou desde a última parada no box, em voltas, em tempo ou nos dois. Em laranja quando o stint está longo (perto da janela de pit, configurável pelo tamanho do tanque). Mostra quem acabou de parar e quem ainda vai precisar parar, o que é essencial em endurance para entender a posição "real".' },
+      { k: 'last', label: 'Última volta', sample: '1:27.803', desc: 'Tempo da última volta completada pelo piloto. Voltas lentas por pit ou incidente também aparecem aqui.' },
+      { k: 'best', label: 'Melhor volta', sample: '1:27.590', desc: 'Melhor volta do piloto na sessão. A mais rápida da classe aparece em roxo (pode desligar na aba Classes).' },
+      { k: 'gap', label: 'Gap p/ líder', sample: '+12.460', desc: 'Distância em segundos para o líder da classe. Quando o carro está uma ou mais voltas atrás, mostra "+1L", "+2L"…' },
+      { k: 'int', label: 'Intervalo', sample: '+1.256', desc: 'Distância em segundos para o carro imediatamente à frente na mesma classe. É o número que importa para saber se você está alcançando ou sendo alcançado.' }
+    ];
+    const mk = (key, label, opts) => ({ label: label, opts: opts.map((o) => ({ label: o.label, sel: s[key] === o.v, pick: () => this.setState({ [key]: o.v }), style: pillStyle(s[key] === o.v, true) })) });
+    const fmtDefs = {
+      name: mk('nameFmt', 'Nome do piloto', [{ v: 'full', label: 'Rafael Almeida' }, { v: 'initial', label: 'R. Almeida' }, { v: 'last', label: 'Almeida' }, { v: 'abbr', label: 'ALM' }]),
+      car: mk('carFmt', 'Formato do carro', [{ v: 'logo', label: 'Logo' }, { v: 'logoModel', label: 'Logo + modelo' }, { v: 'model', label: '296 GT3' }, { v: 'brand', label: 'Ferrari' }, { v: 'full', label: 'Ferrari 296 GT3' }, { v: 'abbr', label: 'FER' }]),
+      trend: mk('trendFmt', 'Formato do ritmo', [{ v: 'arrow', label: 'Só seta' }, { v: 'arrowVal', label: 'Seta + valor' }]),
+      tire: mk('tireFmt', 'Formato do pneu', [{ v: 'icon', label: 'Ícone' }, { v: 'iconAge', label: 'Ícone + idade' }, { v: 'textAge', label: 'Texto + idade' }, { v: 'age', label: 'Só idade' }]),
+      stint: mk('stintFmt', 'Formato do stint', [{ v: 'laps', label: 'Voltas (12v)' }, { v: 'time', label: 'Tempo (17:36)' }, { v: 'both', label: 'Os dois' }]),
+      flag: mk('flagFmt', 'Formato do país', [{ v: 'flag', label: 'Bandeira' }, { v: 'code', label: 'Código (BRA)' }]),
+      ir: mk('irFmt', 'Formato do iRating', [{ v: 'short', label: '2.4k' }, { v: 'full', label: '2412' }]),
+      lic: mk('licFmt', 'Formato da licença', [{ v: 'full', label: 'B 3.21' }, { v: 'letter', label: 'B' }, { v: 'sr', label: 'Só SR' }])
+    };
+    const colByK = {};
+    colDefs.forEach((c) => { colByK[c.k] = c; });
+    const colRow = (k) => {
+      const c = colByK[k];
+      const on = !!f[k];
+      const helpOpen = this.state.help === k;
+      const fm = fmtDefs[k];
+      return Object.assign({}, c, {
+        sup: k === 'trend',
+        showFmt: !!fm && on,
+        fmtLabel: fm ? fm.label : '',
+        fmtOpts: fm ? fm.opts : [],
+        on: on,
+        helpOpen: helpOpen,
+        helpLabel: 'O que é ' + c.label + '?',
+        toggleHelp: () => this.setState({ help: this.state.help === c.k ? null : c.k }),
+        helpBtnStyle: 'flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-weight: 700; font-size: 14px; ' + (helpOpen ? 'background: #F5A524; color: #1A1204; border: 1px solid #F5A524' : 'background: transparent; color: #B6BCC7; border: 1px solid #3A404C'),
+        toggle: () => this.setState({ cols: Object.assign({}, this.state.cols, { [c.k]: !this.state.cols[c.k] }) }),
+        boxStyle: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: #F5A524; border: 1px solid #F5A524' : 'border: 1.5px solid #5A6170')
+      });
+    };
+    /* blocos recolhíveis da aba Colunas */
+    const blockDefs = { pos: ['overall', 'status', 'gain'], pil: ['num', 'flag', 'car'], rat: ['ir', 'irGain', 'lic'], cor: ['pit', 'tire', 'stint'], tem: ['last', 'best', 'gap', 'int', 'trend'] };
+    const mkBlock = (id) => {
+      const keys = blockDefs[id];
+      const open = !!s.openBlocks[id];
+      const active = keys.filter((k) => f[k]).length;
+      return {
+        open: open,
+        cols: keys.map(colRow),
+        count: active + ' de ' + keys.length + ' ativas',
+        toggle: () => this.setState({ openBlocks: Object.assign({}, this.state.openBlocks, { [id]: !this.state.openBlocks[id] }) }),
+        chevStyle: 'flex: 0 0 auto; transition: transform .15s; transform: rotate(' + (open ? '90deg' : '0deg') + ')'
+      };
+    };
+    const bkPos = mkBlock('pos'), bkPil = mkBlock('pil'), bkRat = mkBlock('rat'), bkCor = mkBlock('cor'), bkTem = mkBlock('tem');
+    const ordLabels = { status: ['Status do carro', 'OFF'], overall: ['Posição geral', 'Ger'], num: ['Número', 'Nº'], flag: ['Bandeira / país', 'BRA'], name: ['Piloto', 'Piloto'], car: ['Carro', 'Carro'], rating: ['iRating · ±iR · Licença', 'Lic·iR'], gain: ['Posições ganhas', '+/−'], pit: ['Pit / paradas', 'Pit'], tire: ['Pneu', 'Pneu'], stint: ['Stint', 'Stint'], last: ['Última volta', 'Última'], best: ['Melhor volta', 'Melhor'], gap: ['Gap p/ líder', 'Gap'], int: ['Intervalo', 'Int'], trend: ['Tendência de ritmo', 'Ritmo'] };
+    const isOn = (k) => k === 'name' ? true : (k === 'rating' ? !!(f.ir || f.irGain || f.lic) : !!f[k]);
+    const activeOrder = order.filter(isOn);
+    const moveCol = (k, dir) => {
+      const arr = (this.state.colOrder || ORD_DEFAULT).slice();
+      const act = arr.filter(isOn);
+      const ai = act.indexOf(k), bj = ai + dir;
+      if (ai < 0 || bj < 0 || bj >= act.length) return;
+      const a = arr.indexOf(k), b = arr.indexOf(act[bj]);
+      arr[a] = act[bj]; arr[b] = k;
+      this.setState({ colOrder: arr });
+    };
+    const arrowO = (en) => 'display: flex; align-items: center; justify-content: center; width: 28px; height: 22px; border: 0; background: transparent; cursor: pointer; padding: 0; color: ' + (en ? '#C9CED6' : '#3A404C');
+    const ordRows = activeOrder.map((k, i) => ({
+      n: String(i + 2), label: ordLabels[k][0], head: ordLabels[k][1],
+      up: () => moveCol(k, -1), down: () => moveCol(k, 1),
+      upLabel: 'Mover ' + ordLabels[k][0] + ' para a esquerda', downLabel: 'Mover ' + ordLabels[k][0] + ' para a direita',
+      upStyle: arrowO(i > 0), downStyle: arrowO(i < activeOrder.length - 1)
+    }));
+    const ordChips = activeOrder.map((k) => ordLabels[k][1]);
+    const setAllBlocks = (v) => {
+      const o = {};
+      Object.keys(this.state.openBlocks).forEach((k) => { o[k] = v; });
+      this.setState({ openBlocks: o });
+    };
+    const mkSimple = (id, count) => {
+      const open = !!s.openBlocks[id];
+      return {
+        open: open, count: count,
+        toggle: () => this.setState({ openBlocks: Object.assign({}, this.state.openBlocks, { [id]: !this.state.openBlocks[id] }) }),
+        chevStyle: 'flex: 0 0 auto; transition: transform .15s; transform: rotate(' + (open ? '90deg' : '0deg') + ')'
+      };
+    };
+    const openAll = () => setAllBlocks(true);
+    const closeAll = () => setAllBlocks(false);
+
+    /* montador da coluna iR / ±iR / Lic */
+    const groupOpts = [{ v: 'combined', label: 'Coluna única' }, { v: 'separate', label: 'Separadas' }].map((o) => ({ label: o.label, sel: s.irGroup === o.v, pick: () => this.setState({ irGroup: o.v }), style: pillStyle(s.irGroup === o.v, true) }));
+    const setCols = (patch) => this.setState({ cols: Object.assign({}, this.state.cols, patch) });
+    const presetDefs = [
+      { label: 'Só iR', cols: { ir: true, irGain: false, lic: false } },
+      { label: 'Só Lic', cols: { ir: false, irGain: false, lic: true } },
+      { label: 'Só ±iR', cols: { ir: false, irGain: true, lic: false } },
+      { label: 'iR + ±iR', cols: { ir: true, irGain: true, lic: false }, order: ['ir', 'irGain', 'lic'] },
+      { label: 'Tudo na pílula', cols: { ir: true, irGain: true, lic: true }, pill: { lic: true, ir: true, irGain: true } },
+      { label: 'Pílula + ±iR fora ★', cols: { ir: true, irGain: true, lic: true }, pill: { lic: true, ir: true, irGain: false }, order: ['lic', 'ir', 'irGain'] }
+    ];
+    const presets = presetDefs.map((p) => ({ label: p.label, pick: () => {
+      const patch = { cols: Object.assign({}, this.state.cols, p.cols) };
+      if (p.pill) patch.inPill = p.pill;
+      if (p.order) patch.irOrder = p.order;
+      this.setState(patch);
+    } }));
+    const moveOrder = (idx, dir) => {
+      const arr = this.state.irOrder.slice();
+      const j = idx + dir;
+      if (j < 0 || j >= arr.length) return;
+      const tmp = arr[idx]; arr[idx] = arr[j]; arr[j] = tmp;
+      this.setState({ irOrder: arr });
+    };
+    const bLabels = { ir: 'iRating', irGain: 'Ganho de iR (±iR)', lic: 'Licença / SR' };
+    const arrowBtn = (enabled) => 'display: flex; align-items: center; justify-content: center; width: 28px; height: 22px; border: 0; background: transparent; cursor: pointer; padding: 0; color: ' + (enabled ? '#C9CED6' : '#3A404C');
+    const builder = s.irOrder.map((k, idx) => {
+      const on = !!f[k];
+      const pill = !!s.inPill[k];
+      return {
+        label: bLabels[k], on: on, pill: pill,
+        toggle: () => setCols({ [k]: !this.state.cols[k] }),
+        togglePill: () => this.setState({ inPill: Object.assign({}, this.state.inPill, { [k]: !this.state.inPill[k] }) }),
+        pillLabel: pill ? 'Na pílula' : 'Fora',
+        up: () => moveOrder(idx, -1), down: () => moveOrder(idx, 1),
+        upStyle: arrowBtn(idx > 0), downStyle: arrowBtn(idx < s.irOrder.length - 1),
+        rowStyle: 'display: flex; align-items: center; gap: 6px; padding: 2px 6px 2px 2px; border-radius: 8px; background: #0F1116; border: 1px solid #262B35; opacity: ' + (on ? '1' : '0.55'),
+        boxStyle: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: #F5A524; border: 1px solid #F5A524' : 'border: 1.5px solid #5A6170'),
+        pillBtnStyle: 'flex: 0 0 auto; min-height: 36px; min-width: 92px; padding: 6px 10px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 12px; ' + (pill ? 'background: #2B6BE0; color: #FFFFFF; border: 1px solid #2B6BE0' : 'background: transparent; color: #B6BCC7; border: 1px solid #3A404C')
+      };
+    });
+    const builderPills = [
+      mk('comboLayout', 'Disposição', [{ v: 'row', label: 'Em linha' }, { v: 'stack', label: 'Empilhado' }]),
+      mk('pillColor', 'Cor da pílula', [{ v: 'lic', label: 'Cor da licença' }, { v: 'neutral', label: 'Neutra' }])
+    ];
+    const meDriver = classes[2].drivers.find((d) => d.me);
+    const sampleSegs = buildSegs(meDriver);
+
+    /* aba informações */
+    const infoDefs = {
+      track: { label: 'Pista e configuração', pre: '', val: 'Interlagos · GP', vs: 'color: #E8EAEE' },
+      stype: { label: 'Tipo de sessão', pre: '', val: 'CORRIDA', vs: 'color: #F5A524' },
+      time: { label: 'Tempo restante', pre: '', val: '1:12:40 rest.', vs: 'color: #E8EAEE; font-family: \'JetBrains Mono\', monospace; font-weight: 500' },
+      laps: { label: 'Voltas restantes (estimado)', pre: 'Faltam', val: '~49 voltas', vs: 'color: #E8EAEE' },
+      lap: { label: 'Volta atual', pre: 'Volta', val: '41', vs: 'color: #E8EAEE' },
+      ttemp: { label: 'Temperatura da pista', pre: 'Pista', val: '38°C', vs: 'color: #E8EAEE' },
+      atemp: { label: 'Temperatura do ar', pre: 'Ar', val: '24°C', vs: 'color: #E8EAEE' },
+      wet: { label: 'Condição da pista / chuva', pre: 'Pista', val: 'Seca · 0% chuva', vs: 'color: #E8EAEE' },
+      tod: { label: 'Hora no jogo', pre: 'Hora', val: '14:32', vs: 'color: #E8EAEE' },
+      sof: { label: 'SOF (força do grid)', pre: 'SOF', val: '2.9k', vs: 'color: #E8EAEE' },
+      inc: { label: 'Seus incidentes', pre: 'Inc', val: '2x / 25x', vs: 'color: #E8EAEE' },
+      myir: { label: 'Seu ganho de iR estimado', pre: 'Seu iR', val: '+27', vs: 'color: #3DD68C' },
+      pitproj: { label: 'Posição após o pit (projeção)', pre: 'Após pit', val: 'P9 (−3)', vs: 'color: #FFC35C' }
+    };
+    /* move dentro do mesmo grupo (topo / rodapé / ocultos) */
+    const neighbor = (arr, idx, dir) => {
+      for (let j = idx + dir; j >= 0 && j < arr.length; j += dir) if (arr[j].pos === arr[idx].pos) return j;
+      return -1;
+    };
+    const moveInfo = (idx, dir) => {
+      const arr = this.state.info.slice();
+      const j = neighbor(arr, idx, dir);
+      if (j < 0) return;
+      const tmp = arr[idx]; arr[idx] = arr[j]; arr[j] = tmp;
+      this.setState({ info: arr });
+    };
+    const setPos = (k, pos) => this.setState({ info: this.state.info.map((x) => x.k === k ? { k: x.k, pos: pos } : x) });
+    const arrowStyle = (enabled) => 'display: flex; align-items: center; justify-content: center; width: 28px; height: 22px; border: 0; background: transparent; cursor: pointer; padding: 0; color: ' + (enabled ? '#C9CED6' : '#3A404C');
+    const posOpts = [{ v: 'top', label: 'Topo' }, { v: 'bottom', label: 'Rodapé' }, { v: 'off', label: 'Ocultar' }];
+    const infoRows = s.info.map((it, idx) => {
+      const d = infoDefs[it.k];
+      return {
+        label: d.label,
+        up: () => moveInfo(idx, -1),
+        down: () => moveInfo(idx, 1),
+        pos: it.pos,
+        upStyle: arrowStyle(neighbor(s.info, idx, -1) >= 0),
+        downStyle: arrowStyle(neighbor(s.info, idx, 1) >= 0),
+        rowStyle: 'display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 2px; border-radius: 8px; background: #12151B; border: 1px solid #262B35',
+        opts: posOpts.map((o) => ({ label: o.label, sel: it.pos === o.v, pick: () => setPos(it.k, o.v), style: 'min-height: 34px; padding: 4px 8px; border: 0; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 12px; ' + (it.pos === o.v ? 'background: #F5A524; color: #1A1204' : 'background: transparent; color: #9AA1AD') }))
+      };
+    });
+    const toItem = (it) => { const d = infoDefs[it.k]; return { pre: d.pre, val: d.val, valStyle: d.vs }; };
+    const topItems = s.info.filter((x) => x.pos === 'top').map(toItem);
+    const bottomItems = s.info.filter((x) => x.pos === 'bottom').map(toItem);
+
+    /* aba aparência */
+    const pillGroups = [
+      mk('theme', 'Tema', [{ v: 'dark', label: 'Escuro' }, { v: 'broadcast', label: 'Broadcast · apoiador' }]),
+      mk('density', 'Densidade', [{ v: 'normal', label: 'Normal' }, { v: 'compact', label: 'Compacta' }]),
+      mk('scale', 'Escala', [{ v: 90, label: '90%' }, { v: 100, label: '100%' }, { v: 115, label: '115%' }])
+    ].concat(s.opOverride ? [mk('opacity', 'Opacidade do fundo (só este)', [{ v: 60, label: '60%' }, { v: 75, label: '75%' }, { v: 85, label: '85%' }, { v: 100, label: '100%' }])] : []);
+
+    const bkOrd = mkSimple('ord', activeOrder.length + ' colunas · ' + ((s.colOrder || ORD_DEFAULT).join() === ORD_DEFAULT.join() ? 'ordem padrão' : 'ordem personalizada'));
+    /* blocos recolhíveis das outras abas */
+    const infoBlock = (id, pos) => {
+      const items = infoRows.filter((r) => r.pos === pos);
+      return Object.assign(mkSimple(id, items.length + (items.length === 1 ? ' item' : ' itens')), { items: items, empty: items.length === 0 });
+    };
+    const modeLabel = s.mode === 'all' ? 'Todas as classes' : 'Só minha classe';
+    const limSummary = classes.map((c) => c.name + ' ' + (Math.min(s.limits[c.id], c.drivers.length) >= c.drivers.length ? 'todos' : Math.min(s.limits[c.id], c.drivers.length))).join(' · ') + ' · ±' + s.around;
+    const hlOn = ['highlight', 'fastBest', 'pitProj', 'pitProjDetail'].filter((k) => s[k]).length;
+    const extraBlocks = {
+      bkMode: mkSimple('mode', modeLabel),
+      bkLim: mkSimple('lim', limSummary),
+      bkHl: mkSimple('hl', hlOn + ' de 4 ligados'),
+      bkITop: infoBlock('itop', 'top'),
+      bkIBot: infoBlock('ibot', 'bottom'),
+      bkIOff: infoBlock('ioff', 'off'),
+      bkVis: mkSimple('vis', (s.theme === 'dark' ? 'Escuro' : 'Broadcast') + ' · ' + (s.opOverride ? s.opacity + '%' : 'opac. geral') + ' · ' + s.scale + '%'),
+      bkBeh: mkSimple('beh', '10 Hz · Quali, Corrida')
+    };
+
+    const overlayStyle = 'display: inline-block; min-width: 24em; font-family: \'JetBrains Mono\', monospace; font-weight: 500; font-size: ' + (13 * s.scale / 100).toFixed(2) + 'px; color: #E8EAEE; border-radius: 0.6em; overflow: hidden; background: rgba(13,15,19,' + ((s.opOverride ? s.opacity : 85) / 100) + '); box-shadow: 0 10px 30px rgba(0,0,0,0.35); padding-bottom: 0.3em';
+
+    return {
+      tabs: tabs,
+      tabClasses: s.tab === 'classes', tabCols: s.tab === 'cols', tabInfo: s.tab === 'info', tabLook: s.tab === 'look',
+      modes: modes, classLimits: classLimits, switches: switches,
+      bkPos: bkPos, bkPil: bkPil, bkRat: bkRat, bkCor: bkCor, bkTem: bkTem,
+      ord: ord, bkOrd: bkOrd, ordRows: ordRows, ordChips: ordChips, resetOrder: () => this.setState({ colOrder: ORD_DEFAULT.slice() }),
+      bkMode: extraBlocks.bkMode, bkLim: extraBlocks.bkLim, bkHl: extraBlocks.bkHl,
+      bkITop: extraBlocks.bkITop, bkIBot: extraBlocks.bkIBot, bkIOff: extraBlocks.bkIOff,
+      bkVis: extraBlocks.bkVis, bkBeh: extraBlocks.bkBeh,
+      openAll: openAll, closeAll: closeAll,
+      nameOpts: fmtDefs.name.opts, irFmtOpts: fmtDefs.ir.opts, licFmtOpts: fmtDefs.lic.opts,
+      infoRows: infoRows, topItems: topItems, bottomItems: bottomItems,
+      hasTop: topItems.length > 0, hasBottom: bottomItems.length > 0,
+      pillGroups: pillGroups,
+      supOpen: s.supOpen,
+      opNotice: !s.opOverride, opOverridden: !!s.opOverride, opGlobalTxt: '85%',
+      opOverrideOn: () => this.setState({ opOverride: true }), opOverrideOff: () => this.setState({ opOverride: false }),
+      toggleSup: () => this.setState({ supOpen: !this.state.supOpen }),
+      supChev: 'transition: transform .15s; transform: rotate(' + (s.supOpen ? '90deg' : '0deg') + ')',
+      supItems: [
+        { t: 'Projeção após o pit', d: 'Onde você volta se parar agora. Cruza o combustível a abastecer (do overlay Combustível) com o tempo de pit lane e a troca de pneus.', where: 'Aba Classes › Destaques e projeção' },
+        { t: 'Tendência de ritmo', d: 'Seta e valor de quem ganha ou perde tempo para o carro da frente.', where: 'Aba Colunas › Tempos e ritmo' },
+        { t: 'Coluna iR/Lic personalizada', d: 'Mudar a ordem, tirar itens da pílula, disposição e cor. Escolher quais itens aparecem continua grátis; sem apoio, a pílula usa a ordem padrão.', where: 'Aba Colunas › Rating' },
+        { t: 'Estilo Broadcast', d: 'Visual de transmissão de TV, com cabeçalhos coloridos por classe.', where: 'Aba Aparência › Visual' }
+      ],
+      groups: groups, f: fCols,
+      carCellStyle: carCellStyle,
+      stintCellStyle: stintCellStyle,
+      statusCellStyle: statusCellStyle, trendCellStyle: trendCellStyle,
+      tireCellStyle: tireCellStyle, tireShowIcon: tireShowIcon, tireShowName: tireShowName, tireShowAge: tireShowAge,
+      carHeadStyle: 'flex: 0 0 auto; width: ' + carW + '; text-align: center; white-space: nowrap',
+      combo: combo,
+      groupOpts: groupOpts, comboMode: !sepMode, presets: presets, builder: builder, builderPills: builderPills,
+      sampleSegs: sampleSegs, sampleEmpty: sampleSegs.length === 0,
+      sampleBoxStyle: 'display: inline-flex; align-items: center; padding: 0.4em 0.8em; border-radius: 0.5em; background: rgba(13,15,19,0.9); font-family: \'JetBrains Mono\', monospace; font-weight: 500; font-size: 15px; color: #E8EAEE; min-height: 2.3em',
+      sampleCellStyle: comboCellBase,
+      comboHeadTxt: comboHeadParts.join(' · '),
+      comboHeadStyle: 'flex: 0 0 auto; width: ' + comboW + '; text-align: center',
+      flagHeadStyle: 'flex: 0 0 auto; width: ' + flagW,
+      nameHeadStyle: 'flex: 0 0 auto; width: ' + nameW,
+      irHeadStyle: 'flex: 0 0 auto; width: ' + irW + '; text-align: center',
+      licHeadStyle: 'flex: 0 0 auto; width: ' + licW + '; text-align: center',
+      overlayStyle: overlayStyle
+    };
+  }
+}
+</script>
+</body>
+</html>

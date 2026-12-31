@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Só para o ícone da bandeja (NotifyIcon); o resto é WPF. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- O DPI (PerMonitorV2) vem do app.manifest, como pede o WPF; o aviso é do analisador do WinForms. -->
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+    <AssemblyName>PitWallHUD</AssemblyName>
+    <RootNamespace>PitWall.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- O logo (design/logo/make-icon.py): .exe, atalhos, barra de tarefas e instalador. -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms só na bandeja: sem os usings implícitos, para não confundir Application, MessageBox… -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Sinks.File" />
+    <PackageReference Include="Serilog.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Orçamento da gen0 do GC em 5 MB (L.8, decisão de 2026-11-14; docs/01 §Desempenho). Sem ele, o GC de estação usa
+      um orçamento que cresce com o cache L3: ~16 MB num Ryzen 7 7700X (32 MB de L3). O alocador passa por todo esse
+      espaço a cada ciclo, e ele fica inteiro no conjunto de trabalho: com o Standings e 32 carros eram 35,8 MB do GC
+      para 11,7 MB de objetos vivos.
+      Por que esta opção: a página oficial das opções do GC (learn.microsoft.com/dotnet/core/runtime-config/
+      garbage-collector) não tem nenhuma para o orçamento da gen0 do GC de estação (as "Gen0 max budget settings" de
+      lá são do DATAS, só do GC de servidor). Das documentadas, testadas num console fora do app com 15 MB vivos e
+      ~5,9 MB/s: ConserveMemory não muda nada, o GC não concorrente e o de servidor gastam mais, e o HeapHardLimit só
+      chega perto com 50–100 MB, um teto rígido que derruba o app com falta de memória se o heap passar dele.
+      Medição (conjunto privado médio): padrão 44,0 MB; 4 MB 32,3; 5 MB 30,0; 6 MB 34,4; 8 MB 35,9. Com 5 MB, 71 coletas
+      gen0 por minuto em vez de 23 e pausa total de 0,07 ms por segundo (antes 0,17).
+      Risco: "System.GC.Gen0MaxBudget" (DOTNET_GCgen0MaxBudget) existe no GC do .NET, mas fora da documentação
+      pública; se um .NET futuro deixar de ler, o app só volta ao comportamento padrão (mais memória, nada quebra).
+      O PitWall.App.Tests confere que a opção chega ao PitWallHUD.runtimeconfig.json.
+    -->
+    <RuntimeHostConfigurationOption Include="System.GC.Gen0MaxBudget" Value="5242880" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Texto integral das licenças de terceiros, ao lado do .exe (aberto pela tela Sobre). -->
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PitWall.Core\PitWall.Core.csproj" />
+    <ProjectReference Include="..\PitWall.Connectors.IRacing\PitWall.Connectors.IRacing.csproj" />
+    <ProjectReference Include="..\PitWall.Settings\PitWall.Settings.csproj" />
+    <ProjectReference Include="..\PitWall.Online\PitWall.Online.csproj" />
+    <ProjectReference Include="..\PitWall.Recording\PitWall.Recording.csproj" />
+    <ProjectReference Include="..\PitWall.UI\PitWall.UI.csproj" />
+    <ProjectReference Include="..\PitWall.Overlays\PitWall.Overlays.csproj" />
+  </ItemGroup>
+
+</Project>

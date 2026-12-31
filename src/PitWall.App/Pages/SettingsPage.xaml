@@ -1,0 +1,291 @@
+<!-- Tela Configurações (docs/03 §2, redesenho de 2026-11-18, L.23; canvas Configuracoes.dc.html): título e frase em cima, o
+     trilho de seções com resumo (252 px) à esquerda e uma seção aberta por vez à direita, com o "?" de 26 px. -->
+<UserControl x:Class="PitWall.App.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:pages="clr-namespace:PitWall.App.Pages"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=pages:SettingsPageViewModel}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Config/ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- Cor de destaque: bolinha + nome, contorno na cor quando escolhida (Tag = pincel da cor) -->
+            <Style x:Key="AccentChip" TargetType="RadioButton">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Foreground" Value="{DynamicResource Text}" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Margin" Value="0,0,8,6" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="Bd" BorderThickness="2" BorderBrush="{DynamicResource Border}" Background="Transparent"
+                                    Padding="6,4,10,4" MinHeight="40" ui:Ui.Pill="True">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="22" Height="22" Fill="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                             VerticalAlignment="Center" />
+                                    <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush"
+                                            Value="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Surface3}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <!-- Cabeçalho (68 px): "Configurações" em 30 px e a frase -->
+        <Border DockPanel.Dock="Top" Height="68" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1" Padding="24,16,24,0">
+            <StackPanel>
+                <TextBlock Text="{ui:Tr Nav.Settings}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold" FontSize="30"
+                           LineHeight="32" LineStackingStrategy="BlockLineHeight" />
+                <TextBlock Text="{ui:Tr Settings.Subtitle}" FontSize="13" Foreground="{DynamicResource TextMuted}" Margin="0,2,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Trilho de seções (componente 14): "SEÇÕES", e por seção o título e o resumo numa linha -->
+            <Border x:Name="SectionRail" Width="{StaticResource SettingsSectionRailWidth}" Background="{DynamicResource Surface1}"
+                    BorderBrush="{DynamicResource Border}" BorderThickness="0,0,1,0" Padding="10,12">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{ui:Tr Cfg.Sections}" Style="{StaticResource Text.SectionLabel}" FontSize="11"
+                               Margin="8,2,8,6" />
+                    <ScrollViewer x:Name="RailScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemsSource="{Binding Sections}" ItemTemplate="{StaticResource SectionRailEntry}" Focusable="False"
+                                      AutomationProperties.Name="{ui:Tr Cfg.Sections}" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- A seção aberta: o título (24 px) e o "?" (26 px); embaixo, o corpo com rolagem própria -->
+            <DockPanel x:Name="SectionPanel" Grid.Column="1">
+                <DockPanel DockPanel.Dock="Top" Margin="28,18,28,0">
+                    <ToggleButton DockPanel.Dock="Right" Style="{StaticResource HelpButton}" IsChecked="{Binding IsHelpOpen}"
+                                  AutomationProperties.Name="{Binding HelpName}" ToolTip="{Binding HelpName}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="SectionHeading" Text="{Binding CurrentTitle}" FontFamily="{StaticResource FontDisplay}" FontWeight="Bold"
+                               FontSize="24" VerticalAlignment="Center" />
+                </DockPanel>
+                <!-- A explicação do "?" (a linha aberta do componente 2: surface-2 e borda acc-bd2) -->
+                <Border DockPanel.Dock="Top" Margin="28,10,28,0" Padding="12,10" CornerRadius="8" Background="{DynamicResource Surface2}"
+                        BorderBrush="{DynamicResource AppAccBd2}" BorderThickness="1"
+                        Visibility="{Binding IsHelpOpen, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding CurrentHelp}" FontSize="13" LineHeight="19" Foreground="{DynamicResource Text2}" TextWrapping="Wrap" />
+                </Border>
+
+                <ScrollViewer x:Name="SectionScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="SectionBody" Margin="28,4,28,18">
+
+                        <!-- 1. Aparência do app -->
+                        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=appearance}">
+                            <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{ui:Tr Settings.Theme}"
+                                                    ui:Ui.Description="{ui:Tr Settings.ThemeDesc}">
+                                <Border Style="{StaticResource PillGroup}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="Theme" Style="{StaticResource Pill}" Content="{ui:Tr Theme.Dark}"
+                                                     IsChecked="{Binding Theme, Converter={StaticResource EnumEquals}, ConverterParameter=Dark}" />
+                                        <RadioButton GroupName="Theme" Style="{StaticResource Pill}" Content="{ui:Tr Theme.Light}"
+                                                     IsChecked="{Binding Theme, Converter={StaticResource EnumEquals}, ConverterParameter=Light}" />
+                                    </StackPanel>
+                                </Border>
+                            </HeaderedContentControl>
+                            <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="2,10">
+                                <StackPanel>
+                                    <TextBlock Text="{ui:Tr Settings.WindowSize}" FontSize="15" />
+                                    <TextBlock Text="{ui:Tr Settings.WindowSizeDesc}" FontSize="12" Foreground="{DynamicResource TextMuted}"
+                                               TextWrapping="Wrap" Margin="0,2,0,10" />
+                                    <Border Style="{StaticResource PillGroup}" HorizontalAlignment="Left">
+                                        <WrapPanel>
+                                            <RadioButton GroupName="WindowSize" Style="{StaticResource Pill}" Content="1152 × 648"
+                                                         IsChecked="{Binding WindowSize, Converter={StaticResource EnumEquals}, ConverterParameter=Smallest}" />
+                                            <RadioButton GroupName="WindowSize" Style="{StaticResource Pill}" Content="1280 × 720"
+                                                         IsChecked="{Binding WindowSize, Converter={StaticResource EnumEquals}, ConverterParameter=Small}" />
+                                            <RadioButton GroupName="WindowSize" Style="{StaticResource Pill}" Content="1440 × 810"
+                                                         IsChecked="{Binding WindowSize, Converter={StaticResource EnumEquals}, ConverterParameter=Medium}" />
+                                            <RadioButton GroupName="WindowSize" Style="{StaticResource Pill}" Content="1600 × 900"
+                                                         IsChecked="{Binding WindowSize, Converter={StaticResource EnumEquals}, ConverterParameter=Large}" />
+                                            <RadioButton GroupName="WindowSize" Style="{StaticResource Pill}" Content="1920 × 1080"
+                                                         IsChecked="{Binding WindowSize, Converter={StaticResource EnumEquals}, ConverterParameter=Largest}" />
+                                        </WrapPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                            <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="2,10">
+                                <StackPanel>
+                                    <TextBlock Text="{ui:Tr Settings.Accent}" FontSize="15" />
+                                    <TextBlock Text="{ui:Tr Settings.AccentDesc}" FontSize="12" Foreground="{DynamicResource TextMuted}"
+                                               TextWrapping="Wrap" Margin="0,2,0,10" />
+                                    <WrapPanel>
+                                        <RadioButton GroupName="Accent" Style="{StaticResource AccentChip}" Content="{ui:Tr Accent.Amber}"
+                                                     Tag="{StaticResource AccentSwatchAmber}"
+                                                     IsChecked="{Binding Accent, Converter={StaticResource EnumEquals}, ConverterParameter=Amber}" />
+                                        <RadioButton GroupName="Accent" Style="{StaticResource AccentChip}" Content="{ui:Tr Accent.Blue}"
+                                                     Tag="{StaticResource AccentSwatchBlue}"
+                                                     IsChecked="{Binding Accent, Converter={StaticResource EnumEquals}, ConverterParameter=Blue}" />
+                                        <RadioButton GroupName="Accent" Style="{StaticResource AccentChip}" Content="{ui:Tr Accent.Green}"
+                                                     Tag="{StaticResource AccentSwatchGreen}"
+                                                     IsChecked="{Binding Accent, Converter={StaticResource EnumEquals}, ConverterParameter=Green}" />
+                                        <RadioButton GroupName="Accent" Style="{StaticResource AccentChip}" Content="{ui:Tr Accent.Pink}"
+                                                     Tag="{StaticResource AccentSwatchPink}"
+                                                     IsChecked="{Binding Accent, Converter={StaticResource EnumEquals}, ConverterParameter=Pink}" />
+                                        <RadioButton GroupName="Accent" Style="{StaticResource AccentChip}" Content="{ui:Tr Accent.Violet}"
+                                                     Tag="{StaticResource AccentSwatchViolet}"
+                                                     IsChecked="{Binding Accent, Converter={StaticResource EnumEquals}, ConverterParameter=Violet}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 2. Tela dos overlays (L.20; L.23: a frase "Agora" primeiro, os cartões e a miniatura grande) -->
+                        <pages:ScreenSection Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=screens}" />
+
+                        <!-- 3. Inicialização e bandeja -->
+                        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=startup}">
+                            <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding StartWithWindows}"
+                                      Content="{ui:Tr Settings.StartWithWindows}" ui:Ui.Description="{ui:Tr Settings.StartWithWindowsDesc}" />
+                            <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding StartMinimized}"
+                                      Content="{ui:Tr Settings.StartMinimized}" ui:Ui.Description="{ui:Tr Settings.StartMinimizedDesc}" />
+                            <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding CloseToTray}"
+                                      Content="{ui:Tr Settings.CloseToTray}" ui:Ui.Description="{ui:Tr Settings.CloseToTrayDesc}" />
+                            <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding HideWhenNoGame}"
+                                      Content="{ui:Tr Settings.HideWhenNoGame}" ui:Ui.Description="{ui:Tr Settings.HideWhenNoGameDesc}" />
+                        </StackPanel>
+
+                        <!-- 4. Idioma e região -->
+                        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=language}">
+                            <!-- Rótulo e descrição em cima e as quatro pílulas embaixo, como no Tamanho da janela: numa janela
+                                 estreita as pílulas não espremem o rótulo (L.23, revisão 1) -->
+                            <HeaderedContentControl Style="{StaticResource DescribedPills}" Header="{ui:Tr Settings.Language}"
+                                                    ui:Ui.Description="{Binding LanguageDescription}">
+                                <Border Style="{StaticResource PillGroup}" HorizontalAlignment="Left">
+                                    <WrapPanel>
+                                        <RadioButton GroupName="Lang" Style="{StaticResource Pill}" Content="{ui:Tr Lang.Auto}"
+                                                     IsChecked="{Binding Language, Converter={StaticResource EnumEquals}, ConverterParameter=Auto}" />
+                                        <RadioButton GroupName="Lang" Style="{StaticResource Pill}" Content="{ui:Tr Lang.Portuguese}"
+                                                     IsChecked="{Binding Language, Converter={StaticResource EnumEquals}, ConverterParameter=Portuguese}" />
+                                        <RadioButton GroupName="Lang" Style="{StaticResource Pill}" Content="{ui:Tr Lang.English}"
+                                                     IsChecked="{Binding Language, Converter={StaticResource EnumEquals}, ConverterParameter=English}" />
+                                        <RadioButton GroupName="Lang" Style="{StaticResource Pill}" Content="{ui:Tr Lang.Spanish}"
+                                                     IsChecked="{Binding Language, Converter={StaticResource EnumEquals}, ConverterParameter=Spanish}" />
+                                    </WrapPanel>
+                                </Border>
+                            </HeaderedContentControl>
+                        </StackPanel>
+
+                        <!-- 5. Unidades -->
+                        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=units}">
+                            <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{ui:Tr Settings.Temperature}"
+                                                    ui:Ui.Description="{ui:Tr Settings.TemperatureDesc}">
+                                <Border Style="{StaticResource PillGroup}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="Temp" Style="{StaticResource Pill}" Content="°C"
+                                                     IsChecked="{Binding Temperature, Converter={StaticResource EnumEquals}, ConverterParameter=Celsius}" />
+                                        <RadioButton GroupName="Temp" Style="{StaticResource Pill}" Content="°F"
+                                                     IsChecked="{Binding Temperature, Converter={StaticResource EnumEquals}, ConverterParameter=Fahrenheit}" />
+                                    </StackPanel>
+                                </Border>
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{ui:Tr Settings.Speed}"
+                                                    ui:Ui.Description="{ui:Tr Settings.SpeedDesc}">
+                                <Border Style="{StaticResource PillGroup}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="Speed" Style="{StaticResource Pill}" Content="km/h"
+                                                     IsChecked="{Binding Speed, Converter={StaticResource EnumEquals}, ConverterParameter=Kmh}" />
+                                        <RadioButton GroupName="Speed" Style="{StaticResource Pill}" Content="mph"
+                                                     IsChecked="{Binding Speed, Converter={StaticResource EnumEquals}, ConverterParameter=Mph}" />
+                                    </StackPanel>
+                                </Border>
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{ui:Tr Settings.Fuel}"
+                                                    ui:Ui.Description="{ui:Tr Settings.FuelDesc}">
+                                <Border Style="{StaticResource PillGroup}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="FuelUnit" Style="{StaticResource Pill}" Content="{ui:Tr Settings.Liters}"
+                                                     IsChecked="{Binding Fuel, Converter={StaticResource EnumEquals}, ConverterParameter=Liters}" />
+                                        <RadioButton GroupName="FuelUnit" Style="{StaticResource Pill}" Content="{ui:Tr Settings.Gallons}"
+                                                     IsChecked="{Binding Fuel, Converter={StaticResource EnumEquals}, ConverterParameter=Gallons}" />
+                                    </StackPanel>
+                                </Border>
+                            </HeaderedContentControl>
+                        </StackPanel>
+
+                        <!-- 6. Desempenho -->
+                        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=performance}">
+                            <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{ui:Tr Settings.TableRate}"
+                                                    ui:Ui.Description="{ui:Tr Settings.TableRateDesc}">
+                                <Border Style="{StaticResource PillGroup}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="Rate" Style="{StaticResource Pill}" Content="5 Hz"
+                                                     IsChecked="{Binding TableRefreshHz, Converter={StaticResource EnumEquals}, ConverterParameter=5}" />
+                                        <RadioButton GroupName="Rate" Style="{StaticResource Pill}" Content="10 Hz"
+                                                     IsChecked="{Binding TableRefreshHz, Converter={StaticResource EnumEquals}, ConverterParameter=10}" />
+                                        <RadioButton GroupName="Rate" Style="{StaticResource Pill}" Content="20 Hz"
+                                                     IsChecked="{Binding TableRefreshHz, Converter={StaticResource EnumEquals}, ConverterParameter=20}" />
+                                    </StackPanel>
+                                </Border>
+                            </HeaderedContentControl>
+                            <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding GpuAcceleration}"
+                                      Content="{ui:Tr Settings.Gpu}" ui:Ui.Description="{ui:Tr Settings.GpuDesc}" />
+                            <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding LowCpu}"
+                                      Content="{ui:Tr Settings.LowCpu}" ui:Ui.Description="{ui:Tr Settings.LowCpuDesc}" />
+                            <!-- As taxas em uso, que ficavam no rodapé do menu lateral (redesenho de 2026-11-18) -->
+                            <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="2,12,2,4">
+                                <TextBlock Text="{Binding Rates}" FontSize="13" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" />
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 7. Notificações -->
+                        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=notifications}">
+                            <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding NotifyUpdates}"
+                                      Content="{ui:Tr Settings.NotifyUpdates}" ui:Ui.Description="{ui:Tr Settings.NotifyUpdatesDesc}" />
+                            <CheckBox Style="{StaticResource SwitchRow}" IsChecked="{Binding NotifyBackup}"
+                                      Content="{ui:Tr Settings.NotifyBackup}" ui:Ui.Description="{ui:Tr Settings.NotifyBackupDesc}" />
+                        </StackPanel>
+
+                        <!-- 8. Dados do app -->
+                        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=data}">
+                            <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{ui:Tr Settings.DataFolder}"
+                                                    ui:Ui.Description="{Binding DataFolder}">
+                                <Button Style="{StaticResource Button.Secondary}" MinHeight="40" Content="{ui:Tr Settings.OpenFolder}"
+                                        Command="{Binding OpenDataFolderCommand}" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{ui:Tr Settings.Reset}"
+                                                    ui:Ui.Description="{ui:Tr Settings.ResetDesc}">
+                                <Grid>
+                                    <Button Style="{StaticResource Button.Danger}" MinHeight="40" Content="{ui:Tr Settings.ResetButton}"
+                                            Command="{Binding AskResetCommand}"
+                                            Visibility="{Binding ConfirmingReset, Converter={StaticResource InverseBoolToVisibility}}" />
+                                    <StackPanel Orientation="Horizontal" Visibility="{Binding ConfirmingReset, Converter={StaticResource BoolToVisibility}}">
+                                        <Button Style="{StaticResource Button.Danger}" Background="{DynamicResource DangerBg}" MinHeight="40" Margin="0,0,6,0"
+                                                Content="{ui:Tr Settings.ResetConfirm}" Command="{Binding ConfirmResetCommand}" />
+                                        <Button Style="{StaticResource Button.Secondary}" MinHeight="40" Content="{ui:Tr Common.Cancel}"
+                                                Command="{Binding CancelResetCommand}" />
+                                    </StackPanel>
+                                </Grid>
+                            </HeaderedContentControl>
+                            <TextBlock Text="{Binding ResetMessage}" FontSize="12" Foreground="{DynamicResource AppAccText}" TextWrapping="Wrap"
+                                       Margin="2,4,2,0" Visibility="{Binding ResetMessage, Converter={StaticResource EmptyToCollapsed}}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

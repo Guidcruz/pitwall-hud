@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Introdução · passo 4</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font:inherit}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+</helmet>
+<div style="width: 1440px; height: 810px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #050608; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 14px; line-height: 1.35">
+
+  <div role="dialog" aria-label="Introdução" style="width: 1100px; height: 720px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; border: 1px solid #2A2F3A; background: #0D0F13">
+
+    <header style="flex: 0 0 60px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: #12151B; border-bottom: 1px solid #2A2F3A">
+      <span style="width: 28px; height: 28px; border-radius: 7px; background: #FF6A2B; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B0E04" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14"></path><path d="M5 12h9"></path><path d="M5 17h12"></path></svg>
+      </span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em">PITWALL<span style="color: #FF6A2B">HUD</span></span>
+      <div style="flex: 1 1 auto"></div>
+      <ol aria-label="Etapas" style="display: flex; align-items: center; gap: 16px; margin: 0; padding: 0; list-style: none; font-size: 13px">
+        <sc-for list="{{steps}}" as="st" hint-placeholder-count="6">
+          <li style="display: flex; align-items: center; gap: 7px">
+            <span style="{{st.dot}}">{{st.mark}}</span>
+            <span style="{{st.txt}}">{{st.label}}</span>
+          </li>
+        </sc-for>
+      </ol>
+    </header>
+
+    <main style="flex: 1 1 auto; min-height: 0; box-sizing: border-box; padding: 26px 40px 0">
+      <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; line-height: 38px">Por onde começar?</h1>
+      <p style="margin: 4px 0 0; font-size: 15px; color: #C9CED6">Escolha um conjunto inicial. Você liga, desliga e move qualquer overlay depois.</p>
+
+      <div role="radiogroup" aria-label="Conjunto inicial" style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px">
+        <sc-for list="{{packs}}" as="p" hint-placeholder-count="3">
+          <label style="{{p.style}}">
+            <span style="display: flex; align-items: center; gap: 10px">
+              <sc-if value="{{p.sel}}" hint-placeholder-val="{{false}}">
+                <input type="radio" name="pack" checked="checked" style="width: 16px; height: 16px; margin: 0; accent-color: #FF6A2B" />
+              </sc-if>
+              <sc-if value="{{p.notSel}}" hint-placeholder-val="{{true}}">
+                <input type="radio" name="pack" style="width: 16px; height: 16px; margin: 0; accent-color: #FF6A2B" />
+              </sc-if>
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; line-height: 24px">{{p.name}}</span>
+              <span style="flex: 1 1 auto"></span>
+              <sc-if value="{{p.rec}}" hint-placeholder-val="{{false}}">
+                <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: #16241D; color: #3DD68C">Recomendado</span>
+              </sc-if>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #C9CED6">{{p.count}}</span>
+            </span>
+            <span style="display: block; margin-top: 8px; min-height: 40px; font-size: 14px; line-height: 20px; color: #C9CED6">{{p.desc}}</span>
+            <span style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px">
+              <sc-for list="{{p.chips}}" as="ch" hint-placeholder-count="5">
+                <span style="{{ch.style}}">{{ch.code}}</span>
+              </sc-for>
+            </span>
+          </label>
+        </sc-for>
+      </div>
+      <p style="margin: 10px 0 0; font-size: 13px; color: #9AA1AD">Todos os overlays de corrida são grátis. Siglas apagadas: overlays que nascem desligados e você liga quando quiser.</p>
+
+      <section aria-label="Tela dos overlays" style="margin-top: 16px; display: flex; gap: 24px; padding: 16px 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+        <div style="flex: 1 1 auto; min-width: 0">
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; line-height: 22px">Em qual tela os overlays nascem?</h2>
+          <div role="radiogroup" aria-label="Tela dos overlays" style="margin-top: 10px; display: inline-flex; gap: 2px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+            <button type="button" role="radio" aria-checked="true" style="height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: #FF6A2B; color: #2B0E04; font-size: 13px; font-weight: 600; cursor: pointer">Na tela do jogo</button>
+            <button type="button" role="radio" aria-checked="false" style="height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #C9CED6; font-size: 13px; font-weight: 600; cursor: pointer">Tela 1 · 2560×1440 · principal</button>
+            <button type="button" role="radio" aria-checked="false" style="height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #C9CED6; font-size: 13px; font-weight: 600; cursor: pointer">Tela 2 · 5120×1440</button>
+            <button type="button" role="radio" aria-checked="false" style="height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #C9CED6; font-size: 13px; font-weight: 600; cursor: pointer">Tela 3 · 1920×1080</button>
+          </div>
+          <p style="margin: 10px 0 0; font-size: 14px; line-height: 20px; color: #E8EAEE">Com o iRacing fechado, os overlays nascem na tela principal (Tela 1). Se ele abrir em outra tela, o app pergunta uma vez se você quer trazê-los.</p>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #9AA1AD">Dá para mudar depois em Configurações › Tela dos overlays.</p>
+        </div>
+        <div style="flex: 0 0 230px">
+          <div role="img" aria-label="Disposição das telas: a Tela 1, em cima, é a que vale agora" style="position: relative; width: 230px; height: 130px">
+            <span style="position: absolute; left: 15px; top: 0; width: 115px; height: 65px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 5px; border: 2px solid #FF6A2B; background: #261916; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; color: #FF8A57">1</span>
+            <span style="position: absolute; left: 130px; top: 16px; width: 86px; height: 49px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 5px; border: 1px solid #343A46; background: #1D2129; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; color: #C9CED6">3</span>
+            <span style="position: absolute; left: 0; top: 65px; width: 230px; height: 65px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 5px; border: 1px solid #343A46; background: #1D2129; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; color: #C9CED6">2</span>
+          </div>
+          <p style="margin: 6px 0 0; display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9AA1AD"><span style="width: 12px; height: 12px; box-sizing: border-box; border-radius: 3px; border: 2px solid #FF6A2B; background: #261916"></span>tela que vale agora</p>
+        </div>
+      </section>
+    </main>
+
+    <footer style="flex: 0 0 68px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 24px; border-top: 1px solid #2A2F3A; background: #12151B">
+      <button type="button" style="height: 40px; padding: 0 8px; border: 0; background: transparent; color: #FF8A57; font-weight: 600; cursor: pointer">Pular introdução</button>
+      <div style="flex: 1 1 auto"></div>
+      <button type="button" style="height: 44px; min-width: 110px; padding: 0 18px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 15px; cursor: pointer">Voltar</button>
+      <button type="button" style="height: 44px; min-width: 140px; padding: 0 18px; border-radius: 8px; border: 0; background: #FF6A2B; color: #2B0E04; font-weight: 600; font-size: 15px; cursor: pointer">Continuar</button>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":810}}'>
+class Component extends DCLogic {
+renderVals() {
+  var STEPS = [['Início', 'done'], ['Nome', 'done'], ['Jogo', 'done'], ['Overlays', 'now'], ['Preferências', 'next'], ['Pronto', 'next']];
+  var steps = STEPS.map(function (d, i) {
+    var s = d[1];
+    var base = 'width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: \'JetBrains Mono\', monospace; font-size: 12px; font-weight: 500; ';
+    return {
+      label: d[0], mark: s === 'done' ? '✓' : String(i + 1),
+      dot: base + (s === 'done' ? 'background: #16241D; color: #3DD68C' : s === 'now' ? 'background: #FF6A2B; color: #2B0E04' : 'background: #1D2129; color: #C9CED6'),
+      txt: s === 'now' ? 'font-weight: 600; color: #E8EAEE' : 'color: #9AA1AD'
+    };
+  });
+  var ALL = ['STD', 'REL', 'INP', 'FUE', 'SES', 'DLT', 'RAD', 'MAP', 'SEC'];
+  var PACKS = [
+    ['Mínimo', '3 de 9', 'A classificação, quem está perto e o radar: o básico para correr.', ['STD', 'REL', 'RAD'], false, false],
+    ['Essencial', '5 de 9', 'O básico, mais o combustível e o mapa, para corridas normais e multiclasse.', ['STD', 'REL', 'FUE', 'RAD', 'MAP'], true, true],
+    ['Completo', '9 de 9', 'Os 9, com tudo ligado em cada um. Ótimo para conhecer o app e desligar o que não usar.', ALL, false, false]
+  ];
+  var packs = PACKS.map(function (d) {
+    var sel = d[4];
+    return {
+      name: d[0], count: d[1], desc: d[2], sel: sel, notSel: !sel, rec: d[5],
+      style: 'display: block; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; cursor: pointer; border: 1px solid ' + (sel ? '#FF6A2B' : '#2A2F3A') + '; background: ' + (sel ? '#261916' : '#161920'),
+      chips: ALL.map(function (code) {
+        var on = d[3].indexOf(code) >= 0;
+        return { code: code, style: 'width: 28px; height: 20px; box-sizing: border-box; border-radius: 4px; text-align: center; font-family: \'Barlow Condensed\', sans-serif; font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: 0.04em; ' + (on ? 'background: #FF6A2B; border: 1px solid #FF6A2B; color: #2B0E04' : 'background: transparent; border: 1px dashed #5A6170; color: #9AA1AD') };
+      })
+    };
+  });
+  return { steps: steps, packs: packs };
+}
+}
+</script>
+</body>
+</html>

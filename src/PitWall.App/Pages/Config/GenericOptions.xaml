@@ -1,0 +1,126 @@
+<!-- Opções no modelo genérico (Inputs, Sessão e clima, Delta, Radar, Mapa, Setores): as linhas da seção aberta, montadas pelo
+     ViewModel (só as que valem agora: no Mapa, as da visão escolhida). -->
+<UserControl x:Class="PitWall.App.Pages.Config.GenericOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:cfg="clr-namespace:PitWall.App.Pages.Config"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=cfg:GenericConfigViewModel}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <DataTemplate DataType="{x:Type cfg:PillRow}">
+                <HeaderedContentControl Style="{StaticResource DescribedPills}" Header="{Binding Label}"
+                                        ui:Ui.Description="{Binding Description}" ui:Ui.IsChanged="{Binding IsChanged}">
+                    <ItemsControl ItemsSource="{Binding Options}" Style="{StaticResource Pills}" AutomationProperties.Name="{Binding Label}" />
+                </HeaderedContentControl>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type cfg:InfoRow}">
+                <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{Binding Label}">
+                    <TextBlock Text="{Binding Value}" FontSize="13" Foreground="{DynamicResource Text2}" TextWrapping="Wrap"
+                               TextAlignment="Right" />
+                </HeaderedContentControl>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type cfg:HeadingRow}">
+                <TextBlock Text="{Binding Text}" Style="{StaticResource SubHeading}" Margin="2,18,2,2" />
+            </DataTemplate>
+
+            <!-- As opções guardadas da outra visão (Mapa): caixa tracejada, o começo em negrito -->
+            <DataTemplate DataType="{x:Type cfg:NoteRow}">
+                <Border x:Name="StoredNote" Background="{DynamicResource Surface1}" BorderBrush="{DynamicResource BorderStrong}"
+                        BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,14,0,0"
+                        Visibility="{Binding Text, Converter={StaticResource EmptyToCollapsed}}">
+                    <TextBlock ui:Emphasis.Text="{Binding Text}" ui:Emphasis.BoldForeground="{DynamicResource Text}" FontSize="13"
+                               LineHeight="18" Foreground="{DynamicResource Text2}" TextWrapping="Wrap" />
+                </Border>
+            </DataTemplate>
+
+            <!-- Visão do Mapa: os dois cartões lado a lado, com o desenho e a frase -->
+            <DataTemplate DataType="{x:Type cfg:MapViewCards}">
+                <ItemsControl ItemsSource="{Binding Cards}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type cfg:MapViewCard}">
+                            <RadioButton x:Name="Card" GroupName="MapView" IsChecked="{Binding IsSelected}" Cursor="Hand" Margin="0,0,10,0"
+                                         AutomationProperties.Name="{Binding Label}">
+                                <RadioButton.Template>
+                                    <ControlTemplate TargetType="RadioButton">
+                                        <Border x:Name="Bd" CornerRadius="12" BorderThickness="1" Padding="12"
+                                                BorderBrush="{DynamicResource Border}" Background="{DynamicResource Surface1}">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AppAccBg}" />
+                                            </Trigger>
+                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AppAccHi}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </RadioButton.Template>
+                                <StackPanel>
+                                    <!-- O "alterada" desce para a linha de baixo quando não cabe ao lado do nome (espanhol) -->
+                                    <WrapPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
+                                            <Border x:Name="Ring" Width="16" Height="16" CornerRadius="8" BorderThickness="1.5"
+                                                    BorderBrush="{DynamicResource TextFaint}" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                <Ellipse x:Name="Dot" Width="8" Height="8" Fill="Transparent" />
+                                            </Border>
+                                            <TextBlock Text="{Binding Label}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <ui:ChangedMark On="{Binding IsChanged}" />
+                                    </WrapPanel>
+                                    <!-- Os desenhos do canvas: o trecho com a seta e o traçado inteiro -->
+                                    <Viewbox Height="64" Margin="0,8,0,8" Stretch="Uniform">
+                                        <Canvas Width="160" Height="64">
+                                            <Path x:Name="Stretch" Data="M70 64 C74 48 82 40 84 30 C86 18 98 12 112 4" Stroke="{DynamicResource Text2}"
+                                                  StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                            <Path x:Name="Arrow" Data="M80 40 l5 12 h-10 z" Fill="{DynamicResource AppAccText}" Stroke="{DynamicResource Bg}"
+                                                  StrokeThickness="1.5" StrokeLineJoin="Round" />
+                                            <Path x:Name="Whole" Visibility="Collapsed" StrokeThickness="3.5" StrokeLineJoin="Round"
+                                                  Stroke="{DynamicResource TextMuted}"
+                                                  Data="M40 46 C28 46 24 30 36 24 L70 10 C84 5 96 14 104 22 L124 40 C132 48 122 58 112 56 L88 50 C76 47 70 52 58 50 Z" />
+                                            <Ellipse x:Name="WholeDot" Visibility="Collapsed" Width="8" Height="8" Canvas.Left="66" Canvas.Top="6"
+                                                     Fill="{DynamicResource TextMuted}" />
+                                        </Canvas>
+                                    </Viewbox>
+                                    <TextBlock Text="{Binding Description}" FontSize="12" LineHeight="16" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextMuted}" />
+                                </StackPanel>
+                            </RadioButton>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                    <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource AppAccText}" />
+                                    <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource AppAccText}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsNextTurns}" Value="False">
+                                    <Setter TargetName="Stretch" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="Arrow" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="Whole" Property="Visibility" Value="Visible" />
+                                    <Setter TargetName="WholeDot" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ItemsControl ItemsSource="{Binding CurrentGroup.VisibleRows}" Focusable="False" />
+</UserControl>

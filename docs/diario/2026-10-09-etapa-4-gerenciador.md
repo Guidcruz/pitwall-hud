@@ -1,0 +1,11 @@
+# Etapa 4 — Gerenciador (2026-10-09)
+
+Migrada do `docs/08-roadmap-etapas.md` em 2026-11-02, sem reescrever.
+
+_Andamento (2026-10-09): casca, Overlays e Configurações prontas e conferidas na tela; perfis, atalhos e regras com testes (`ProfileManagerTests`, `HotkeyTests`, `SettingsStoreTests`). Notas:_
+- _4.1: bandeja com Abrir, Modo edição, Esconder overlays, Perfil ▸ e Sair; "Fechar para a bandeja" (padrão ligado), "Iniciar com o Windows" (HKCU\…\Run com `--autostart`) e "Iniciar minimizado" (só quando aberto pelo Windows). Rodapé com CPU/RAM medidos do próprio processo. Barra de título e barra de rolagem escuras._
+- _4.2: prontos o grupo recolhível (Abrir/Fechar tudo), chave, caixa, linha de opção com descrição, pílulas, selos, chip de atalho e o botão "Com apoio · N recursos". Com as telas de configuração (2026-10-09) vieram a linha de item com "?" (`OptionItem`), o aviso de opacidade geral (`OpacityNotice`) e a tela genérica com prévia ao vivo e cenários (`OverlayConfigPage`: o overlay de verdade lendo uma corrida de exemplo, `PreviewSource`/`SampleRace`). No WPF, raio "999" vira elipse: pílulas usam `ui:Ui.Pill` (raio = metade da altura)._
+- _4.3: regras automáticas e atalhos ficam no perfil (`docs/01` §Persistência); atalhos regraváveis (clique, Ctrl/Alt + tecla; Esc cancela; Backspace deixa sem atalho; combinação repetida sai da outra ação); "em uso por outro programa" quando o Windows recusa. "Configurar →" fica desabilitado até as telas de configuração de cada overlay. Layout de VR aparece como "Em breve"._
+- _4.4: unidades valem nos overlays (Combustível em litros ou galões; Sessão e Inputs em °C/°F e km/h/mph); taxa padrão das tabelas e modo econômico valem na hora; aceleração por GPU vale ao reabrir. "Restaurar padrões" copia settings.json e perfis para `backups\restaurar-padroes-<data>` antes. Notificações e região de pagamento ficam gravadas para as Etapas 9–10._
+- _4.5: troca automática por carro aparece como "Apoiador" (Etapa 9); "Ctrl+Shift+P" troca para o próximo perfil; trocar de perfil sai do modo edição (gravando as posições no perfil que sai) e reposiciona os overlays._
+- _Ativação, Backup, Ajuda e Sobre mostram o essencial (versão gratuita, pasta de dados, primeiros passos, privacidade e créditos) até as Etapas 8 e 9._

@@ -1,0 +1,49 @@
+<!-- O botão de formato na linha de um item (docs/02, componente 2; docs/03 §9; canvas Config-Standings, L.24): 26 px, o
+     formato escolhido e o chevron; abre a lista dos formatos. Antes, pílulas embaixo do item ligado. DataContext: o
+     OptionEntry da linha. -->
+<UserControl x:Class="PitWall.App.Pages.Config.FormatPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:cfg="clr-namespace:PitWall.App.Pages.Config"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=cfg:OptionEntry}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <ToggleButton x:Name="FormatButton" Content="{Binding FormatLabel}"
+                      IsChecked="{Binding IsFormatOpen, Mode=TwoWay}"
+                      IsHitTestVisible="{Binding IsOpen, ElementName=FormatPopup, Converter={StaticResource InverseBool}}"
+                      AutomationProperties.Name="{Binding FormatName}" ToolTip="{Binding FormatName}">
+            <!-- A dica só com a lista fechada (L.25): aberta, ela cobria o primeiro item -->
+            <ToggleButton.Style>
+                <Style TargetType="ToggleButton" BasedOn="{StaticResource FormatButton}">
+                    <Style.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ToggleButton.Style>
+        </ToggleButton>
+        <Popup x:Name="FormatPopup" PlacementTarget="{Binding ElementName=FormatButton}" Placement="Bottom" VerticalOffset="4"
+               StaysOpen="False" AllowsTransparency="True" IsOpen="{Binding IsFormatOpen, Mode=TwoWay}">
+            <Border Style="{StaticResource MenuPanel}" MinWidth="160">
+                <ItemsControl ItemsSource="{Binding Formats}" Focusable="False" AutomationProperties.Name="{Binding FormatName}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type cfg:ChoiceOption}">
+                            <RadioButton Style="{StaticResource MenuChoice}" Content="{Binding Label}" IsChecked="{Binding IsSelected}"
+                                         IsEnabled="{Binding IsEnabled}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

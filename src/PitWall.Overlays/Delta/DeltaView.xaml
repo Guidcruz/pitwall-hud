@@ -1,0 +1,91 @@
+<!-- Delta (docs/04 §6, mockup Delta.dc.html). Base de 13 px; a escala vem da janela do overlay. -->
+<UserControl x:Class="PitWall.Overlays.Delta.DeltaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:PitWall.Overlays.Delta"
+             xmlns:ui="urn:pitwall-ui"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=local:DeltaViewModel}"
+             FontSize="13" Foreground="#E8EAEE" FontFamily="{DynamicResource FontMono}" FontWeight="Medium"
+             TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+        <Style x:Key="Ui" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource FontUi}" />
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel Width="{Binding BoxWidth}">
+        <!-- Referência e número -->
+        <DockPanel Margin="11.7,7.15,11.7,3.9" LastChildFill="False">
+            <TextBlock Text="{Binding ReferenceText}" Style="{StaticResource Ui}" FontSize="10.4" Foreground="#9AA1AD"
+                       VerticalAlignment="Bottom" Margin="0,0,13,2" TextTrimming="CharacterEllipsis"
+                       Visibility="{Binding ShowReference, Converter={StaticResource Visible}}" />
+            <TextBlock DockPanel.Dock="Right" Text="{Binding Number}" FontWeight="Bold" FontSize="30"
+                       Foreground="{Binding NumberBrush}" VerticalAlignment="Bottom"
+                       Visibility="{Binding ShowNumber, Converter={StaticResource Visible}}" />
+        </DockPanel>
+
+        <!-- Barra a partir do centro: esquerda verde (mais rápido), direita vermelha -->
+        <StackPanel Visibility="{Binding ShowBar, Converter={StaticResource Visible}}">
+            <Border Height="14.3" Margin="11.7,2.6,11.7,6.5" CornerRadius="7.15" Background="#14FFFFFF" ClipToBounds="True">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding LeftRest}" />
+                        <ColumnDefinition Width="{Binding LeftFill}" />
+                        <ColumnDefinition Width="{Binding RightFill}" />
+                        <ColumnDefinition Width="{Binding RightRest}" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="1" Background="{Binding FillBrush}" />
+                    <Border Grid.Column="2" Background="{Binding FillBrush}" />
+                    <Grid Grid.ColumnSpan="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="1" Width="2" HorizontalAlignment="Left" Margin="-1,0,0,0" Background="#E8EAEE" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Grid Margin="11.7,0,11.7,5.2">
+                <TextBlock Text="{Binding RangeMinus}" Style="{StaticResource Ui}" FontSize="10.4" Foreground="#9AA1AD"
+                           HorizontalAlignment="Left" />
+                <TextBlock Text="0" Style="{StaticResource Ui}" FontSize="10.4" Foreground="#9AA1AD" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding RangePlus}" Style="{StaticResource Ui}" FontSize="10.4" Foreground="#9AA1AD"
+                           HorizontalAlignment="Right" />
+            </Grid>
+        </StackPanel>
+
+        <!-- Volta prevista -->
+        <Border BorderBrush="#0FFFFFFF" BorderThickness="0,1,0,0" Padding="11.7,5.85"
+                Visibility="{Binding ShowPredicted, Converter={StaticResource Visible}}">
+            <DockPanel LastChildFill="False">
+                <TextBlock Text="{ui:Tr Dlt.Predicted}" Style="{StaticResource Ui}" FontSize="10.4" Foreground="#9AA1AD"
+                           VerticalAlignment="Center" />
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Predicted}" FontWeight="Bold" />
+            </DockPanel>
+        </Border>
+
+        <!-- Setores -->
+        <ItemsControl ItemsSource="{Binding Sectors}" Margin="11.7,2.6,7.8,9.1"
+                      Visibility="{Binding ShowSectors, Converter={StaticResource Visible}}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="3" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type local:DeltaSectorItem}">
+                    <Border Background="{Binding Background}" CornerRadius="3.25" Padding="0,2.6" Margin="0,0,3.9,0"
+                            Opacity="{Binding Opacity}">
+                        <TextBlock Text="{Binding Text}" Foreground="{Binding Foreground}" FontWeight="Bold" FontSize="10.4"
+                                   HorizontalAlignment="Center" />
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

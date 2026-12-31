@@ -1,0 +1,15 @@
+<!-- Gerado por tools/gen-theme.py a partir de design/tokens.json. Não editar à mão. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <Color x:Key="AppAccTextColor">#CA1649</Color>
+    <SolidColorBrush x:Key="AppAccText" Color="#CA1649" />
+    <Color x:Key="AppAccHiColor">#AA133E</Color>
+    <SolidColorBrush x:Key="AppAccHi" Color="#AA133E" />
+    <Color x:Key="AppAccBgColor">#FFEBF1</Color>
+    <SolidColorBrush x:Key="AppAccBg" Color="#FFEBF1" />
+    <Color x:Key="AppAccBdColor">#EC537E</Color>
+    <SolidColorBrush x:Key="AppAccBd" Color="#EC537E" />
+    <Color x:Key="AppAccBd2Color">#E51953</Color>
+    <SolidColorBrush x:Key="AppAccBd2" Color="#E51953" />
+</ResourceDictionary>

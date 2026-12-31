@@ -1,0 +1,100 @@
+<!-- Opções do Relative (docs/04 §2, mockup Relative.dc.html): o corpo da seção aberta — Carros exibidos, Colunas, Ordem das
+     colunas, Cores e avisos, Informações e a parte própria da Aparência. -->
+<UserControl x:Class="PitWall.App.Pages.Config.RelativeOptions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="urn:pitwall-ui"
+             xmlns:cfg="clr-namespace:PitWall.App.Pages.Config"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=cfg:RelativeConfigViewModel}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ConfigResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- Carros exibidos -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=cars}">
+            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Rel.Cfg.Ahead}"
+                                    ui:Ui.IsChanged="{Binding Changes[relative.ahead]}">
+                <ItemsControl ItemsSource="{Binding Ahead.Options}" Style="{StaticResource Pills}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Rel.Cfg.Behind}"
+                                    ui:Ui.IsChanged="{Binding Changes[relative.behind]}">
+                <ItemsControl ItemsSource="{Binding Behind.Options}" Style="{StaticResource Pills}" />
+            </HeaderedContentControl>
+            <ItemsControl ItemsSource="{Binding CarSwitches}" Focusable="False" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <!-- Colunas -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=columns}">
+            <ContentControl Content="{Binding ColumnNamesSwitch}" Focusable="False" Margin="0,0,0,8" />
+            <ItemsControl ItemsSource="{Binding Columns}" Focusable="False" />
+            <TextBlock Text="{ui:Tr Rel.Cfg.RatingNote}" Style="{StaticResource Note}" />
+        </StackPanel>
+
+        <!-- Ordem das colunas -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=order}">
+            <TextBlock Text="{ui:Tr Rel.Cfg.OrderNote}" Style="{StaticResource Note}" Margin="2,0,2,8" />
+            <Border Background="{DynamicResource Inset}" BorderBrush="{DynamicResource BorderSoft}" BorderThickness="1"
+                    CornerRadius="8" Padding="8,6" Margin="0,0,0,8">
+                <ItemsControl ItemsSource="{Binding OrderEditor.Chips}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource AppAccBg}" CornerRadius="5" Padding="7,2" Margin="0,2,4,2">
+                                <TextBlock Text="{Binding}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AppAccText}" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+            <ItemsControl ItemsSource="{Binding OrderEditor.Rows}" ItemTemplate="{StaticResource OrderRowTemplate}" Focusable="False" />
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                <Button Style="{StaticResource Button.Small}" Content="{ui:Tr Std.Cfg.ResetOrder}" Command="{Binding ResetOrderCommand}" />
+                <ui:ChangedMark Margin="10,0,0,0" On="{Binding Changes[relative.columnOrder]}" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Cores e avisos -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=colors}">
+            <ItemsControl ItemsSource="{Binding ColorSwitches}" Focusable="False" />
+            <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Rel.Cfg.WarnFrom}" Margin="0,8,0,0"
+                                    ui:Ui.IsChanged="{Binding Changes[relative.fasterClassWarningSec]}">
+                <ItemsControl ItemsSource="{Binding WarnSeconds.Options}" Style="{StaticResource Pills}" />
+            </HeaderedContentControl>
+        </StackPanel>
+
+        <!-- Informações da sessão -->
+        <StackPanel Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=info}">
+            <ContentControl Content="{Binding TitleSwitch}" Focusable="False" />
+            <!-- Os itens são uma opção só (uma lista): o "alterada" ao lado do primeiro subtítulo -->
+            <DockPanel>
+                <ui:ChangedMark DockPanel.Dock="Right" Margin="10,12,6,4" On="{Binding Changes[relative.info]}" />
+                <TextBlock Text="{ui:Tr Std.Cfg.InfoTop}" Style="{StaticResource SubHeading}" />
+            </DockPanel>
+            <ItemsControl ItemsSource="{Binding Info.Top}" ItemTemplate="{StaticResource OrderRowTemplate}" Focusable="False" />
+            <TextBlock Text="{ui:Tr Std.Cfg.InfoBottom}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding Info.Bottom}" ItemTemplate="{StaticResource OrderRowTemplate}" Focusable="False" />
+            <TextBlock Text="{ui:Tr Std.Cfg.InfoHidden}" Style="{StaticResource SubHeading}" />
+            <ItemsControl ItemsSource="{Binding Info.Hidden}" ItemTemplate="{StaticResource OrderRowTemplate}" Focusable="False" />
+        </StackPanel>
+
+        <!-- Aparência (depois da opacidade e da escala, que são da página) -->
+        <HeaderedContentControl Style="{StaticResource LabeledPills}" Header="{ui:Tr Cfg.RefreshRate}"
+                                ui:Ui.IsChanged="{Binding Changes[relative.refreshHz]}"
+                                Visibility="{Binding CurrentKey, Converter={StaticResource EqualsVisibility}, ConverterParameter=look}">
+            <ItemsControl ItemsSource="{Binding RateChoices.Options}" Style="{StaticResource Pills}" />
+        </HeaderedContentControl>
+    </StackPanel>
+</UserControl>

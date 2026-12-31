@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gerenciador de overlays</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0F13}
+a{color:var(--acc)}a:hover{color:var(--acc-hi)}
+[stroke="#F5A524"]{stroke:var(--acc)}[fill="#F5A524"]{fill:var(--acc)}[stroke="#1A1204"]{stroke:var(--acc-on)}[fill="#1A1204"]{fill:var(--acc-on)}
+button{font:inherit}
+</style>
+</helmet>
+<div style="--acc: {{acc.c}}; --acc-hi: {{acc.hi}}; --acc-on: {{acc.on}}; --acc-bg: {{acc.bg}}; --acc-bd: {{acc.bd}}; --acc-bd2: {{acc.bd2}}; --acc-card: {{acc.card}}; min-height: 900px; background: #0D0F13; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid #2A2F3A; background: #12151B">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 30px; height: 30px; border-radius: 7px; background: var(--acc); display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"></path><path d="M4 12h10"></path><path d="M4 6h16"></path></svg>
+      </div>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.04em">PITWALL<span style="color: var(--acc)">HUD</span></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #16241D; color: #3DD68C; font-size: 13px; font-weight: 600">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span>
+      {{gameStatus}}
+    </div>
+    <div style="font-size: 13px; color: #9AA1AD">Interlagos – Grand Prix · Corrida · 32 pilotos</div>
+    <div style="flex: 1 1 0"></div>
+    <button type="button" onClick="{{go.activation}}" style="{{headLicStyle}}">{{headLicTxt}}</button>
+    <a href="InGame.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; background: var(--acc); color: var(--acc-on); font-weight: 600; text-decoration: none; min-height: 24px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3"></path><path d="M9 5l3-3 3 3"></path><path d="M15 19l-3 3-3-3"></path><path d="M19 9l3 3-3 3"></path><path d="M2 12h20"></path><path d="M12 2v20"></path></svg>
+      {{t.head.edit}}
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: 0.75">Ctrl+Shift+E</span>
+    </a>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; flex: 1 1 auto">
+
+    <nav aria-label="Seções" style="flex: 1 1 200px; max-width: 240px; padding: 14px 14px 20px; border-right: 1px solid #2A2F3A; background: #12151B; display: flex; flex-direction: column; gap: 4px">
+      <span style="margin: 14px 12px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6C7380">{{t.grp.config}}</span>
+      <button type="button" onClick="{{go.overlays}}" aria-current="{{cur.overlays}}" style="{{nav.overlays}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+        <span style="flex: 1 1 auto">{{t.nav.overlays}}</span>
+      </button>
+      <button type="button" onClick="{{go.settings}}" aria-current="{{cur.settings}}" style="{{nav.settings}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.4 9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+        <span style="flex: 1 1 auto">{{t.nav.settings}}</span>
+      </button>
+      <span style="margin: 14px 12px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6C7380">{{t.grp.data}}</span>
+      <button type="button" onClick="{{go.activation}}" aria-current="{{cur.activation}}" style="{{nav.activation}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2L20 3"></path><path d="M16 7l3 3"></path><path d="M14 9l2 2"></path></svg>
+        <span style="flex: 1 1 auto">{{t.nav.activation}}</span>
+        <span style="{{licBadgeStyle}}">{{licBadge}}</span>
+      </button>
+      <button type="button" onClick="{{go.backup}}" aria-current="{{cur.backup}}" style="{{nav.backup}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+        <span style="flex: 1 1 auto">{{t.nav.backup}}</span>
+      </button>
+      <span style="margin: 14px 12px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6C7380">{{t.grp.support}}</span>
+      <button type="button" onClick="{{go.help}}" aria-current="{{cur.help}}" style="{{nav.help}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"></path><path d="M12 17.5h.01"></path></svg>
+        <span style="flex: 1 1 auto">{{t.nav.help}}</span>
+      </button>
+      <button type="button" onClick="{{go.about}}" aria-current="{{cur.about}}" style="{{nav.about}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5h.01"></path></svg>
+        <span style="flex: 1 1 auto">{{t.nav.about}}</span>
+        <span style="font-size: 11px; color: #6C7380; font-family: 'JetBrains Mono', monospace">v0.1</span>
+      </button>
+      <div style="flex: 1 1 auto"></div>
+      <div style="padding: 12px; border-radius: 8px; background: #161920; font-size: 12px; color: #9AA1AD; line-height: 1.5">
+        <div style="font-family: 'JetBrains Mono', monospace; color: #E8EAEE">CPU 0,4% · RAM 38 MB</div>
+        Atualização: 60 Hz (inputs) / 10 Hz (tabelas)
+      </div>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px; display: flex; flex-direction: column; gap: 22px">
+      <sc-if value="{{v.overlays}}" hint-placeholder-val="{{true}}">
+
+      <section id="perfis" aria-labelledby="perfil-h" style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <h2 id="perfil-h" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Perfil ativo</h2>
+          <div role="group" aria-label="Perfis" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; background: #161920; border: 1px solid #2A2F3A; border-radius: 10px">
+            <sc-for list="{{profiles}}" as="p" hint-placeholder-count="3">
+              <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="{{p.style}}">{{p.label}}</button>
+            </sc-for>
+          </div>
+          <button type="button" onClick="{{addProfile}}" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 14px; cursor: pointer">+ Novo perfil</button>
+          <button type="button" onClick="{{toggleProfMgr}}" aria-expanded="{{profMgrOpen}}" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; font-size: 14px; cursor: pointer">Gerenciar</button>
+          <span style="font-size: 13px; color: #9AA1AD">{{profCount}}</span>
+        </div>
+        <sc-if value="{{profMgrOpen}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+            <sc-for list="{{profRows}}" as="pr" hint-placeholder-count="3">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                <span style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 15px; font-weight: 600">{{pr.label}}</span>
+                  <span style="font-size: 12px; color: #9AA1AD">{{pr.meta}}</span>
+                </span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #C9CED6">
+                  Carros: <strong>{{pr.cars}}</strong>
+                  <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 5px; border-radius: 999px; background: var(--acc-bg); color: var(--acc)">Apoiador</span>
+                </span>
+                <button type="button" style="min-height: 34px; padding: 4px 10px; border-radius: 7px; border: 1px solid #343A46; background: transparent; color: #E8EAEE; font-size: 13px; cursor: pointer">Renomear</button>
+                <button type="button" onClick="{{pr.dup}}" style="min-height: 34px; padding: 4px 10px; border-radius: 7px; border: 1px solid #343A46; background: transparent; color: #E8EAEE; font-size: 13px; cursor: pointer">Duplicar</button>
+                <button type="button" onClick="{{pr.del}}" aria-label="{{pr.delLabel}}" style="{{pr.delStyle}}">Excluir</button>
+              </div>
+            </sc-for>
+            <p style="margin: 2px 2px 0; font-size: 12px; color: #9AA1AD; line-height: 1.5">{{profNote}}</p>
+          </div>
+        </sc-if>
+      </section>
+
+      <section id="overlays" aria-labelledby="ov-h" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px">
+          <h1 id="ov-h" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.01em">Overlays</h1>
+          <span style="font-size: 14px; color: #9AA1AD">{{activeCount}} de 8 ativos · ligue, desligue e configure cada janela</span>
+        </div>
+
+        <section aria-labelledby="ga-h" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 16px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px">
+            <h2 id="ga-h" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700">Aparência geral</h2>
+            <span style="font-size: 13px; color: #9AA1AD">{{gOpDesc}}</span>
+          </div>
+          <button type="button" onClick="{{toggleGOp}}" aria-pressed="{{gOpOn}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 4px 4px 0; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; font-size: 14px">
+            Mesma opacidade em todos
+            <span style="{{gOpTrack}}"><span style="{{gOpKnob}}"></span></span>
+          </button>
+          <sc-if value="{{gOpOn}}" hint-placeholder-val="{{true}}">
+            <div role="group" aria-label="Opacidade geral" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+              <sc-for list="{{gOpOpts}}" as="o" hint-placeholder-count="4">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px">
+          <sc-for list="{{overlays}}" as="o" hint-placeholder-count="8">
+            <article style="{{o.cardStyle}}">
+              <div style="display: flex; align-items: flex-start; gap: 12px">
+                <div style="{{o.iconStyle}}">{{o.short}}</div>
+                <div style="flex: 1 1 auto; min-width: 0">
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+                    <h3 style="margin: 0; font-size: 17px; font-weight: 600">{{o.name}}</h3>
+                    <span style="{{o.badgeStyle}}">{{o.status}}</span>
+                  </div>
+                  <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #9AA1AD">{{o.desc}}</p>
+                </div>
+                <button type="button" onClick="{{o.toggle}}" aria-pressed="{{o.on}}" aria-label="{{o.toggleLabel}}" style="{{o.trackStyle}}">
+                  <span style="{{o.knobStyle}}"></span>
+                </button>
+              </div>
+              <sc-if value="{{o.hasPlus}}" hint-placeholder-val="{{false}}">
+                <div style="margin-top: 12px">
+                  <button type="button" onClick="{{o.togglePlus}}" aria-expanded="{{o.plusOpen}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--acc-bd); background: #1A1710; color: var(--acc); font-size: 12px; font-weight: 600; cursor: pointer">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{o.plusChev}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                    {{o.plusBtn}}
+                  </button>
+                  <sc-if value="{{o.plusOpen}}" hint-placeholder-val="{{false}}">
+                    <ul style="list-style: none; margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: #1A1710; border: 1px solid #3A2F18; display: flex; flex-direction: column; gap: 8px">
+                      <sc-for list="{{o.plusItems}}" as="pi" hint-placeholder-count="2">
+                        <li style="display: flex; flex-direction: column; gap: 1px">
+                          <span style="font-size: 13px; font-weight: 600; color: #E8EAEE">{{pi.t}}</span>
+                          <span style="font-size: 12px; line-height: 1.45; color: #9AA1AD">{{pi.d}}</span>
+                        </li>
+                      </sc-for>
+                      <li style="font-size: 12px; color: #C9CED6">{{o.plusFoot}}</li>
+                    </ul>
+                  </sc-if>
+                </div>
+              </sc-if>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #262B35; font-size: 12px; color: #9AA1AD">
+                <span style="display: inline-flex; align-items: center; gap: 6px">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M8 14h8"></path></svg>
+                  <span style="font-family: 'JetBrains Mono', monospace; color: #C9CED6">{{o.hotkey}}</span>
+                </span>
+                <span>{{o.rule}}</span>
+                <span style="flex: 1 1 auto"></span>
+                <sc-if value="{{o.isStandings}}" hint-placeholder-val="{{false}}">
+                  <a href="{{o.cfgHref}}" style="font-weight: 600; font-size: 13px; text-decoration: none">Configurar →</a>
+                </sc-if>
+                <sc-if value="{{o.notStandings}}" hint-placeholder-val="{{true}}">
+                  <span style="font-weight: 600; font-size: 13px; color: #6C7380">Configurar</span>
+                </sc-if>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-labelledby="ex2-h" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px">
+          <h2 id="ex2-h" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px">Extras de apoiador</h2>
+          <span style="font-size: 14px; color: #9AA1AD">{{extrasNote}}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px">
+          <sc-for list="{{extras}}" as="e" hint-placeholder-count="3">
+            <article style="{{e.cardStyle}}">
+              <div style="display: flex; align-items: flex-start; gap: 12px">
+                <div style="{{e.iconStyle}}">{{e.short}}</div>
+                <div style="flex: 1 1 auto; min-width: 0">
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+                    <h3 style="margin: 0; font-size: 17px; font-weight: 600">{{e.name}}</h3>
+                    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--acc-bg); color: var(--acc)">Apoiador</span>
+                  </div>
+                  <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #9AA1AD">{{e.desc}}</p>
+                </div>
+                <sc-if value="{{e.unlocked}}" hint-placeholder-val="{{false}}">
+                  <button type="button" onClick="{{e.toggle}}" aria-pressed="{{e.on}}" aria-label="{{e.toggleLabel}}" style="{{e.trackStyle}}"><span style="{{e.knobStyle}}"></span></button>
+                </sc-if>
+              </div>
+              <sc-if value="{{e.locked}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #262B35">
+                  <span style="flex: 1 1 auto; font-size: 12px; color: #9AA1AD">Para apoiadores, quando ficar pronto</span>
+                  <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #262B35; color: #C9CED6">Em breve</span>
+                </div>
+              </sc-if>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px">
+
+        <section id="regras" aria-labelledby="rg-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <h2 id="rg-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Regras automáticas</h2>
+          <p style="margin: 0 0 12px; font-size: 13px; color: #9AA1AD">Valem para todos os overlays, salvo exceções em cada um.</p>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+            <sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
+              <li>
+                <button type="button" onClick="{{r.toggle}}" aria-pressed="{{r.on}}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 8px; min-height: 44px; border: 0; border-radius: 8px; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="{{r.boxStyle}}">
+                    <sc-if value="{{r.on}}" hint-placeholder-val="{{true}}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+                    </sc-if>
+                  </span>
+                  <span style="font-size: 14px">{{r.label}}</span>
+                </button>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+
+        <section id="atalhos" aria-labelledby="at-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <h2 id="at-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Atalhos globais</h2>
+          <p style="margin: 0 0 12px; font-size: 13px; color: #9AA1AD">Funcionam com o jogo em foco. Clique para regravar.</p>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #262B35">
+              <span>Entrar / sair do modo edição</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #232833; border: 1px solid #343A46">Ctrl+Shift+E</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #262B35">
+              <span>Esconder / mostrar todos</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #232833; border: 1px solid #343A46">Ctrl+Shift+H</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #262B35">
+              <span>Próximo perfil</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #232833; border: 1px solid #343A46">Ctrl+Shift+P</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0">
+              <span>Standings: alternar modo multiclasse</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #232833; border: 1px solid #343A46">Ctrl+Shift+M</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+      </sc-if>
+      <sc-if value="{{v.settings}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.01em">{{t.nav.settings}}</h1>
+          <div style="display: flex; gap: 6px">
+            <button type="button" onClick="{{openAllSet}}" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">{{t.openAll}}</button>
+            <button type="button" onClick="{{closeAllSet}}" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">{{t.closeAll}}</button>
+          </div>
+        </div>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkStart.toggle}}" aria-expanded="{{bkStart.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkStart.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em">{{t.set.start}}</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkStart.count}}</span>
+          </button>
+          <sc-if value="{{bkStart.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 14px">
+              <sc-for list="{{startSw}}" as="w" hint-placeholder-count="3">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkTheme.toggle}}" aria-expanded="{{bkTheme.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkTheme.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em">{{t.set.theme}}</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkTheme.count}}</span>
+          </button>
+          <sc-if value="{{bkTheme.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 14px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; padding: 10px 2px; border-top: 1px solid #222731">
+                <span style="display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 15px">{{t.set.accent}}</span>
+                  <span style="font-size: 12px; color: #9AA1AD">{{t.set.accentDesc}}</span>
+                </span>
+                <div role="radiogroup" aria-label="{{t.set.accent}}" style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{accentOpts}}" as="o" hint-placeholder-count="5">
+                    <button type="button" role="radio" aria-checked="{{o.sel}}" aria-label="{{o.label}}" title="{{o.label}}" onClick="{{o.pick}}" style="{{o.style}}">
+                      <span style="{{o.dot}}"></span>
+                      <span style="font-size: 13px">{{o.label}}</span>
+                      <sc-if value="{{o.sup}}" hint-placeholder-val="{{false}}"><span style="font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 5px; border-radius: 999px; background: #262B35; color: #C9CED6">Apoiador</span></sc-if>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-for list="{{themeRows}}" as="g" hint-placeholder-count="1">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="2">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkLang.toggle}}" aria-expanded="{{bkLang.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkLang.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em">{{t.set.lang}}</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkLang.count}}</span>
+          </button>
+          <sc-if value="{{bkLang.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 14px">
+              <sc-for list="{{langRows}}" as="g" hint-placeholder-count="3">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkUnits.toggle}}" aria-expanded="{{bkUnits.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkUnits.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em">{{t.set.units}}</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkUnits.count}}</span>
+          </button>
+          <sc-if value="{{bkUnits.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 14px">
+              <sc-for list="{{unitRows}}" as="g" hint-placeholder-count="3">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkPerf.toggle}}" aria-expanded="{{bkPerf.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkPerf.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em">{{t.set.perf}}</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkPerf.count}}</span>
+          </button>
+          <sc-if value="{{bkPerf.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 14px">
+              <sc-for list="{{perfRows}}" as="g" hint-placeholder-count="3">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 2px; border-top: 1px solid #222731">
+                  <span style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 15px">{{g.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{g.desc}}</span>
+                  </span>
+                  <div role="group" aria-label="{{g.label}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                    <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-for list="{{perfSw}}" as="w" hint-placeholder-count="3">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkNotif.toggle}}" aria-expanded="{{bkNotif.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkNotif.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em">{{t.set.notif}}</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkNotif.count}}</span>
+          </button>
+          <sc-if value="{{bkNotif.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 14px">
+              <sc-for list="{{notifSw}}" as="w" hint-placeholder-count="3">
+                <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 2px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                    <span style="font-size: 15px">{{w.label}}</span>
+                    <span style="font-size: 12px; color: #9AA1AD">{{w.desc}}</span>
+                  </span>
+                  <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </section>
+        <section style="flex: 0 0 auto; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <button type="button" onClick="{{bkData.toggle}}" aria-expanded="{{bkData.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{bkData.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em">{{t.set.data}}</span>
+            <span style="font-size: 12px; color: #9AA1AD; text-align: right">{{bkData.count}}</span>
+          </button>
+          <sc-if value="{{bkData.open}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 16px 14px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 2px; border-top: 1px solid #222731">
+                <span style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 15px">{{t.set.folder}}</span>
+                  <span style="font-size: 12px; color: #9AA1AD; font-family: 'JetBrains Mono', monospace">Documentos\PitWallHUD</span>
+                </span>
+                <button type="button" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">{{t.set.openFolder}}</button>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 2px; border-top: 1px solid #222731">
+                <span style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 15px">{{t.set.reset}}</span>
+                  <span style="font-size: 12px; color: #9AA1AD">{{t.set.resetDesc}}</span>
+                </span>
+                <button type="button" style="min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #7A2E2E; background: transparent; color: #FF9A9A; font-weight: 600; cursor: pointer">{{t.set.resetBtn}}</button>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
+      <sc-if value="{{v.activation}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.01em">{{t.nav.activation}}</h1>
+          <p style="margin: 0; font-size: 14px; color: #9AA1AD; line-height: 1.5; max-width: 760px">{{t.act.intro}}</p>
+        </div>
+
+        <section aria-labelledby="st-h" style="{{statusCardStyle}}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+            <div style="{{statusIconStyle}}">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6.1 5.4 5.4 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9z"></path></svg>
+            </div>
+            <div style="flex: 1 1 260px; min-width: 0">
+              <h2 id="st-h" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700">{{licTitle}}</h2>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #9AA1AD">{{licDesc}}</p>
+            </div>
+            <sc-if value="{{activated}}" hint-placeholder-val="{{false}}">
+              <button type="button" onClick="{{deactivate}}" style="min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">{{t.act.deactivate}}</button>
+            </sc-if>
+          </div>
+        </section>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px">
+          <section aria-labelledby="cmp-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+            <h2 id="cmp-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">{{t.act.cmpTitle}}</h2>
+            <p style="margin: 0 0 12px; font-size: 13px; color: #9AA1AD; line-height: 1.5">{{t.act.cmpSub}}</p>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; font-size: 14px">
+              <span style="padding: 6px 0; font-size: 12px; color: #9AA1AD"></span>
+              <span style="padding: 6px 0; font-size: 12px; font-weight: 600; color: #9AA1AD; text-align: center">{{t.act.free}}</span>
+              <span style="padding: 6px 0; font-size: 12px; font-weight: 600; color: var(--acc); text-align: center">{{t.act.pro}}</span>
+              <sc-for list="{{tiers}}" as="tier" hint-placeholder-count="7">
+                <span style="padding: 9px 0; border-top: 1px solid #262B35">{{tier.label}}</span>
+                <span style="{{tier.freeStyle}}">{{tier.free}}</span>
+                <span style="{{tier.proStyle}}">{{tier.pro}}</span>
+              </sc-for>
+            </div>
+          </section>
+
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <section aria-labelledby="buy-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+              <h2 id="buy-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">{{t.act.buyTitle}}</h2>
+              <p style="margin: 0 0 12px; font-size: 13px; color: #9AA1AD; line-height: 1.5">{{t.act.buySub}}</p>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; padding: 8px 10px; border-radius: 8px; background: #12151B; border: 1px solid #262B35; font-size: 13px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18"></path><path d="M12 3a14 14 0 0 0 0 18"></path></svg>
+                <span style="flex: 1 1 auto; color: #C9CED6">{{regionLine}}</span>
+              <div role="group" aria-label="Região" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                <sc-for list="{{regionOpts}}" as="o" hint-placeholder-count="3">
+                  <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                </sc-for>
+              </div>
+              </div>
+
+              <span style="display: block; margin-bottom: 6px; font-size: 13px; color: #9AA1AD">{{t.act.amount}}</span>
+              <div role="group" aria-label="Valor" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                <sc-for list="{{amounts}}" as="o" hint-placeholder-count="3">
+                  <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                </sc-for>
+              </div>
+              <p style="margin: 6px 0 0; font-size: 13px; color: #C9CED6">{{fxLine}}</p>
+
+              <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 16px; border-radius: 10px; border: 0; background: var(--acc); color: var(--acc-on); font-weight: 700; font-size: 16px; cursor: pointer; width: 100%; margin-top: 16px">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"></path><path d="M6 2v2"></path><path d="M10 2v2"></path><path d="M14 2v2"></path></svg>
+                {{payBtn}}
+              </button>
+              <p style="margin: 8px 0 0; font-size: 12px; color: #C9CED6; text-align: center">{{payMethodsLine}}</p>
+              <p style="margin: 8px 0 0; font-size: 12px; color: #9AA1AD; line-height: 1.5">{{payNote}}</p>
+            </section>
+
+            <section aria-labelledby="key-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+              <h2 id="key-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">{{t.act.keyTitle}}</h2>
+              <div role="group" aria-label="{{t.act.keyTitle}}" style="display: inline-flex; gap: 4px; margin: 6px 0 10px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+                <sc-for list="{{keyModes}}" as="o" hint-placeholder-count="2">
+                  <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                </sc-for>
+              </div>
+              <sc-if value="{{keyByText}}" hint-placeholder-val="{{true}}">
+                <label for="lic-key" style="display: block; margin: 0 0 6px; font-size: 13px; color: #9AA1AD">{{t.act.keyLabel}}</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <input id="lic-key" type="text" placeholder="PWHD-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" style="flex: 1 1 220px; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #343A46; background: #0F1116; color: #E8EAEE; font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0.04em">
+                  <button type="button" onClick="{{activate}}" style="min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 0; background: var(--acc); color: var(--acc-on); font-weight: 600; cursor: pointer">{{t.act.activate}}</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{keyByFile}}" hint-placeholder-val="{{false}}">
+                <button type="button" onClick="{{activate}}" style="width: 100%; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; border: 2px dashed #3A404C; background: #12151B; color: #C9CED6; cursor: pointer">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><circle cx="12" cy="14" r="2"></circle><path d="M12 16v2"></path></svg>
+                  <span style="font-size: 14px; font-weight: 600">{{t.act.fileDrop}}</span>
+                </button>
+              </sc-if>
+              <p style="margin: 10px 0 0; font-size: 12px; color: #9AA1AD; line-height: 1.5">{{keyNote}}</p>
+            </section>
+          </div>
+        </div>
+
+        <sc-if value="{{activated}}" hint-placeholder-val="{{false}}">
+          <section aria-labelledby="pc-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+            <h2 id="pc-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">PCs ativados · 2 de 3</h2>
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: 14px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #12151B; border: 1px solid var(--acc-bd)">
+                <span style="flex: 1 1 auto; font-weight: 600">Este PC <span style="font-weight: 400; color: #9AA1AD">· [NOME DO PC]</span></span>
+                <span style="font-size: 12px; color: #9AA1AD">ativado hoje</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                <span style="flex: 1 1 auto">[OUTRO PC]</span>
+                <span style="font-size: 12px; color: #9AA1AD">visto há 12 dias</span>
+                <button type="button" style="min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid #343A46; background: transparent; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Liberar</button>
+              </div>
+            </div>
+          </section>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{v.backup}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.01em">Backup</h1>
+          <p style="margin: 0; font-size: 14px; color: #9AA1AD; line-height: 1.5; max-width: 760px">Exporte suas configurações para um arquivo, leve para outro PC ou compartilhe um layout. Os backups automáticos ficam numa pasta local, que pode ser uma pasta sincronizada (OneDrive, Google Drive…).</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px">
+          <section aria-labelledby="ex-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+            <h2 id="ex-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Exportar</h2>
+            <p style="margin: 0 0 12px; font-size: 13px; color: #9AA1AD; line-height: 1.5">Escolha o que vai no arquivo <span style="font-family: 'JetBrains Mono', monospace; color: #C9CED6">.pwhud</span>.</p>
+            <sc-for list="{{exportItems}}" as="x" hint-placeholder-count="4">
+              <button type="button" onClick="{{x.toggle}}" aria-pressed="{{x.on}}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 6px; min-height: 44px; border: 0; border-radius: 8px; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+                <span style="{{x.boxStyle}}"><sc-if value="{{x.on}}" hint-placeholder-val="{{true}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></sc-if></span>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">{{x.label}}</span><span style="font-size: 12px; color: #9AA1AD">{{x.desc}}</span></span>
+              </button>
+            </sc-for>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+              <button type="button" style="min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 0; background: var(--acc); color: var(--acc-on); font-weight: 600; cursor: pointer">Exportar arquivo</button>
+              <button type="button" style="min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">Exportar só o perfil atual</button>
+            </div>
+          </section>
+
+          <section aria-labelledby="im-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+            <h2 id="im-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Importar</h2>
+            <p style="margin: 0 0 12px; font-size: 13px; color: #9AA1AD; line-height: 1.5">Antes de aplicar, o app mostra o que tem no arquivo e o que vai mudar.</p>
+            <button type="button" style="width: 100%; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; border: 2px dashed #3A404C; background: #12151B; color: #C9CED6; cursor: pointer">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+              <span style="font-size: 14px; font-weight: 600">Arraste um arquivo .pwhud ou clique para escolher</span>
+            </button>
+            <span style="display: block; margin: 14px 0 6px; font-size: 13px; color: #9AA1AD">Ao importar</span>
+            <div role="group" aria-label="Modo de importação" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+              <sc-for list="{{importModes}}" as="o" hint-placeholder-count="3">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+              </sc-for>
+            </div>
+            <p style="margin: 8px 0 0; font-size: 12px; color: #9AA1AD; line-height: 1.5">{{importModeDesc}}</p>
+          </section>
+        </div>
+
+        <section aria-labelledby="ab-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <div style="flex: 1 1 260px">
+              <h2 id="ab-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Backup automático</h2>
+              <p style="margin: 0; font-size: 13px; color: #9AA1AD">Mantém os últimos 10 backups. Pasta: <span style="font-family: 'JetBrains Mono', monospace; color: #C9CED6">Documentos\PitWallHUD\Backups</span></p>
+            </div>
+            <button type="button" onClick="{{toggleAuto}}" aria-pressed="{{autoOn}}" aria-label="Backup automático" style="{{autoTrack}}"><span style="{{autoKnob}}"></span></button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px">
+            <span style="font-size: 14px">Frequência</span>
+            <div role="group" aria-label="Frequência" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+              <sc-for list="{{autoFreq}}" as="o" hint-placeholder-count="3">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+              </sc-for>
+            </div>
+            <span style="flex: 1 1 auto"></span>
+            <button type="button" style="min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">Alterar pasta</button>
+          </div>
+
+          <h3 style="margin: 18px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA1AD">Backups recentes</h3>
+          <div style="overflow-x: auto">
+            <div style="min-width: 520px; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+              <sc-for list="{{backups}}" as="b" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px; background: #12151B; border: 1px solid #262B35">
+                  <span style="width: 150px; font-family: 'JetBrains Mono', monospace; font-size: 13px">{{b.date}}</span>
+                  <span style="{{b.kindStyle}}">{{b.kind}}</span>
+                  <span style="flex: 1 1 auto; color: #9AA1AD; font-size: 13px">{{b.note}}</span>
+                  <span style="width: 60px; text-align: right; color: #9AA1AD; font-size: 13px">{{b.size}}</span>
+                  <button type="button" style="min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #343A46; background: transparent; color: #E8EAEE; font-size: 13px; font-weight: 600; cursor: pointer">Restaurar</button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <p style="margin: 10px 0 0; font-size: 12px; color: #9AA1AD">Antes de restaurar ou importar, o app sempre cria um backup do estado atual.</p>
+        </section>
+      </sc-if>
+      <sc-if value="{{v.help}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.01em">Ajuda</h1>
+          <label for="help-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar na ajuda</label>
+          <div style="position: relative; max-width: 620px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 14px; top: 13px" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+            <input id="help-q" type="search" placeholder="Buscar: tela cheia, VR, atalhos, FPS…" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 14px 0 42px; border-radius: 10px; border: 1px solid #343A46; background: #12151B; color: #E8EAEE; font-size: 15px">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px">
+          <sc-for list="{{guides}}" as="g" hint-placeholder-count="4">
+            <a href="#ajuda" style="display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A; text-decoration: none; color: #E8EAEE">
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; color: var(--acc)">{{g.title}}</span>
+              <span style="font-size: 13px; color: #9AA1AD; line-height: 1.45">{{g.desc}}</span>
+            </a>
+          </sc-for>
+        </div>
+
+        <section aria-labelledby="faq-h" style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px">
+            <h2 id="faq-h" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD; font-weight: 600">Perguntas frequentes</h2>
+            <div role="group" aria-label="Filtrar por jogo" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+              <sc-for list="{{faqFilters}}" as="o" hint-placeholder-count="3">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-for list="{{faqGroups}}" as="fg" hint-placeholder-count="2">
+            <section style="border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+              <button type="button" onClick="{{fg.toggle}}" aria-expanded="{{fg.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{fg.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                <span style="flex: 1 1 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px">{{fg.title}}</span>
+                <span style="font-size: 12px; color: #9AA1AD">{{fg.count}}</span>
+              </button>
+              <sc-if value="{{fg.open}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px 14px">
+                  <p style="margin: 0 2px 4px; font-size: 13px; color: #9AA1AD">{{fg.desc}}</p>
+                <sc-for list="{{fg.items}}" as="q" hint-placeholder-count="3">
+                  <div style="border-radius: 10px; background: #12151B; border: 1px solid #262B35">
+                    <button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; border: 0; background: transparent; color: #E8EAEE; cursor: pointer; text-align: left">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA1AD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="{{q.chevStyle}}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                      <span style="flex: 1 1 auto; font-size: 15px; font-weight: 600">{{q.q}}</span>
+                    </button>
+                    <sc-if value="{{q.open}}" hint-placeholder-val="{{false}}">
+                      <p style="margin: 0; padding: 0 16px 16px 38px; font-size: 14px; color: #B6BCC7; line-height: 1.55">{{q.a}}</p>
+                    </sc-if>
+                  </div>
+                </sc-for>
+                </div>
+              </sc-if>
+            </section>
+          </sc-for>
+          <p style="margin: 0; font-size: 12px; color: #9AA1AD">Cada jogo suportado ganha o seu grupo aqui. Quando um jogo não está instalado, o grupo dele fica no fim da lista.</p>
+        </section>
+
+        <section aria-labelledby="sup-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <h2 id="sup-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Precisa de mais ajuda?</h2>
+          <p style="margin: 0 0 12px; font-size: 13px; color: #9AA1AD; line-height: 1.5">O relatório de diagnóstico junta versão do app, configurações e o log das últimas sessões num arquivo .zip. Não inclui dados pessoais nem chave de ativação.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" style="min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 0; background: var(--acc); color: var(--acc-on); font-weight: 600; cursor: pointer">Gerar relatório de diagnóstico</button>
+            <a href="Onboarding.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer; text-decoration: none; box-sizing: border-box">Rever a introdução</a>
+            <a href="#ajuda" style="display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer; text-decoration: none; box-sizing: border-box">Comunidade (Discord)</a>
+            <a href="#ajuda" style="display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer; text-decoration: none; box-sizing: border-box">Reportar um problema</a>
+            <a href="#ajuda" style="display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer; text-decoration: none; box-sizing: border-box">Sugerir um recurso</a>
+          </div>
+        </section>
+      </sc-if>
+      <sc-if value="{{v.about}}" hint-placeholder-val="{{false}}">
+        <section aria-labelledby="ab2-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+          <div style="width: 64px; height: 64px; border-radius: 14px; background: var(--acc); display: flex; align-items: center; justify-content: center">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M4 12h10"></path><path d="M4 6h16"></path></svg>
+          </div>
+          <div style="flex: 1 1 260px">
+            <h1 id="ab2-h" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.04em">PITWALL<span style="color: var(--acc)">HUD</span></h1>
+            <p style="margin: 2px 0 0; font-size: 14px; color: #9AA1AD">Versão <span style="font-family: 'JetBrains Mono', monospace; color: #E8EAEE">0.1.0 beta</span> · {{updateStatus}}</p>
+          </div>
+          <button type="button" onClick="{{checkUpdate}}" style="min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">Verificar atualizações</button>
+        </section>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px">
+          <section aria-labelledby="up-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+            <h2 id="up-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Atualizações</h2>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0">
+              <span style="font-size: 14px">Atualizar automaticamente</span>
+              <button type="button" onClick="{{toggleAutoUpd}}" aria-pressed="{{autoUpdOn}}" aria-label="Atualizar automaticamente" style="{{autoUpdTrack}}"><span style="{{autoUpdKnob}}"></span></button>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+              <span style="font-size: 14px">Canal</span>
+            <div role="group" aria-label="Canal de atualização" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: #0F1116; border: 1px solid #2A2F3A; border-radius: 9px">
+              <sc-for list="{{channels}}" as="o" hint-placeholder-count="3">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+              </sc-for>
+            </div>
+            </div>
+            <p style="margin: 10px 0 0; font-size: 12px; color: #9AA1AD">Atualizações nunca são instaladas com um jogo aberto.</p>
+          </section>
+
+          <section aria-labelledby="cl-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+            <h2 id="cl-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Novidades</h2>
+            <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+              <sc-for list="{{changelog}}" as="c" hint-placeholder-count="3">
+                <li style="display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">{{c.ver}}</span>
+                  <span style="color: #C9CED6; line-height: 1.45">{{c.text}}</span>
+                </li>
+              </sc-for>
+            </ul>
+          </section>
+        </div>
+
+        <section aria-labelledby="wall-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+            <h2 id="wall-h" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Mural de apoiadores</h2>
+            <span style="font-size: 12px; color: #9AA1AD">{{wallCount}}</span>
+          </div>
+          <p style="margin: 4px 0 14px; font-size: 13px; color: #9AA1AD; line-height: 1.5">Obrigado a quem mantém o projeto vivo. Aparecem aqui só as mensagens que a pessoa marcou como públicas no Ko-fi. O mural é atualizado junto com as checagens de versão.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px">
+            <sc-for list="{{wall}}" as="w" hint-placeholder-count="6">
+              <figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 10px; background: #12151B; border: 1px solid #262B35">
+                <blockquote style="margin: 0; font-size: 14px; color: #E8EAEE; line-height: 1.5">{{w.msg}}</blockquote>
+                <figcaption style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #9AA1AD">
+                  <span style="{{w.avatarStyle}}">{{w.initial}}</span>
+                  <span style="font-weight: 600; color: #C9CED6">{{w.name}}</span>
+                  <span>· {{w.when}}</span>
+                </figcaption>
+              </figure>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px">
+            <button type="button" onClick="{{go.activation}}" style="min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 0; background: var(--acc); color: var(--acc-on); font-weight: 600; cursor: pointer">Quero apoiar também</button>
+            <span style="font-size: 12px; color: #9AA1AD">Apoiou e quer sair do mural? Basta tornar a mensagem privada no Ko-fi.</span>
+          </div>
+        </section>
+
+        <section aria-labelledby="cr-h" style="padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A">
+          <h2 id="cr-h" style="margin: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">Créditos e avisos</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 24px; margin-top: 10px; font-size: 14px; color: #C9CED6; line-height: 1.5">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD">Créditos</span>
+              <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px">
+                <li>Feito por [SEU NOME].</li>
+                <li>Construído com .NET e WPF, mais bibliotecas open source da comunidade para ler a telemetria de cada jogo. A lista completa e as licenças estão em "Licenças de terceiros".</li>
+                <li>Obrigado a todos que apoiam o projeto e aos testadores do canal beta.</li>
+              </ul>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD">Privacidade</span>
+              <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px">
+                <li>A telemetria é lida só no seu PC e nunca sai dele.</li>
+                <li>Seu nome da introdução, perfis, consumo salvo do planejador e backups ficam na pasta de dados local.</li>
+                <li>O app só usa a internet para checar atualizações, validar a chave de ativação uma vez e baixar o mural de apoiadores.</li>
+                <li>O relatório de diagnóstico só é enviado se você mesmo mandar.</li>
+              </ul>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD">Apoio e pagamentos</span>
+              <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px">
+                <li>Os pagamentos são processados pelo Ko-fi, no navegador. Nenhum dado de cartão ou de pagamento passa pelo app.</li>
+                <li>O mural mostra só mensagens que o apoiador marcou como públicas.</li>
+              </ul>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD">Marcas e afiliação</span>
+              <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px">
+                <li>Projeto independente, sem afiliação com os desenvolvedores dos jogos suportados.</li>
+                <li>iRacing é marca registrada da iRacing.com Motorsport Simulations, LLC. Outras marcas citadas, incluindo nomes e logos de fabricantes de carros, pertencem aos seus donos.</li>
+                <li>O app não altera nenhum arquivo nem comportamento dos jogos: só lê os dados que eles disponibilizam oficialmente.</li>
+              </ul>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 14px">
+            <a href="#sobre">Site do projeto</a>
+            <a href="#sobre">Licenças de terceiros</a>
+            <a href="#sobre">Termos de uso</a>
+            <a href="#sobre">Privacidade</a>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      profile: 'gt3', profMgr: false,
+      profList: [{ id: 'gt3', label: 'GT3 Sprint', cars: 'GT3 (todos)', meta: '6 overlays · usado hoje' }, { id: 'endu', label: 'Endurance multiclasse', cars: 'GTP, LMP2', meta: '7 overlays · usado há 3 dias' }, { id: 'stream', label: 'Stream', cars: '—', meta: '8 overlays · usado há 2 semanas' }],
+      on: { standings: true, relative: false, inputs: false, fuel: false, session: false, delta: false, radar: false, map: false },
+      rules: { garage: true, replay: true, raceOnly: false, closeApp: true, vrHide: false },
+      view: 'overlays',
+      gOpOn: true, gOp: 85,
+      activated: false,
+      amount: 'mid',
+      pay: 'pix',
+      exp: { profiles: true, overlays: true, hotkeys: true, general: true, personal: false },
+      importMode: 'merge',
+      autoOn: true,
+      autoFreq: 'close',
+      faqOpen: 'fullscreen', faqGame: 'all', faqGroupOpen: {},
+      autoUpd: true,
+      channel: 'stable',
+      updChecked: false,
+      lang: 'auto', sysLang: 'pt',
+      region: 'auto', sysRegion: 'BR',
+      amountUsd: 5, method: 'pix', fx: 5.40, keyMode: 'text',
+      set: { startWin: true, startMin: true, closeTray: true, hideNoIr: false, gpu: true, lowCpu: false, nUpd: true, nRemind: true, nBackup: false },
+      appTheme: 'dark', accent: 'amber', temp: 'c', speed: 'kmh', fuel: 'l', rate: '10', langSel: 'auto',
+      setOpen: { theme: true, start: true, lang: true, units: false, perf: false, notif: false, data: false }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const defs = [
+      { id: 'standings', short: 'STD', name: 'Standings', desc: 'Classificação geral ou por classe, com gaps, voltas, iRating e pit.', hotkey: 'Ctrl+Shift+1', rule: 'Só em quali e corrida', plus: [['Projeção após o pit', 'Onde você volta se parar agora, com o combustível a abastecer (dados cruzados com o Combustível), o pit lane e os pneus.'], ['Tendência de ritmo', 'Quem está ganhando ou perdendo tempo para o carro da frente.'], ['Coluna iR/Lic personalizada', 'Mudar a ordem e o que fica dentro da pílula. Escolher os itens é grátis.'], ['Estilo Broadcast', 'Visual de transmissão de TV, com cabeçalhos coloridos por classe.']] },
+      { id: 'relative', short: 'REL', name: 'Relative', desc: 'Carros mais próximos na pista, com gap, cores por volta e aviso de classe mais rápida.', hotkey: 'Ctrl+Shift+2', rule: 'Sempre no carro', plus: [['Tendência de ritmo', 'Se cada carro está se aproximando ou se afastando de você, em segundos por volta.'], ['iR/Lic diferente do Standings', 'Configuração própria de iRating, ±iR e licença só no Relative.']] },
+      { id: 'inputs', short: 'INP', name: 'Inputs', desc: 'Acelerador, freio, embreagem e volante com gráfico em tempo real.', hotkey: 'Ctrl+Shift+3', rule: 'Sempre no carro' },
+      { id: 'fuel', short: 'FUE', name: 'Combustível', desc: 'Consumo por volta, voltas restantes, quanto abastecer para terminar, meta de economia e janela de pit.', hotkey: 'Ctrl+Shift+4', rule: 'Só em corrida', plus: [['Estratégia', 'Compara parar cedo, parar tarde e poupar combustível, ao lado ou abaixo do overlay.'], ['Planejador pré-corrida', 'Lembra o consumo de cada carro e pista e já sugere quanto abastecer antes da largada.']] },
+      { id: 'session', short: 'SES', name: 'Sessão e clima', desc: 'Pista, tempo restante, SOF, temperatura de pista e ar, vento, chuva.', hotkey: 'Ctrl+Shift+5', rule: 'Sempre no carro' },
+      { id: 'delta', short: 'DLT', name: 'Delta', desc: 'Barra de delta para melhor volta pessoal ou da sessão.', hotkey: 'Ctrl+Shift+6', rule: 'Sempre no carro' },
+      { id: 'radar', short: 'RAD', name: 'Radar', desc: 'Indica carros ao lado (esquerda, direita, ambos).', hotkey: 'Ctrl+Shift+7', rule: 'Só com carros próximos' },
+      { id: 'map', short: 'MAP', name: 'Mapa da pista', desc: 'Posição de todos os carros, coloridos por classe.', hotkey: 'Ctrl+Shift+8', rule: 'Sempre no carro' }
+    ];
+    const overlays = defs.map((d) => {
+      const on = !!s.on[d.id];
+      return Object.assign({}, d, {
+        on: on,
+        hasPlus: !!d.plus,
+        plusOpen: !!(s.plusOpen || {})[d.id],
+        togglePlus: () => this.setState({ plusOpen: Object.assign({}, this.state.plusOpen || {}, { [d.id]: !(this.state.plusOpen || {})[d.id] }) }),
+        plusChev: 'transition: transform .15s; transform: rotate(' + ((s.plusOpen || {})[d.id] ? '90deg' : '0deg') + ')',
+        plusBtn: (s.activated ? 'Liberado para apoiador · ' : 'Com apoio · ') + (d.plus ? d.plus.length : 0) + (d.plus && d.plus.length === 1 ? ' recurso' : ' recursos'),
+        plusItems: (d.plus || []).map((x) => ({ t: x[0], d: x[1] })),
+        plusFoot: s.activated ? 'Tudo liberado. Obrigado por apoiar!' : 'O resto do overlay é grátis e completo. Na prévia das configurações dá para testar estes recursos.',
+        isStandings: true,
+        notStandings: false,
+        cfgHref: { standings: 'Standings.dc.html', fuel: 'Fuel.dc.html', relative: 'Relative.dc.html', inputs: 'Inputs.dc.html', session: 'Session.dc.html', delta: 'Delta.dc.html', radar: 'Radar.dc.html', map: 'TrackMap.dc.html' }[d.id],
+        status: on ? 'Ativo' : 'Desativado',
+        toggleLabel: (on ? 'Desativar ' : 'Ativar ') + d.name,
+        toggle: () => this.setState({ on: Object.assign({}, this.state.on, { [d.id]: !this.state.on[d.id] }) }),
+        cardStyle: 'padding: 16px; border-radius: 12px; background: #161920; border: 1px solid ' + (on ? 'var(--acc-bd)' : '#2A2F3A') + '; opacity: ' + (on ? '1' : '0.62') + '; transition: opacity .15s',
+        iconStyle: 'flex: 0 0 auto; width: 42px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-family: \'Barlow Condensed\', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.05em; ' + (on ? 'background: var(--acc); color: var(--acc-on)' : 'background: #262B35; color: #9AA1AD'),
+        badgeStyle: 'font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; ' + (on ? 'background: #16241D; color: #3DD68C' : 'background: #262B35; color: #9AA1AD'),
+        trackStyle: 'flex: 0 0 auto; position: relative; width: 50px; height: 28px; margin: 8px 0; border: 0; border-radius: 999px; cursor: pointer; padding: 0; background: ' + (on ? 'var(--acc)' : '#3A404C'),
+        knobStyle: 'position: absolute; top: 3px; left: ' + (on ? '25px' : '3px') + '; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; transition: left .15s'
+      });
+    });
+    const profDefs = s.profList;
+    const profiles = profDefs.map((p) => {
+      const sel = s.profile === p.id;
+      return Object.assign({}, p, {
+        pressed: sel,
+        pick: () => this.setState({ profile: p.id }),
+        style: 'min-height: 40px; padding: 8px 14px; border: 0; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 14px; ' + (sel ? 'background: var(--acc); color: var(--acc-on)' : 'background: transparent; color: #B6BCC7')
+      });
+    });
+    const LIMIT_FREE = 5;
+    const nProf = s.profList.length;
+    const atLimit = !s.activated && nProf >= LIMIT_FREE;
+    const profRows = s.profList.map((p) => ({ label: p.label, cars: p.cars, meta: p.meta + (s.profile === p.id ? ' · ativo' : ''),
+      delLabel: 'Excluir ' + p.label,
+      dup: () => { if (!this.state.activated && this.state.profList.length >= LIMIT_FREE) return; const id = p.id + '-' + this.state.profList.length; this.setState({ profList: this.state.profList.concat([{ id: id, label: p.label + ' (cópia)', cars: '—', meta: 'novo' }]) }); },
+      del: () => { if (this.state.profList.length <= 1) return; const rest = this.state.profList.filter((x) => x.id !== p.id); this.setState({ profList: rest, profile: this.state.profile === p.id ? rest[0].id : this.state.profile }); },
+      delStyle: 'min-height: 34px; padding: 4px 10px; border-radius: 7px; border: 1px solid #5A2A2A; background: transparent; color: ' + (nProf <= 1 ? '#5A6170' : '#FF9A9A') + '; font-size: 13px; cursor: pointer' }));
+    const ruleDefs = [
+      { id: 'garage', label: 'Esconder na garagem / fora do carro' },
+      { id: 'replay', label: 'Esconder durante replay' },
+      { id: 'raceOnly', label: 'Mostrar só em sessões de corrida' },
+      { id: 'closeApp', label: 'Esconder tudo quando o jogo fechar' },
+      { id: 'vrHide', label: 'Usar layout de VR quando o headset estiver ativo' }
+    ];
+    const rules = ruleDefs.map((r) => {
+      const on = !!s.rules[r.id];
+      return Object.assign({}, r, {
+        on: on,
+        toggle: () => this.setState({ rules: Object.assign({}, this.state.rules, { [r.id]: !this.state.rules[r.id] }) }),
+        boxStyle: 'flex: 0 0 auto; width: 20px; height: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: var(--acc); border: 1px solid var(--acc)' : 'background: transparent; border: 1.5px solid #5A6170')
+      });
+    });
+    const activeCount = overlays.filter((o) => o.on).length;
+
+    /* extras de apoiador */
+    const extraDefs = [
+      { id: 'broadcast', short: 'TV', name: 'Kit de transmissão', desc: 'Torre estilo TV, faixa com nome do piloto e batalha entre dois carros. Feito para stream.' },
+      { id: 'endurance', short: 'END', name: 'Endurance em equipe', desc: 'Tempo de cada piloto, limites mínimo e máximo e plano de stints da equipe.' },
+      { id: 'pace', short: 'RIT', name: 'Análise de ritmo e rival', desc: 'Gráfico das suas voltas na corrida e comparação volta a volta com um piloto que você escolher.' }
+    ];
+    const extraOn = s.extraOn || {};
+    const extras = extraDefs.map((e) => {
+      const unlocked = false;
+      const on = unlocked && !!extraOn[e.id];
+      return Object.assign({}, e, { unlocked: unlocked, locked: !unlocked, on: on,
+        toggleLabel: (on ? 'Desativar ' : 'Ativar ') + e.name,
+        toggle: () => this.setState({ extraOn: Object.assign({}, this.state.extraOn || {}, { [e.id]: !(this.state.extraOn || {})[e.id] }) }),
+        cardStyle: 'padding: 16px; border-radius: 12px; background: #161920; border: 1px dashed #3A404C; opacity: 0.5',
+        iconStyle: 'flex: 0 0 auto; width: 42px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-family: \'Barlow Condensed\', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.05em; ' + (on ? 'background: var(--acc); color: var(--acc-on)' : 'background: var(--acc-bg); color: var(--acc)'),
+        trackStyle: 'flex: 0 0 auto; position: relative; width: 50px; height: 28px; margin: 8px 0; border: 0; border-radius: 999px; cursor: pointer; padding: 0; background: ' + (on ? 'var(--acc)' : '#3A404C'),
+        knobStyle: 'position: absolute; top: 3px; left: ' + (on ? '25px' : '3px') + '; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; transition: left .15s' });
+    });
+    const extrasNote = 'Em breve. Ainda em desenvolvimento.';
+
+    /* navegação */
+    const views = ['overlays', 'settings', 'activation', 'backup', 'help', 'about'];
+    const v = {}, go = {}, nav = {}, cur = {};
+    views.forEach((k) => {
+      const sel = s.view === k;
+      v[k] = sel;
+      cur[k] = sel ? 'page' : 'false';
+      go[k] = () => this.setState({ view: k });
+      nav[k] = 'width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; text-align: left; font-size: 15px; ' + (sel ? 'background: #1F2430; color: #E8EAEE; font-weight: 600' : 'background: transparent; color: #B6BCC7; font-weight: 400');
+    });
+    const pill = (sel) => 'min-height: 36px; min-width: 44px; padding: 6px 12px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; ' + (sel ? 'background: var(--acc); color: var(--acc-on)' : 'background: transparent; color: #B6BCC7');
+    const opts = (key, list) => list.map((o) => ({ label: o.label, sel: s[key] === o.v, pick: () => this.setState({ [key]: o.v }), style: pill(s[key] === o.v) }));
+    const sw = (on) => ({
+      track: 'flex: 0 0 auto; position: relative; width: 50px; height: 28px; border: 0; border-radius: 999px; cursor: pointer; padding: 0; background: ' + (on ? 'var(--acc)' : '#3A404C'),
+      knob: 'position: absolute; top: 3px; left: ' + (on ? '25px' : '3px') + '; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; transition: left .15s'
+    });
+    const box = (on) => 'flex: 0 0 auto; width: 20px; height: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: var(--acc); border: 1px solid var(--acc)' : 'background: transparent; border: 1.5px solid #5A6170');
+
+    /* opacidade geral */
+    const gOpS = sw(s.gOpOn);
+    const gOpOpts = [60, 75, 85, 100].map((v) => ({ label: v + '%', sel: s.gOp === v, pick: () => this.setState({ gOp: v }), style: pill(s.gOp === v) }));
+    const gOpDesc = s.gOpOn ? 'Todos os overlays usam ' + s.gOp + '% de opacidade no fundo. Cada overlay ainda pode ter a sua, em "Ajustar só neste overlay".' : 'Cada overlay usa a opacidade definida na própria configuração.';
+    /* ativação */
+    const act = s.activated;
+    const L0 = s.lang === 'auto' ? s.sysLang : s.lang;
+    const tr0 = (pt, en, es) => (L0 === 'en' ? en : (L0 === 'es' ? es : pt));
+    const tierDefs = [
+      [tr0('Todos os overlays de corrida', 'All racing overlays', 'Todos los overlays de carrera'), '✓', '✓'],
+      [tr0('Standings com ±iR, stint, pneus e status', 'Standings with ±iR, stint, tires & status', 'Standings con ±iR, stint, neumáticos y estado'), '✓', '✓'],
+      [tr0('Standings: projeção, ritmo, coluna iR/Lic e Broadcast', 'Standings: pit projection, pace, iR/Lic builder & Broadcast', 'Standings: proyección, ritmo, columna iR/Lic y Broadcast'), '—', '✓'],
+      [tr0('Atualizações', 'Updates', 'Actualizaciones'), '✓', '✓'],
+      [tr0('Backup, exportar e importar', 'Backup, export & import', 'Copia, exportar e importar'), '✓', '✓'],
+      [tr0('Perfis', 'Profiles', 'Perfiles'), '5', tr0('Ilimitados', 'Unlimited', 'Ilimitados')],
+      [tr0('Troca de perfil por carro', 'Auto profile per car', 'Perfil automático por auto'), '—', '✓'],
+      [tr0('Backup automático', 'Automatic backup', 'Copia automática'), '—', '✓'],
+      [tr0('Cores de destaque do app', 'App accent colors', 'Colores de acento'), tr0('Âmbar', 'Amber', 'Ámbar'), tr0('5 cores', '5 colors', '5 colores')],
+      [tr0('Extras: transmissão, endurance, análise de ritmo (em breve)', 'Extras: broadcast, endurance, pace analysis (soon)', 'Extras: transmisión, resistencia, análisis de ritmo (pronto)'), '—', tr0('Em breve', 'Soon', 'Pronto')],
+      [tr0('Combustível: estratégia e planejador pré-corrida', 'Fuel: strategy & pre-race planner', 'Combustible: estrategia y planificador'), '—', '✓'],
+      [tr0('Acesso antecipado a novidades', 'Early access to new features', 'Acceso anticipado a novedades'), '—', '✓'],
+      [tr0('Nome no mural e selo de apoiador', 'Name on the wall & supporter badge', 'Nombre en el muro e insignia'), '—', '✓'],
+      [tr0('Lembrete de apoio', 'Support reminder', 'Recordatorio de apoyo'), tr0('1x/mês', '1x/month', '1x/mes'), tr0('Nunca', 'Never', 'Nunca')]
+    ];
+    const cell = (txt, pro) => 'padding: 9px 0; border-top: 1px solid #262B35; text-align: center; font-weight: 600; color: ' + (txt === '—' ? '#5A6170' : (pro ? 'var(--acc)' : '#C9CED6'));
+    const tiers = tierDefs.map((t) => ({ label: t[0], free: t[1], pro: t[2], freeStyle: cell(t[1], false), proStyle: cell(t[2], true) }));
+    
+
+    /* backup */
+    const expDefs = [
+      { k: 'profiles', label: 'Perfis e layouts', desc: 'Posição, tamanho e escala de cada overlay em cada perfil' },
+      { k: 'overlays', label: 'Configurações dos overlays', desc: 'Colunas, formatos, cores e regras de cada overlay' },
+      { k: 'hotkeys', label: 'Atalhos', desc: 'Todas as teclas de atalho' },
+      { k: 'general', label: 'Configurações gerais', desc: 'Inicialização, atualizações, taxa de atualização' },
+      { k: 'personal', label: 'Dados pessoais', desc: 'Lista de amigos e destaques. Desligue para compartilhar um layout' }
+    ];
+    const exportItems = expDefs.map((d) => ({ label: d.label, desc: d.desc, on: !!s.exp[d.k], boxStyle: box(!!s.exp[d.k]), toggle: () => this.setState({ exp: Object.assign({}, this.state.exp, { [d.k]: !this.state.exp[d.k] }) }) }));
+    const importModes = opts('importMode', [{ v: 'merge', label: 'Mesclar' }, { v: 'replace', label: 'Substituir tudo' }]);
+    const importModeDesc = s.importMode === 'merge' ? 'Mesclar: adiciona os perfis do arquivo e mantém os seus. Perfis com o mesmo nome ganham o sufixo "(importado)".' : 'Substituir tudo: apaga as configurações atuais e usa só as do arquivo. Um backup do estado atual é criado antes.';
+    const autoS = sw(s.autoOn);
+    const autoFreq = opts('autoFreq', [{ v: 'close', label: 'Ao fechar o app' }, { v: 'daily', label: 'Diário' }, { v: 'weekly', label: 'Semanal' }]);
+    const kindStyle = (manual) => 'width: 92px; font-size: 12px; font-weight: 600; ' + (manual ? 'color: var(--acc)' : 'color: #9AA1AD');
+    const backups = [
+      { date: '06/10/2026 15:42', kind: 'Automático', note: 'Ao fechar o app', size: '18 KB', kindStyle: kindStyle(false) },
+      { date: '05/10/2026 22:10', kind: 'Manual', note: 'Antes de importar "layout_endurance.pwhud"', size: '17 KB', kindStyle: kindStyle(true) },
+      { date: '05/10/2026 21:58', kind: 'Automático', note: 'Ao fechar o app', size: '16 KB', kindStyle: kindStyle(false) },
+      { date: '03/10/2026 19:31', kind: 'Automático', note: 'Ao fechar o app', size: '16 KB', kindStyle: kindStyle(false) }
+    ];
+
+    /* ajuda */
+    const guides = [
+      { title: 'Primeiros passos', desc: 'Instalar, abrir com o seu simulador e ligar o primeiro overlay.' },
+      { title: 'Posicionar overlays', desc: 'Modo edição, snap, escala e vários monitores.' },
+      { title: 'Perfis', desc: 'Um layout por tipo de corrida e troca automática por carro.' },
+      { title: 'Atalhos', desc: 'Mostrar, esconder e trocar perfil sem sair do carro.' }
+    ];
+    const faqDefs = [
+      { g: 'geral', id: 'fullscreen', q: 'O overlay não aparece por cima do jogo', a: 'Coloque o jogo em modo janela sem bordas (borderless). Em tela cheia exclusiva, o Windows não deixa outras janelas ficarem por cima. Use a resolução nativa do monitor.' },
+      { g: 'geral', id: 'vr', q: 'Funciona em VR?', a: 'Overlays comuns não aparecem dentro do headset. Ative "Usar layout de VR" nas regras automáticas e use um app de overlay para VR para posicionar as janelas dentro do cockpit.' },
+      { g: 'geral', id: 'fps', q: 'Perdi FPS depois de ligar os overlays', a: 'Diminua a taxa de atualização das tabelas (10 Hz basta), reduza efeitos de transparência e desligue overlays que não usa. O consumo aparece no canto inferior do menu.' },
+      { g: 'geral', id: 'move', q: 'Como mudo um overlay de lugar?', a: 'Aperte Ctrl+Shift+E para entrar no modo edição, arraste o overlay e puxe os cantos para redimensionar. Aperte de novo para sair; a posição fica salva no perfil atual.' },
+      { g: 'geral', id: 'ban', q: 'Usar overlay pode dar ban?', a: 'O app só lê a telemetria pelos canais oficiais que cada jogo oferece para isso e não altera nada no jogo. Veja as observações de cada jogo abaixo.' },
+      { g: 'iracing', id: 'ir-borderless', q: 'Como deixar o iRacing em janela sem bordas?', a: 'Nas opções gráficas do iRacing, desmarque "Tela cheia" e mantenha a resolução nativa. O jogo fica do mesmo tamanho, mas permite overlays por cima.' },
+      { g: 'iracing', id: 'ir-sdk', q: 'O iRacing permite overlays?', a: 'Sim. O iRacing oferece um SDK oficial de telemetria, só de leitura, usado por todos os apps de overlay da comunidade.' },
+      { g: 'iracing', id: 'inc', q: 'Por que não vejo os incidentes dos outros pilotos?', a: 'O iRacing só informa ao vivo as suas incidências e as da sua equipe. As dos outros aparecem só no resultado final.' },
+      { g: 'iracing', id: 'ir-gain', q: 'O ganho de iRating (±iR) é exato?', a: 'É uma estimativa calculada pela posição atual na classe e pelo iRating dos carros dela. O valor oficial só sai quando a corrida termina.' },
+      { g: 'iracing', id: 'ir-tires', q: 'Por que não aparece o desgaste de pneu dos outros carros?', a: 'O iRacing informa só o composto que cada carro usa. Desgaste e temperatura não são expostos para os outros, e os seus só atualizam quando você para no box.' }
+    ];
+    const faqGroupDefs = [
+      { g: 'geral', title: 'Geral', desc: 'Vale para qualquer jogo.' },
+      { g: 'iracing', title: 'iRacing', desc: 'Detalhes e limitações específicas do iRacing.' }
+    ];
+    const faqFilters = [{ v: 'all', label: 'Todos' }].concat(faqGroupDefs.map((d) => ({ v: d.g, label: d.title }))).map((o) => ({ label: o.label, sel: s.faqGame === o.v, pick: () => this.setState({ faqGame: o.v }), style: pill(s.faqGame === o.v) }));
+    const faqGroups = faqGroupDefs.filter((d) => s.faqGame === 'all' || s.faqGame === d.g).map((d) => {
+      const open = s.faqGroupOpen[d.g] !== false;
+      const items = faqDefs.filter((f) => f.g === d.g).map((f) => {
+        const o = s.faqOpen === f.id;
+        return { q: f.q, a: f.a, open: o, toggle: () => this.setState({ faqOpen: this.state.faqOpen === f.id ? null : f.id }), chevStyle: 'flex: 0 0 auto; transition: transform .15s; transform: rotate(' + (o ? '90deg' : '0deg') + ')' };
+      });
+      return { title: d.title, desc: d.desc, items: items, count: items.length + ' perguntas', open: open,
+        toggle: () => this.setState({ faqGroupOpen: Object.assign({}, this.state.faqGroupOpen, { [d.g]: !(this.state.faqGroupOpen[d.g] !== false) }) }),
+        chevStyle: 'flex: 0 0 auto; transition: transform .15s; transform: rotate(' + (open ? '90deg' : '0deg') + ')' };
+    });
+
+    /* sobre */
+    const updS = sw(s.autoUpd);
+    const wallDefs = [
+      ['Marcos V.', 'Finalmente um standings multiclasse que mostra o que importa. Valeu demais!', 'há 2 dias', '#4DA3FF'],
+      ['Lena K.', 'The pit projection line saved my race at Spa. Thank you!', 'há 5 dias', '#FF5C8A'],
+      ['Diego R.', 'Muy liviano, no pierdo FPS. Gracias por el trabajo.', 'há 1 semana', '#3DD68C'],
+      ['Ana P.', 'Uso em todas as endurance da liga. Sucesso pro projeto!', 'há 2 semanas', '#E8C547'],
+      ['Tom W.', 'Clean, fast and the stint column is gold.', 'há 3 semanas', '#C79BFF'],
+      ['Rafa S.', 'Apoiando porque o app é de graça e ainda assim excelente.', 'há 1 mês', 'var(--acc)']
+    ];
+    const wall = wallDefs.map((w) => ({ name: w[0], msg: w[1], when: w[2], initial: w[0][0], avatarStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-weight: 700; font-size: 12px; color: #12151B; background: ' + w[3] }));
+    const channels = opts('channel', [{ v: 'stable', label: 'Estável' }, { v: 'beta', label: 'Beta' }]);
+    const changelog = [
+      { ver: '0.1.0 · beta', text: 'Os 8 overlays de corrida, Standings multiclasse com coluna iR/Lic montável, Relative com aviso de classe mais rápida, Combustível com detecção de corrida sem parada e projeção após o pit, introdução guiada e 3 idiomas.' },
+      { ver: '0.0.9', text: 'Modo edição com snap, perfis e troca automática por carro.' },
+      { ver: '0.0.8', text: 'Primeira versão: relative, inputs e combustível.' }
+    ];
+
+
+    /* idioma: automático pelo sistema (pt/en/es), com escolha manual */
+    const L = s.lang === 'auto' ? s.sysLang : s.lang;
+    const tr = (pt, en, es) => (L === 'en' ? en : (L === 'es' ? es : pt));
+    const t = {
+      lang: tr('Idioma', 'Language', 'Idioma'),
+      openAll: tr('Abrir tudo', 'Expand all', 'Abrir todo'), closeAll: tr('Fechar tudo', 'Collapse all', 'Cerrar todo'),
+      nav: { overlays: 'Overlays', settings: tr('Configurações', 'Settings', 'Configuración'), activation: tr('Ativação', 'Activation', 'Activación'), backup: 'Backup', help: tr('Ajuda', 'Help', 'Ayuda'), about: tr('Sobre', 'About', 'Acerca de') },
+      grp: { config: tr('Configurar', 'Setup', 'Configurar'), data: tr('Conta e dados', 'Account & data', 'Cuenta y datos'), support: tr('Suporte', 'Support', 'Soporte') },
+      head: { edit: tr('Modo edição', 'Edit mode', 'Modo edición') },
+      act: {
+        intro: tr('Tudo que você usa para correr é grátis, para sempre. Se o app te ajuda, um apoio único (a partir de US$ 5) mantém o projeto vivo e, como agradecimento, libera alguns extras e o acesso antecipado às novidades.', 'Everything you need to race is free, forever. If the app helps you, a one-time contribution (from US$ 5) keeps the project alive and, as a thank-you, unlocks a few extras and early access to new features.', 'Todo lo que usas para correr es gratis, para siempre. Si la app te ayuda, un apoyo único (desde US$ 5) mantiene vivo el proyecto y, como agradecimiento, libera algunos extras y acceso anticipado.'),
+        deactivate: tr('Desativar neste PC', 'Deactivate on this PC', 'Desactivar en este PC'),
+        cmpTitle: tr('Gratuito × Apoiador', 'Free × Supporter', 'Gratis × Apoyo'),
+        cmpSub: tr('Nada que você usa na pista fica atrás do pagamento.', 'Nothing you use on track is behind a paywall.', 'Nada de lo que usas en pista queda detrás del pago.'),
+        free: tr('Gratuito', 'Free', 'Gratis'), pro: tr('Apoiador', 'Supporter', 'Apoyo'),
+        buyTitle: tr('Apoiar o projeto', 'Support the project', 'Apoyar el proyecto'),
+        buySub: tr('Pagamento único pelo Ko-fi, a partir de US$ 5. A chave e o arquivo de licença chegam no seu e-mail em poucos minutos.', 'One-time payment, from US$ 5. Your key arrives by e-mail within minutes.', 'Pago único, desde US$ 5. La clave llega a tu correo en pocos minutos.'),
+        amount: tr('Valor', 'Amount', 'Monto'), method: tr('Forma de pagamento', 'Payment method', 'Forma de pago'),
+        keyTitle: tr('Já tenho uma chave', 'I already have a key', 'Ya tengo una clave'),
+        fileDrop: tr('Arraste o arquivo .pwlic ou clique para escolher', 'Drop your .pwlic file or click to choose', 'Arrastra el archivo .pwlic o haz clic para elegir'),
+        keyLabel: tr('Chave de ativação', 'Activation key', 'Clave de activación'), activate: tr('Ativar', 'Activate', 'Activar'),
+        keyNote: tr('A chave é validada online uma única vez. Depois o app funciona offline. Vale para até 3 PCs, e você pode liberar um PC a qualquer momento.', 'The key is checked online only once; after that the app works offline. Valid on up to 3 PCs, and you can free a PC at any time.', 'La clave se valida en línea una sola vez; después la app funciona sin conexión. Vale para hasta 3 PCs y puedes liberar uno cuando quieras.')
+      },
+      set: {
+        theme: tr('Aparência do app', 'App appearance', 'Apariencia de la app'),
+        accent: tr('Cor de destaque', 'Accent color', 'Color de acento'),
+        accentDesc: tr('Botões, seleções e detalhes do app. Âmbar é grátis; as outras 4 são de apoiador.', 'Buttons, selections and details. Amber is free; the other 4 are for supporters.', 'Botones, selecciones y detalles. Ámbar es gratis; los otros 4 son de apoyo.'),
+        start: tr('Inicialização e bandeja', 'Startup & tray', 'Inicio y bandeja'), lang: tr('Idioma e região', 'Language & region', 'Idioma y región'),
+        units: tr('Unidades', 'Units', 'Unidades'), perf: tr('Desempenho', 'Performance', 'Rendimiento'), notif: tr('Notificações', 'Notifications', 'Notificaciones'),
+        data: tr('Dados do app', 'App data', 'Datos de la app'), folder: tr('Pasta de dados', 'Data folder', 'Carpeta de datos'), openFolder: tr('Abrir pasta', 'Open folder', 'Abrir carpeta'),
+        reset: tr('Restaurar padrões', 'Reset to defaults', 'Restablecer valores'), resetDesc: tr('Volta tudo ao padrão. Um backup é criado antes.', 'Resets everything. A backup is created first.', 'Restablece todo. Se crea una copia antes.'), resetBtn: tr('Restaurar…', 'Reset…', 'Restablecer…')
+      }
+    };
+    const langName = { pt: 'Português', en: 'English', es: 'Español' };
+    const langNote = s.lang === 'auto' ? tr('Detectado pelo Windows: ', 'Detected from Windows: ', 'Detectado por Windows: ') + langName[s.sysLang] : '';
+
+    /* pagamento: região automática pelo sistema, valor em US$ com cotação na hora */
+    const R = s.region === 'auto' ? s.sysRegion : s.region;
+    const isBR = R === 'BR';
+    const regionName = { BR: tr('Brasil', 'Brazil', 'Brasil'), INT: tr('Outros países', 'Other countries', 'Otros países') };
+    const regionLine = (s.region === 'auto' ? tr('Região detectada: ', 'Detected region: ', 'Región detectada: ') : tr('Região: ', 'Region: ', 'Región: ')) + regionName[R];
+    const regionOpts = [{ v: 'auto', label: 'Auto' }, { v: 'BR', label: 'BR' }, { v: 'INT', label: tr('Outro', 'Other', 'Otro') }].map((o) => ({ label: o.label, sel: s.region === o.v, pick: () => this.setState({ region: o.v }), style: pill(s.region === o.v) }));
+    const brl = (usd) => 'R$ ' + (usd * s.fx).toFixed(2).replace('.', ',');
+    const amounts = [5, 10, 20, 0].map((v) => ({ label: v ? 'US$ ' + v : tr('Outro', 'Other', 'Otro'), sel: s.amountUsd === v, pick: () => this.setState({ amountUsd: v }), style: pill(s.amountUsd === v) }));
+    const usd = s.amountUsd || 5;
+    const fxLine = s.amountUsd === 0 ? tr('Você digita o valor no checkout (mínimo US$ 5).', 'You type the amount at checkout (minimum US$ 5).', 'Escribes el monto en el checkout (mínimo US$ 5).') : (isBR ? '≈ ' + brl(usd) + tr(' pela cotação de agora (exemplo: US$ 1 = R$ ', ' at the current rate (example: US$ 1 = R$ ', ' al cambio actual (ejemplo: US$ 1 = R$ ') + s.fx.toFixed(2).replace('.', ',') + tr('). Cobrado em dólar; o banco converte e pode cobrar IOF.', '). Charged in US$; your bank converts.', '). Cobrado en US$; tu banco convierte.') : tr('Cobrado em dólar. O seu banco converte para a sua moeda.', 'Charged in US dollars. Your bank converts to your currency.', 'Cobrado en dólares. Tu banco convierte a tu moneda.'));
+    const payBtn = tr('Apoiar pelo Ko-fi', 'Support on Ko-fi', 'Apoyar en Ko-fi');
+    const payMethodsLine = tr('Cartão de crédito ou débito · PayPal · Apple Pay · Google Pay', 'Credit or debit card · PayPal · Apple Pay · Google Pay', 'Tarjeta de crédito o débito · PayPal · Apple Pay · Google Pay');
+    const payNote = tr('Abre o Ko-fi no navegador. Deixe seu e-mail e, se quiser, uma mensagem: marcando como pública, ela aparece no mural de apoiadores. Nenhum dado de pagamento passa pelo app.', 'Opens Ko-fi in your browser. Leave your e-mail and, if you like, a message: if public, it shows on the supporters wall. No payment data goes through the app.', 'Abre Ko-fi en el navegador. Deja tu correo y, si quieres, un mensaje: si es público, aparece en el muro de apoyos. Ningún dato de pago pasa por la app.');
+
+    const keyModes = [{ v: 'text', label: tr('Chave', 'Key', 'Clave') }, { v: 'file', label: tr('Arquivo de licença', 'License file', 'Archivo de licencia') }].map((o) => ({ label: o.label, sel: s.keyMode === o.v, pick: () => this.setState({ keyMode: o.v }), style: pill(s.keyMode === o.v) }));
+    const keyNote = s.keyMode === 'file'
+      ? tr('O arquivo .pwlic vem anexado no e-mail da compra. Ativação por arquivo funciona 100% offline, ideal para PCs sem internet.', 'The .pwlic file is attached to your purchase e-mail. File activation works fully offline, ideal for PCs without internet.', 'El archivo .pwlic viene adjunto en el correo de compra. La activación por archivo funciona sin conexión, ideal para PCs sin internet.')
+      : t.act.keyNote;
+
+    /* configurações */
+    const swOf = (on) => sw(on);
+    const setSw = (defs) => defs.map((d) => { const on = !!s.set[d.k]; const st = swOf(on); return { label: d.label, desc: d.desc, on: on, track: st.track, knob: st.knob, toggle: () => this.setState({ set: Object.assign({}, this.state.set, { [d.k]: !this.state.set[d.k] }) }) }; });
+    const startSw = setSw([
+      { k: 'startWin', label: tr('Iniciar com o Windows', 'Start with Windows', 'Iniciar con Windows'), desc: tr('Abre o app quando você liga o PC', 'Opens the app when you log in', 'Abre la app al iniciar sesión') },
+      { k: 'startMin', label: tr('Iniciar minimizado na bandeja', 'Start minimized to tray', 'Iniciar minimizado en la bandeja'), desc: tr('Fica só o ícone perto do relógio', 'Only the tray icon is shown', 'Solo queda el icono junto al reloj') },
+      { k: 'closeTray', label: tr('Fechar para a bandeja', 'Close to tray', 'Cerrar a la bandeja'), desc: tr('O X minimiza em vez de sair do app', 'The X minimizes instead of quitting', 'La X minimiza en vez de salir') },
+      { k: 'hideNoIr', label: tr('Esconder a janela quando nenhum jogo compatível estiver aberto', 'Hide the window when no supported game is running', 'Ocultar la ventana si no hay un juego compatible abierto'), desc: tr('Útil junto com "Iniciar com o Windows"', 'Useful with "Start with Windows"', 'Útil junto con "Iniciar con Windows"') }
+    ]);
+    const prow = (key, label, desc, list) => ({ label: label, desc: desc, opts: list.map((o) => ({ label: o.label, sel: s[key] === o.v, pick: () => this.setState({ [key]: o.v, ...(key === 'langSel' ? { lang: o.v } : {}) }), style: pill(s[key] === o.v) })) });
+    const langRows = [
+      prow('langSel', tr('Idioma do app', 'App language', 'Idioma de la app'), langNote || tr('Escolhido manualmente', 'Chosen manually', 'Elegido manualmente'), [{ v: 'auto', label: tr('Automático', 'Automatic', 'Automático') }, { v: 'pt', label: 'Português' }, { v: 'en', label: 'English' }, { v: 'es', label: 'Español' }]),
+      prow('region', tr('Região de pagamento', 'Payment region', 'Región de pago'), tr('Mostra o valor estimado na sua moeda', 'Shows the estimated price in your currency', 'Muestra el valor estimado en tu moneda'), [{ v: 'auto', label: tr('Automático', 'Automatic', 'Automático') }, { v: 'BR', label: tr('Brasil', 'Brazil', 'Brasil') }, { v: 'INT', label: tr('Outros', 'Other', 'Otros') }])
+    ];
+    const themeRows = [prow('appTheme', tr('Tema', 'Theme', 'Tema'), tr('Cores da janela de configuração. Os overlays têm o próprio estilo.', 'Colors of the settings window. Overlays have their own style.', 'Colores de la ventana de configuración. Los overlays tienen su propio estilo.'), [{ v: 'dark', label: tr('Escuro', 'Dark', 'Oscuro') }, { v: 'light', label: tr('Claro', 'Light', 'Claro') }])];
+    const PAL = {
+      amber: { c: '#F5A524', hi: '#FFC35C', on: '#1A1204', bg: '#241F14', bd: '#5A4520', bd2: '#8A6420', card: '#1E1A12', label: tr('Âmbar', 'Amber', 'Ámbar') },
+      blue: { c: '#4DA3FF', hi: '#8AC2FF', on: '#04172B', bg: '#132235', bd: '#23466E', bd2: '#2F5F94', card: '#111C2A', label: tr('Azul', 'Blue', 'Azul'), sup: true },
+      green: { c: '#3DD68C', hi: '#7BE8B3', on: '#06210E', bg: '#12261C', bd: '#1F5A3B', bd2: '#2A7A50', card: '#10201A', label: tr('Verde', 'Green', 'Verde'), sup: true },
+      pink: { c: '#FF5C8A', hi: '#FF94B1', on: '#2B0612', bg: '#2A141B', bd: '#6B2A3D', bd2: '#8F3852', card: '#22121A', label: tr('Rosa', 'Pink', 'Rosa'), sup: true },
+      violet: { c: '#B58CFF', hi: '#CFB3FF', on: '#1B0B33', bg: '#1F1830', bd: '#4A3775', bd2: '#62489C', card: '#1A1428', label: tr('Violeta', 'Violet', 'Violeta'), sup: true }
+    };
+    const acc = PAL[s.accent] || PAL.amber;
+    const accentOpts = Object.keys(PAL).map((k) => { const p = PAL[k]; const sel = s.accent === k; return { label: p.label, sup: !!p.sup, sel: sel ? 'true' : 'false', pick: () => this.setState({ accent: k }),
+      style: 'display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 10px 4px 6px; border-radius: 999px; cursor: pointer; color: #E8EAEE; background: ' + (sel ? '#1D2129' : 'transparent') + '; border: 2px solid ' + (sel ? p.c : '#2A2F3A'),
+      dot: 'width: 22px; height: 22px; border-radius: 50%; background: ' + p.c + '; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)' }; });
+    const unitRows = [
+      prow('temp', tr('Temperatura', 'Temperature', 'Temperatura'), tr('Pista e ar', 'Track and air', 'Pista y aire'), [{ v: 'c', label: '°C' }, { v: 'f', label: '°F' }]),
+      prow('speed', tr('Velocidade', 'Speed', 'Velocidad'), tr('Inputs, pit limiter', 'Inputs, pit limiter', 'Inputs, limitador de pit'), [{ v: 'kmh', label: 'km/h' }, { v: 'mph', label: 'mph' }]),
+      prow('fuel', tr('Combustível', 'Fuel', 'Combustible'), tr('Consumo e abastecimento', 'Usage and refuelling', 'Consumo y repostaje'), [{ v: 'l', label: tr('Litros', 'Liters', 'Litros') }, { v: 'gal', label: tr('Galões', 'Gallons', 'Galones') }])
+    ];
+    const perfRows = [prow('rate', tr('Taxa padrão das tabelas', 'Default table refresh rate', 'Frecuencia de tablas'), tr('Standings, relative, combustível', 'Standings, relative, fuel', 'Standings, relative, combustible'), [{ v: '5', label: '5 Hz' }, { v: '10', label: '10 Hz' }, { v: '20', label: '20 Hz' }])];
+    const perfSw = setSw([
+      { k: 'gpu', label: tr('Aceleração por GPU', 'GPU acceleration', 'Aceleración por GPU'), desc: tr('Desenha os overlays na placa de vídeo', 'Renders overlays on the graphics card', 'Dibuja los overlays en la tarjeta gráfica') },
+      { k: 'lowCpu', label: tr('Modo econômico', 'Low-CPU mode', 'Modo ahorro'), desc: tr('Corta animações e reduz a taxa quando a CPU está alta', 'Drops animations and refresh rate under high CPU', 'Quita animaciones y baja la frecuencia con CPU alta') }
+    ]);
+    const notifSw = setSw([
+      { k: 'nUpd', label: tr('Avisar sobre atualizações', 'Notify about updates', 'Avisar de actualizaciones'), desc: tr('Nunca durante uma sessão de jogo', 'Never during a game session', 'Nunca durante una sesión de juego') },
+      { k: 'nRemind', label: tr('Lembrete de apoio', 'Support reminder', 'Recordatorio de apoyo'), desc: tr('No máximo uma vez por mês, na versão gratuita', 'At most once a month, in the free version', 'Como máximo una vez al mes, en la versión gratuita') },
+      { k: 'nBackup', label: tr('Avisar quando um backup for criado', 'Notify when a backup is created', 'Avisar cuando se cree una copia'), desc: tr('Notificação discreta do Windows', 'Discreet Windows notification', 'Notificación discreta de Windows') }
+    ]);
+    const sb = (id, count) => {
+      const open = !!s.setOpen[id];
+      return { open: open, count: count, toggle: () => this.setState({ setOpen: Object.assign({}, this.state.setOpen, { [id]: !this.state.setOpen[id] }) }), chevStyle: 'flex: 0 0 auto; transition: transform .15s; transform: rotate(' + (open ? '90deg' : '0deg') + ')' };
+    };
+    const onCount = (list) => list.filter((x) => x.on).length + tr(' de ', ' of ', ' de ') + list.length + tr(' ligados', ' on', ' activos');
+    const allSet = (val) => { const o = {}; Object.keys(this.state.setOpen).forEach((k) => { o[k] = val; }); this.setState({ setOpen: o }); };
+    return {
+      addProfile: () => { if (!this.state.activated && this.state.profList.length >= LIMIT_FREE) { this.setState({ profMgr: true }); return; } const n = this.state.profList.length + 1; const id = 'p' + n + Date.now(); this.setState({ profList: this.state.profList.concat([{ id: id, label: 'Perfil ' + n, cars: '—', meta: 'novo · cópia do perfil ativo' }]), profile: id }); },
+      toggleProfMgr: () => this.setState({ profMgr: !this.state.profMgr }), profMgrOpen: !!s.profMgr, profRows: profRows,
+      profCount: s.activated ? nProf + ' perfis · ilimitados' : nProf + ' de ' + LIMIT_FREE + ' perfis',
+      profNote: atLimit ? 'Você chegou ao limite de 5 perfis da versão gratuita. Exclua um ou apoie o projeto para ter perfis ilimitados.' : 'Novo perfil começa como cópia do perfil ativo. Troca automática por carro (apoiador): o perfil é ativado sozinho quando você entra com um carro da lista.',
+      overlays: overlays, profiles: profiles, rules: rules, activeCount: activeCount,
+      v: v, go: go, nav: nav, cur: cur,
+      gOpOn: s.gOpOn, toggleGOp: () => this.setState({ gOpOn: !this.state.gOpOn }), gOpTrack: gOpS.track, gOpKnob: gOpS.knob, gOpOpts: gOpOpts, gOpDesc: gOpDesc, extras: extras, extrasNote: extrasNote, goAct: go.activation,
+      licBadge: act ? 'Apoiador' : 'Grátis',
+      licBadgeStyle: 'font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; ' + (act ? 'background: var(--acc-bg); color: var(--acc)' : 'background: #262B35; color: #9AA1AD'),
+      headLicTxt: act ? 'Apoiador ♥' : 'Versão gratuita · Apoiar',
+      headLicStyle: 'min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; ' + (act ? 'background: var(--acc-bg); color: var(--acc); border: 1px solid var(--acc-bd)' : 'background: transparent; color: #E8EAEE; border: 1px solid #343A46'),
+      activated: act,
+      licTitle: act ? 'Apoiador · obrigado!' : 'Versão gratuita',
+      licDesc: act ? 'Chave PWHD-••••-••••-7K2Q · ativada em 06/10/2026 · extras de apoiador liberados. Obrigado!' : 'Tudo o que você usa para correr está liberado. O apoio é opcional e libera alguns extras.',
+      statusCardStyle: 'padding: 18px; border-radius: 12px; background: ' + (act ? 'var(--acc-card)' : '#161920') + '; border: 1px solid ' + (act ? 'var(--acc-bd2)' : '#2A2F3A'),
+      statusIconStyle: 'width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; ' + (act ? 'background: var(--acc); color: var(--acc-on)' : 'background: #262B35; color: #9AA1AD'),
+      activate: () => this.setState({ activated: true }),
+      deactivate: () => this.setState({ activated: false }),
+      tiers: tiers, amounts: amounts,
+      t: t, langNote: langNote, keyModes: keyModes, keyByText: s.keyMode === 'text', keyByFile: s.keyMode === 'file', keyNote: keyNote, regionLine: regionLine, regionOpts: regionOpts, fxLine: fxLine, payBtn: payBtn, payNote: payNote, payMethodsLine: payMethodsLine,
+      themeRows: themeRows, acc: acc, accentOpts: accentOpts, bkTheme: sb('theme', (s.appTheme === 'dark' ? tr('Escuro', 'Dark', 'Oscuro') : tr('Claro', 'Light', 'Claro')) + ' · ' + acc.label),
+      startSw: startSw, langRows: langRows, unitRows: unitRows, perfRows: perfRows, perfSw: perfSw, notifSw: notifSw,
+      bkStart: sb('start', onCount(startSw)), bkLang: sb('lang', (s.lang === 'auto' ? 'Auto · ' : '') + langName[L] + ' · ' + regionName[R]),
+      bkUnits: sb('units', (s.temp === 'c' ? '°C' : '°F') + ' · ' + s.speed.replace('kmh', 'km/h') + ' · ' + (s.fuel === 'l' ? 'L' : 'gal')),
+      bkPerf: sb('perf', s.rate + ' Hz · GPU ' + (s.set.gpu ? 'on' : 'off')), bkNotif: sb('notif', onCount(notifSw)), bkData: sb('data', 'Documentos\\PitWallHUD'),
+      openAllSet: () => allSet(true), closeAllSet: () => allSet(false),
+      exportItems: exportItems, importModes: importModes, importModeDesc: importModeDesc,
+      autoOn: s.autoOn, toggleAuto: () => this.setState({ autoOn: !this.state.autoOn }), autoTrack: autoS.track, autoKnob: autoS.knob,
+      autoFreq: autoFreq, backups: backups,
+      guides: guides, faqFilters: faqFilters, faqGroups: faqGroups,
+      updateStatus: s.updChecked ? 'verificado agora, você está na versão mais recente' : 'você está na versão mais recente',
+      checkUpdate: () => this.setState({ updChecked: true }),
+      autoUpdOn: s.autoUpd, toggleAutoUpd: () => this.setState({ autoUpd: !this.state.autoUpd }), autoUpdTrack: updS.track, autoUpdKnob: updS.knob,
+      gameStatus: 'iRacing · ' + tr('conectado', 'connected', 'conectado') + ' · 60 Hz',
+      channels: channels, changelog: changelog, wall: wall, wallCount: '[N] apoiadores · obrigado!'
+    };
+  }
+}
+</script>
+</body>
+</html>

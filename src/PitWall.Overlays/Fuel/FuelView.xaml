@@ -1,0 +1,349 @@
+<!-- Combustível (docs/04 §3, mockup Fuel.dc.html). Base de 13 px; a escala vem da janela do overlay. -->
+<UserControl x:Class="PitWall.Overlays.Fuel.FuelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:PitWall.Overlays.Fuel"
+             xmlns:ui="urn:pitwall-ui"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=local:FuelViewModel}"
+             FontSize="13" Foreground="#E8EAEE" FontFamily="{DynamicResource FontMono}" FontWeight="Medium"
+             TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+        <Style x:Key="Ui" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource FontUi}" />
+        </Style>
+        <!-- Contorno vermelho no aviso de combustível baixo -->
+        <Style x:Key="LowOutline" TargetType="Border">
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="7.8" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Low}" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource Danger}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Coluna da estratégia: ao lado (260, linha à esquerda) ou abaixo (290, linha em cima) -->
+        <Style x:Key="StrategyColumn" TargetType="Border">
+            <Setter Property="Width" Value="260" />
+            <Setter Property="BorderBrush" Value="#14FFFFFF" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding StrategyBelow}" Value="True">
+                    <Setter Property="Width" Value="290" />
+                    <Setter Property="BorderThickness" Value="0,1,0,0" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CellLabel" TargetType="TextBlock" BasedOn="{StaticResource Ui}">
+            <Setter Property="FontSize" Value="10.4" />
+            <Setter Property="Foreground" Value="#9AA1AD" />
+            <Setter Property="Typography.Capitals" Value="AllSmallCaps" />
+        </Style>
+        <!-- Palavras em volta do número da caixa de pit: menores quando há número, a frase inteira em 17,5 px sem ele -->
+        <Style x:Key="AddWords" TargetType="Run">
+            <Setter Property="FontSize" Value="17.5" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HasAddValue}" Value="True">
+                    <Setter Property="FontFamily" Value="{DynamicResource FontUi}" />
+                    <Setter Property="FontSize" Value="13" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <!-- "no menu: 60 L": vermelho quando o menu de pit põe menos que o necessário ou está sem abastecer -->
+        <Style x:Key="MenuCompare" TargetType="Run">
+            <Setter Property="FontFamily" Value="{DynamicResource FontUi}" />
+            <Setter Property="FontSize" Value="11.7" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#D9C08F" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding MenuWarn}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Danger}" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CellSub" TargetType="TextBlock" BasedOn="{StaticResource Ui}">
+            <Setter Property="FontSize" Value="10.4" />
+            <Setter Property="Foreground" Value="#9AA1AD" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- Planejador pré-corrida: no grid e na volta de apresentação, no lugar do overlay -->
+        <Grid Width="338" Visibility="{Binding ShowPlanner, Converter={StaticResource Visible}}">
+            <Rectangle RadiusX="7.8" RadiusY="7.8" StrokeThickness="1" StrokeDashArray="4 3">
+                <Rectangle.Stroke>
+                    <SolidColorBrush Color="{DynamicResource AccColor}" Opacity="0.6" />
+                </Rectangle.Stroke>
+            </Rectangle>
+            <StackPanel Margin="1">
+                <DockPanel Margin="12,7">
+                    <TextBlock Text="{ui:Tr Fuel.Plan.Title}" FontFamily="{DynamicResource FontDisplay}" FontWeight="Bold" FontSize="14.3"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding PreRace.CarTrack}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#9AA1AD"
+                               TextAlignment="Right" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="10,0,0,0" />
+                </DockPanel>
+                <Border Height="1" Background="#14FFFFFF" />
+                <TextBlock Text="{Binding PreRace.Message}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#C9CED6"
+                           TextWrapping="Wrap" Margin="12,10,12,12" Visibility="{Binding PlannerMessage, Converter={StaticResource Visible}}" />
+                <UniformGrid Columns="3" Margin="12,10,12,10" Visibility="{Binding PlannerNumbers, Converter={StaticResource Visible}}">
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="{Binding PreRace.ConsumptionLabel}" Style="{StaticResource CellLabel}" />
+                        <TextBlock Text="{Binding PreRace.Consumption}" FontWeight="Bold" FontSize="15" />
+                        <TextBlock Text="{Binding PreRace.ConsumptionSub}" Style="{StaticResource CellSub}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="{ui:Tr Fuel.Plan.Race}" Style="{StaticResource CellLabel}" />
+                        <TextBlock Text="{Binding PreRace.Race}" FontWeight="Bold" FontSize="15" />
+                        <TextBlock Text="{Binding PreRace.RaceSub}" Style="{StaticResource CellSub}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{ui:Tr Fuel.Plan.Stops}" Style="{StaticResource CellLabel}" />
+                        <TextBlock Text="{Binding PreRace.Stops}" FontWeight="Bold" FontSize="15" />
+                        <TextBlock Text="{Binding PreRace.StopsSub}" Style="{StaticResource CellSub}" />
+                    </StackPanel>
+                </UniformGrid>
+                <Border Margin="12,0,12,12" Padding="10,8" CornerRadius="4.55" BorderThickness="1"
+                        Visibility="{Binding PlannerNumbers, Converter={StaticResource Visible}}">
+                    <Border.Background>
+                        <SolidColorBrush Color="{DynamicResource AccColor}" Opacity="0.14" />
+                    </Border.Background>
+                    <Border.BorderBrush>
+                        <SolidColorBrush Color="{DynamicResource AccColor}" Opacity="0.5" />
+                    </Border.BorderBrush>
+                    <StackPanel>
+                        <WrapPanel>
+                            <TextBlock Text="{ui:Tr Fuel.Plan.Start}" Style="{StaticResource Ui}" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AccHi}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding PreRace.Start}" FontWeight="Bold" FontSize="17.5" Foreground="White" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding PreRace.StartNote}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#D9C08F"
+                                   TextWrapping="Wrap" Margin="0,3,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Layout completo: coluna principal e, com a opção ligada, a estratégia ao lado ou abaixo -->
+        <Border Style="{StaticResource LowOutline}" Visibility="{Binding ShowFull, Converter={StaticResource Visible}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Width="290">
+                    <DockPanel Margin="12,7" LastChildFill="False">
+                        <TextBlock Text="{ui:Tr Fuel.Title}" FontFamily="{DynamicResource FontDisplay}" FontWeight="Bold" FontSize="14.3" />
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding LapLine}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#9AA1AD"
+                                   VerticalAlignment="Center" />
+                    </DockPanel>
+                    <Border Height="1" Background="#14FFFFFF" />
+
+                    <Border Background="{DynamicResource Danger}" Padding="12,6"
+                            Visibility="{Binding BoxBanner, Converter={StaticResource Visible}}">
+                        <TextBlock Text="{Binding BoxText}" Style="{StaticResource Ui}" FontWeight="Bold" FontSize="11.7" Foreground="#2B0606" />
+                    </Border>
+
+                    <!-- Caixa de pit logo abaixo do cabeçalho: a resposta grande é quanto pôr e quando parar (docs/04 §3) -->
+                    <Border Margin="12,10,12,0" Padding="10,8" CornerRadius="4.55" BorderThickness="1"
+                            Visibility="{Binding ShowPitBox, Converter={StaticResource Visible}}">
+                        <Border.Background>
+                            <SolidColorBrush Color="{DynamicResource AccColor}" Opacity="0.14" />
+                        </Border.Background>
+                        <Border.BorderBrush>
+                            <SolidColorBrush Color="{DynamicResource AccColor}" Opacity="0.5" />
+                        </Border.BorderBrush>
+                        <StackPanel>
+                            <!-- Empilhado: num WrapPanel, o texto grande quebrado em 2 linhas ficava ao lado do título. -->
+                            <TextBlock Text="{Binding PitHead}" Style="{StaticResource Ui}" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AccHi}" />
+                            <!-- "Abastecer" · o número em 22 px · "no menu: 60 L" ao lado (embaixo, se não couber).
+                                 Sem número ("Sem parada necessária"), a frase inteira em 17,5 px, como antes. -->
+                            <TextBlock FontWeight="Bold" Foreground="White" TextWrapping="Wrap">
+                                <Run Text="{Binding AddBefore, Mode=OneWay}" Style="{StaticResource AddWords}" /><Run
+                                    Text="{Binding AddValue, Mode=OneWay}" FontSize="22" /><Run
+                                    Text="{Binding AddAfter, Mode=OneWay}" Style="{StaticResource AddWords}" /><Run
+                                    Text="{Binding MenuText, Mode=OneWay}" Style="{StaticResource MenuCompare}" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding WindowText}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#D9C08F"
+                                       Margin="0,3,0,0" TextWrapping="Wrap" />
+                            <StackPanel Margin="0,7,0,0" Visibility="{Binding ShowProjection, Converter={StaticResource Visible}}">
+                                <Border Height="1" Margin="0,0,0,6">
+                                    <Border.Background>
+                                        <SolidColorBrush Color="{DynamicResource AccColor}" Opacity="0.3" />
+                                    </Border.Background>
+                                </Border>
+                                <WrapPanel>
+                                    <TextBlock Text="{ui:Tr Fuel.ProjPrefix}" Style="{StaticResource Ui}" FontSize="11.7"
+                                               Foreground="{DynamicResource AccHi}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding ProjectionText}" FontWeight="Bold" Foreground="White" Margin="0,0,6,0"
+                                               VerticalAlignment="Center" />
+                                    <!-- Selo e conta só com "Mostrar a conta" (PAD-FUEL-2: desligado no padrão, ligado no Completo
+                                         e em perfil salvo antes da opção) -->
+                                    <Border CornerRadius="3.25" Padding="6,1" VerticalAlignment="Center"
+                                            Visibility="{Binding ShowPitMath, Converter={StaticResource Visible}}">
+                                        <Border.Background>
+                                            <SolidColorBrush Color="{DynamicResource AccColor}" Opacity="0.22" />
+                                        </Border.Background>
+                                        <TextBlock Text="{ui:Tr Fuel.ProjChip}" Style="{StaticResource Ui}" FontSize="10.4" FontWeight="Bold"
+                                                   Foreground="{DynamicResource AccHi}" />
+                                    </Border>
+                                </WrapPanel>
+                                <StackPanel Visibility="{Binding ShowPitMath, Converter={StaticResource Visible}}">
+                                    <TextBlock Text="{Binding ProjectionBreak}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#D9C08F"
+                                               TextWrapping="Wrap" Margin="0,3,0,0" />
+                                    <TextBlock Text="{Binding ProjectionAlt}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#D9C08F"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Barra do tanque: o painel do carro já mostra o tanque, então o valor fica em 15 px -->
+                    <StackPanel Margin="12,10,12,4" Visibility="{Binding ShowBar, Converter={StaticResource Visible}}">
+                        <DockPanel LastChildFill="False">
+                            <TextBlock Text="{Binding FuelText}" FontWeight="Bold" FontSize="15" VerticalAlignment="Bottom">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="White" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Low}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource Danger}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding CapacityText}" Foreground="#9AA1AD" Margin="5,0,0,2" VerticalAlignment="Bottom" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding PercentText}" Style="{StaticResource Ui}" FontSize="11.7"
+                                       Foreground="#9AA1AD" VerticalAlignment="Bottom" Margin="0,0,0,2" />
+                        </DockPanel>
+                        <Border Height="7" CornerRadius="3.5" Background="#1AFFFFFF" Margin="0,5,0,0" ClipToBounds="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="{Binding FillLength}" />
+                                    <ColumnDefinition Width="{Binding RestLength}" />
+                                </Grid.ColumnDefinitions>
+                                <Border CornerRadius="3.5">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{DynamicResource Acc}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Low}" Value="True">
+                                                    <Setter Property="Background" Value="{DynamicResource Danger}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Estatísticas em 2 colunas -->
+                    <ItemsControl ItemsSource="{Binding Stats}" Margin="12,6,12,9">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type local:FuelStatItem}">
+                                <Border BorderBrush="#0FFFFFFF" BorderThickness="0,1,0,0" Padding="0,4" Margin="0,0,13,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Label}" Style="{StaticResource Ui}" FontSize="10.4" Foreground="#9AA1AD"
+                                                   Typography.Capitals="AllSmallCaps" />
+                                        <TextBlock Text="{Binding Value}" FontWeight="Bold" FontSize="15.6" Foreground="{Binding ValueBrush}" />
+                                        <TextBlock Text="{Binding Sub}" Style="{StaticResource Ui}" FontSize="10.4" Foreground="{Binding SubBrush}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- Estratégia (docs/04 §3): parar cedo, parar tarde, poupar -->
+                <Border Grid.Row="{Binding StrategyRow}" Grid.Column="{Binding StrategyColumn}" Style="{StaticResource StrategyColumn}"
+                        Visibility="{Binding ShowStrategy, Converter={StaticResource Visible}}">
+                    <StackPanel Margin="12,8,12,8">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="{ui:Tr Fuel.Strat.Head}" FontFamily="{DynamicResource FontDisplay}" FontWeight="Bold"
+                                       Foreground="#9AA1AD" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding StrategyMessage}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#9AA1AD"
+                                   TextWrapping="Wrap" Margin="0,0,0,4"
+                                   Visibility="{Binding HasStrategyMessage, Converter={StaticResource Visible}}" />
+                        <ItemsControl ItemsSource="{Binding Strategy}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type local:FuelStrategyItem}">
+                                    <Border Margin="0,0,0,5" Padding="8,6" CornerRadius="4.55" BorderThickness="1" Background="#0AFFFFFF">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="BorderBrush" Value="#14FFFFFF" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Highlight}" Value="True">
+                                                        <Setter Property="BorderBrush" Value="#993DD68C" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Head}" FontWeight="Bold" FontSize="11.7"
+                                                           Foreground="{Binding HeadBrush}" Margin="8,0,0,0" VerticalAlignment="Bottom" />
+                                                <TextBlock Text="{Binding Title}" Style="{StaticResource Ui}" FontWeight="Bold"
+                                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Bottom" />
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding Line}" FontSize="11" Foreground="#C9CED6" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                            <TextBlock Text="{Binding Note}" Style="{StaticResource Ui}" FontSize="11.7" Foreground="#9AA1AD"
+                                                       TextWrapping="Wrap" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Layout compacto: uma linha -->
+        <Border Style="{StaticResource LowOutline}" Padding="12,7"
+                Visibility="{Binding ShowCompact, Converter={StaticResource Visible}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{ui:Tr Fuel.Compact.Title}" FontFamily="{DynamicResource FontDisplay}" FontWeight="Bold"
+                           FontSize="14.3" VerticalAlignment="Center" />
+                <ItemsControl ItemsSource="{Binding Compact}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type local:FuelCompactItem}">
+                            <Border BorderBrush="#1FFFFFFF" BorderThickness="1,0,0,0" Padding="10,0,0,0" Margin="10,0,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Label}" Style="{StaticResource Ui}" FontSize="10.4" Foreground="#9AA1AD"
+                                               Typography.Capitals="AllSmallCaps" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                    <TextBlock Text="{Binding Value}" FontWeight="Bold" Foreground="{Binding ValueBrush}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,6 @@
+# Scripts de bash sempre em LF, também na cópia de trabalho: a trava instalada
+# (.git/pitwall-guard.sh) é copiada de .claude/hooks/guard.sh, e o bash não deve receber CRLF.
+# Os .ps1 seguem o core.autocrlf (LF no índice, CRLF com BOM na cópia de trabalho;
+# o PowerShellEncodingTests cobra o BOM).
+*.sh text eol=lf
+.githooks/* text eol=lf

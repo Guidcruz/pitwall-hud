@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Primeira abertura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0F13}
+a{color:#F5A524}a:hover{color:#FFC35C}
+button,input{font:inherit}
+</style>
+</helmet>
+<div style="width: 1100px; height: 720px; box-sizing: border-box; background: #0D0F13; color: #E8EAEE; font-family: 'Barlow', system-ui, sans-serif; font-size: 15px; display: flex; flex-direction: column">
+
+  <!-- topo: marca + progresso -->
+  <header style="display: flex; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid #2A2F3A; background: #12151B">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 30px; height: 30px; border-radius: 7px; background: #F5A524; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1204" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M4 12h10"></path><path d="M4 6h16"></path></svg>
+      </div>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.04em">PITWALL<span style="color: #F5A524">HUD</span></span>
+    </div>
+    <div style="flex: 1 1 auto"></div>
+    <ol aria-label="Etapas" style="list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px">
+      <sc-for list="{{steps}}" as="st" hint-placeholder-count="6">
+        <li style="display: flex; align-items: center; gap: 6px">
+          <span style="{{st.dotStyle}}" aria-current="{{st.current}}">{{st.n}}</span>
+          <span style="{{st.labelStyle}}">{{st.label}}</span>
+        </li>
+      </sc-for>
+    </ol>
+  </header>
+
+  <main style="flex: 1 1 auto; display: flex; min-height: 0">
+
+    <!-- 1. BOAS-VINDAS -->
+    <sc-if value="{{s1}}" hint-placeholder-val="{{true}}">
+      <div style="flex: 1 1 auto; display: flex; gap: 40px; padding: 40px 48px; align-items: center">
+        <div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #F5A524">{{t.welcomeKicker}}</span>
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 52px; line-height: 1">{{t.welcomeTitle}}</h1>
+          <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9CED6; max-width: 480px">{{t.welcomeBody}}</p>
+          <ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{bullets}}" as="b" hint-placeholder-count="3">
+              <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: #E8EAEE">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 2px" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                {{b}}
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+        <div style="flex: 0 0 360px; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 14px; background: #161920; border: 1px solid #2A2F3A">
+          <span style="font-size: 14px; font-weight: 600">{{t.langTitle}}</span>
+          <span style="font-size: 13px; color: #9AA1AD">{{t.langDetected}}</span>
+          <div role="group" aria-label="{{t.langTitle}}" style="display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{langOpts}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">
+                <span style="{{o.radio}}"><span style="{{o.dot}}"></span></span>
+                <span style="flex: 1 1 auto; text-align: left">{{o.label}}</span>
+                <span style="font-size: 12px; color: #9AA1AD">{{o.note}}</span>
+              </button>
+            </sc-for>
+          </div>
+          <span style="font-size: 12px; color: #9AA1AD">{{t.langLater}}</span>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 2. SEU NOME -->
+    <sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1 1 auto; display: flex; gap: 40px; padding: 40px 48px; align-items: flex-start">
+        <div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 14px">
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.05">{{t.nameTitle}}</h1>
+          <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9CED6; max-width: 460px">{{t.nameBody}}</p>
+          <label for="ob-name" style="margin-top: 8px; font-size: 13px; font-weight: 600; color: #9AA1AD">{{t.nameLabel}}</label>
+          <input id="ob-name" type="text" value="{{name}}" onChange="{{setName}}" placeholder="Ex.: Lucas Pereira" autocomplete="off" style="max-width: 420px; min-height: 52px; padding: 0 16px; border-radius: 10px; border: 1px solid #F5A524; background: #12151B; color: #E8EAEE; font-size: 20px; font-weight: 600">
+          <span style="font-size: 13px; color: #9AA1AD; max-width: 460px; line-height: 1.5">{{t.namePrivacy}}</span>
+          <span style="margin-top: 10px; font-size: 13px; font-weight: 600; color: #9AA1AD">{{t.nameFmtTitle}}</span>
+          <div role="group" aria-label="{{t.nameFmtTitle}}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; width: fit-content; background: #12151B; border: 1px solid #2A2F3A; border-radius: 9px">
+            <sc-for list="{{nameFmtOpts}}" as="o" hint-placeholder-count="4">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="flex: 0 0 420px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD">{{t.previewTitle}}</span>
+          <div style="padding: 22px; border-radius: 14px; background: #39414F; display: flex; flex-direction: column; gap: 16px">
+            <div style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; border-radius: 8px; overflow: hidden; background: rgba(13,15,19,0.85); box-shadow: 0 10px 30px rgba(0,0,0,0.35)">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Barlow', sans-serif; font-size: 12px; color: #9AA1AD">
+                <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; padding: 0 6px; border-radius: 3px; background: #FF5C8A; color: #2B0612">GT3</span>
+                Standings
+              </div>
+              <sc-for list="{{pvStandings}}" as="r" hint-placeholder-count="3">
+                <div style="{{r.rowStyle}}">
+                  <span style="width: 22px; text-align: center; font-weight: 700">{{r.pos}}</span>
+                  <span style="width: 32px; text-align: center; border-radius: 3px; font-size: 12px; font-weight: 700; background: #FF5C8A; color: #2B0612">{{r.num}}</span>
+                  <span style="{{r.nameStyle}}">{{r.name}}</span>
+                  <span style="font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #2BB34A; color: #06210E">B 3.21 · 2.4k</span>
+                  <span style="width: 64px; text-align: center">{{r.gap}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; border-radius: 8px; overflow: hidden; background: rgba(13,15,19,0.85); box-shadow: 0 10px 30px rgba(0,0,0,0.35)">
+              <div style="padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'Barlow', sans-serif; font-size: 12px; color: #9AA1AD">Relative</div>
+              <sc-for list="{{pvRelative}}" as="r" hint-placeholder-count="3">
+                <div style="{{r.rowStyle}}">
+                  <span style="width: 4px; align-self: stretch; background: #FF5C8A"></span>
+                  <span style="width: 30px; text-align: center; font-weight: 700">{{r.pos}}</span>
+                  <span style="{{r.nameStyle}}">{{r.name}}</span>
+                  <span style="width: 56px; text-align: center; font-weight: 700">{{r.gap}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 3. JOGO -->
+    <sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 18px; padding: 40px 48px">
+        <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 42px">{{t.gameTitle}}</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9CED6; max-width: 640px">{{t.gameBody}}</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 900px">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 12px; background: #16241D; border: 1px solid #1F5A3B">
+            <span style="width: 44px; height: 44px; border-radius: 10px; background: #3DD68C; display: flex; align-items: center; justify-content: center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06210E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 17px; font-weight: 600">iRacing</span>
+              <span style="font-size: 13px; color: #9FE3BF">{{t.gameFound}}</span>
+            </span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 12px; background: #161920; border: 1px dashed #3A404C">
+            <span style="width: 44px; height: 44px; border-radius: 10px; background: #262B35; display: flex; align-items: center; justify-content: center; color: #9AA1AD; font-weight: 700">+</span>
+            <span style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 17px; font-weight: 600; color: #C9CED6">{{t.gameMore}}</span>
+              <span style="font-size: 13px; color: #9AA1AD">{{t.gameMoreDesc}}</span>
+            </span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 14px; padding: 18px; border-radius: 12px; background: #161920; border: 1px solid #2A2F3A; max-width: 900px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 2px" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5h.01"></path></svg>
+          <span style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 15px; font-weight: 600">{{t.tipTitle}}</span>
+            <span style="font-size: 14px; line-height: 1.5; color: #C9CED6">{{t.tipBody}}</span>
+          </span>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 4. OVERLAYS -->
+    <sc-if value="{{s4}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 36px 48px">
+        <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 42px">{{t.ovTitle}}</h1>
+        <p style="margin: 0; font-size: 16px; color: #C9CED6">{{t.ovBody}}</p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{packs}}" as="pk" hint-placeholder-count="3">
+            <button type="button" onClick="{{pk.pick}}" aria-pressed="{{pk.sel}}" style="{{pk.style}}">
+              <span style="display: flex; align-items: center; gap: 8px">
+                <span style="{{pk.radio}}"><span style="{{pk.dot}}"></span></span>
+                <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">{{pk.title}}</span>
+                <sc-if value="{{pk.rec}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #16241D; color: #3DD68C">{{t.recommended}}</span></sc-if>
+              </span>
+              <span style="font-size: 13px; color: #9AA1AD; text-align: left; line-height: 1.45">{{pk.desc}}</span>
+              <span style="font-size: 13px; color: #E8EAEE; text-align: left">{{pk.list}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #9AA1AD">{{t.ovLater}}</p>
+      </div>
+    </sc-if>
+
+    <!-- 5. PREFERÊNCIAS -->
+    <sc-if value="{{s5}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1 1 auto; display: flex; gap: 32px; padding: 36px 48px">
+        <div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0 0 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 42px">{{t.prefTitle}}</h1>
+          <sc-for list="{{prefSw}}" as="w" hint-placeholder-count="3">
+            <button type="button" onClick="{{w.toggle}}" aria-pressed="{{w.on}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 4px; border: 0; border-top: 1px solid #222731; background: transparent; color: #E8EAEE; text-align: left; cursor: pointer">
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+                <span style="font-size: 16px">{{w.label}}</span>
+                <span style="font-size: 13px; color: #9AA1AD">{{w.desc}}</span>
+              </span>
+              <span style="{{w.track}}"><span style="{{w.knob}}"></span></span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="flex: 0 0 400px; display: flex; flex-direction: column; gap: 4px; padding-top: 58px">
+          <sc-for list="{{prefRows}}" as="g" hint-placeholder-count="4">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px; border-top: 1px solid #222731">
+              <span style="font-size: 15px">{{g.label}}</span>
+              <div role="group" aria-label="{{g.label}}" style="display: flex; gap: 4px; padding: 3px; background: #12151B; border: 1px solid #2A2F3A; border-radius: 9px">
+                <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="2">
+                  <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="{{o.style}}">{{o.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 6. PRONTO -->
+    <sc-if value="{{s6}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 1 1 auto; display: flex; gap: 40px; padding: 40px 48px; align-items: center">
+        <div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 14px">
+          <span style="width: 56px; height: 56px; border-radius: 14px; background: #3DD68C; display: flex; align-items: center; justify-content: center">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#06210E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+          </span>
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; line-height: 1">{{doneTitle}}</h1>
+          <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9CED6; max-width: 480px">{{t.doneBody}}</p>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px">
+            <sc-for list="{{keys}}" as="k" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 12px; font-size: 15px">
+                <span style="min-width: 118px; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 5px 10px; border-radius: 6px; background: #232833; border: 1px solid #343A46; text-align: center">{{k.k}}</span>
+                <span style="color: #C9CED6">{{k.d}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex: 0 0 380px; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 14px; background: #161920; border: 1px solid #2A2F3A">
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA1AD">{{t.summary}}</span>
+          <sc-for list="{{summary}}" as="sm" hint-placeholder-count="5">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #222731; font-size: 14px">
+              <span style="color: #9AA1AD">{{sm.k}}</span>
+              <span style="text-align: right">{{sm.v}}</span>
+            </div>
+          </sc-for>
+          <span style="margin-top: 6px; font-size: 12px; color: #9AA1AD; line-height: 1.5">{{t.supportNote}}</span>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <!-- rodapé: navegação -->
+  <footer style="display: flex; align-items: center; gap: 12px; padding: 16px 28px; border-top: 1px solid #2A2F3A; background: #12151B">
+    <sc-if value="{{canSkip}}" hint-placeholder-val="{{true}}">
+      <button type="button" onClick="{{skip}}" style="min-height: 44px; padding: 10px 14px; border-radius: 8px; border: 0; background: transparent; color: #9AA1AD; font-weight: 600; cursor: pointer">{{t.skip}}</button>
+    </sc-if>
+    <div style="flex: 1 1 auto"></div>
+    <sc-if value="{{canBack}}" hint-placeholder-val="{{false}}">
+      <button type="button" onClick="{{back}}" style="min-height: 44px; padding: 10px 18px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; cursor: pointer">{{t.back}}</button>
+    </sc-if>
+    <sc-if value="{{notLast}}" hint-placeholder-val="{{true}}">
+      <button type="button" onClick="{{next}}" style="min-height: 44px; padding: 10px 22px; border-radius: 8px; border: 0; background: #F5A524; color: #1A1204; font-weight: 700; cursor: pointer">{{nextLabel}}</button>
+    </sc-if>
+    <sc-if value="{{isLast}}" hint-placeholder-val="{{false}}">
+      <a href="InGame.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 10px 18px; border-radius: 8px; border: 1px solid #343A46; background: #1D2129; color: #E8EAEE; font-weight: 600; text-decoration: none">{{t.openEdit}}</a>
+      <a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 10px 22px; border-radius: 8px; background: #F5A524; color: #1A1204; font-weight: 700; text-decoration: none">{{t.goApp}}</a>
+    </sc-if>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, lang: 'auto', sysLang: 'pt', name: 'Lucas Pereira', nameFmt: 'initial', pack: 'essential', startWin: true, startMin: true, closeTray: true, temp: 'c', speed: 'kmh', fuel: 'l', theme: 'dark' };
+  }
+  renderVals() {
+    const s = this.state;
+    const L = s.lang === 'auto' ? s.sysLang : s.lang;
+    const tr = (pt, en, es) => (L === 'en' ? en : (L === 'es' ? es : pt));
+    const pill = (sel) => 'min-height: 38px; min-width: 44px; padding: 6px 12px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; ' + (sel ? 'background: #F5A524; color: #1A1204' : 'background: transparent; color: #B6BCC7');
+    const radioCard = (sel) => ({
+      style: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 14px; border-radius: 10px; cursor: pointer; color: #E8EAEE; font-size: 15px; ' + (sel ? 'background: #241F14; border: 1px solid #8A6420' : 'background: #12151B; border: 1px solid #2A2F3A'),
+      radio: 'flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid ' + (sel ? '#F5A524' : '#5A6170'),
+      dot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (sel ? '#F5A524' : 'transparent')
+    });
+    const t = {
+      welcomeKicker: tr('Bem-vindo', 'Welcome', 'Bienvenido'),
+      welcomeTitle: tr('Seus dados de corrida, na tela, do seu jeito.', 'Your race data, on screen, your way.', 'Tus datos de carrera, en pantalla, a tu manera.'),
+      welcomeBody: tr('O PitWall HUD mostra overlays leves por cima do jogo: classificação, carros ao seu redor, combustível e mais. Vamos deixar tudo pronto em menos de um minuto.', 'PitWall HUD shows lightweight overlays on top of the game: standings, cars around you, fuel and more. Let us get you set up in under a minute.', 'PitWall HUD muestra overlays ligeros sobre el juego: clasificación, autos a tu alrededor, combustible y más. Dejemos todo listo en menos de un minuto.'),
+      langTitle: tr('Idioma', 'Language', 'Idioma'),
+      langDetected: tr('Detectamos português pelo Windows.', 'We detected Portuguese from Windows.', 'Detectamos portugués por Windows.'),
+      langLater: tr('Dá para trocar depois em Configurações.', 'You can change it later in Settings.', 'Puedes cambiarlo luego en Configuración.'),
+      nameTitle: tr('Como você se chama?', 'What is your name?', '¿Cómo te llamas?'),
+      nameBody: tr('Usamos seu nome nos exemplos das configurações, para você ver como cada overlay vai ficar com você nele.', 'We use your name in the settings previews, so you can see how each overlay will look with you in it.', 'Usamos tu nombre en los ejemplos de configuración, para que veas cómo quedará cada overlay contigo.'),
+      nameLabel: tr('Seu nome', 'Your name', 'Tu nombre'),
+      namePrivacy: tr('Fica só no seu PC. Durante a corrida, o nome exibido é o da sua conta no jogo.', 'It stays on your PC. During a race, the name shown is the one from your game account.', 'Se queda en tu PC. Durante la carrera se muestra el nombre de tu cuenta del juego.'),
+      nameFmtTitle: tr('Como mostrar os nomes nos overlays', 'How to show names in overlays', 'Cómo mostrar los nombres en los overlays'),
+      previewTitle: tr('Assim você vai aparecer', 'This is how you will appear', 'Así aparecerás'),
+      gameTitle: tr('Procurando seus jogos', 'Looking for your games', 'Buscando tus juegos'),
+      gameBody: tr('O app se conecta sozinho quando o jogo abre. Não é preciso fazer nada no jogo além de uma configuração de vídeo.', 'The app connects on its own when the game opens. Nothing to do in the game besides one video setting.', 'La app se conecta sola cuando abres el juego. Solo hace falta un ajuste de video.'),
+      gameFound: tr('Instalado · conecta quando você abrir o jogo', 'Installed · connects when you open the game', 'Instalado · se conecta al abrir el juego'),
+      gameMore: tr('Outros jogos', 'Other games', 'Otros juegos'), gameMoreDesc: tr('Em breve. Avisamos quando chegarem.', 'Coming soon. We will let you know.', 'Pronto. Te avisaremos.'),
+      tipTitle: tr('Uma dica importante', 'One important tip', 'Un consejo importante'),
+      tipBody: tr('Deixe o jogo em modo janela sem bordas (borderless). Em tela cheia exclusiva, o Windows não deixa os overlays aparecerem por cima.', 'Run the game in borderless window mode. In exclusive fullscreen, Windows will not let overlays show on top.', 'Usa el juego en modo ventana sin bordes. En pantalla completa exclusiva, Windows no deja que los overlays aparezcan encima.'),
+      ovTitle: tr('Por onde começar?', 'Where to start?', '¿Por dónde empezar?'),
+      ovBody: tr('Escolha um conjunto inicial. Você liga, desliga e move qualquer overlay depois.', 'Pick a starting set. You can turn on, off and move any overlay later.', 'Elige un conjunto inicial. Puedes activar, desactivar y mover cualquier overlay después.'),
+      ovLater: tr('Todos os overlays de corrida são grátis.', 'All racing overlays are free.', 'Todos los overlays de carrera son gratis.'),
+      recommended: tr('Recomendado', 'Recommended', 'Recomendado'),
+      prefTitle: tr('Só mais umas coisas', 'Just a few more things', 'Solo unas cosas más'),
+      doneBody: tr('Tudo pronto. Abra o jogo e os overlays aparecem sozinhos. Para posicionar, use o modo edição.', 'All set. Open the game and the overlays appear on their own. To position them, use edit mode.', 'Todo listo. Abre el juego y los overlays aparecen solos. Para ubicarlos, usa el modo edición.'),
+      summary: tr('Resumo', 'Summary', 'Resumen'),
+      supportNote: tr('O app é grátis. Se ele te ajudar, você pode apoiar o projeto quando quiser pelo menu Ativação.', 'The app is free. If it helps you, you can support the project anytime from the Activation menu.', 'La app es gratis. Si te ayuda, puedes apoyar el proyecto cuando quieras desde Activación.'),
+      skip: tr('Pular introdução', 'Skip intro', 'Saltar introducción'), back: tr('Voltar', 'Back', 'Atrás'),
+      openEdit: tr('Abrir modo edição', 'Open edit mode', 'Abrir modo edición'), goApp: tr('Ir para o app', 'Go to the app', 'Ir a la app')
+    };
+    const labels = [tr('Início', 'Start', 'Inicio'), tr('Nome', 'Name', 'Nombre'), tr('Jogo', 'Game', 'Juego'), 'Overlays', tr('Preferências', 'Preferences', 'Preferencias'), tr('Pronto', 'Done', 'Listo')];
+    const steps = labels.map((lab, i) => {
+      const n = i + 1, cur = s.step === n, done = s.step > n;
+      return { n: done ? '✓' : String(n), label: lab, current: cur ? 'step' : 'false',
+        dotStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 700; ' + (cur ? 'background: #F5A524; color: #1A1204' : (done ? 'background: #16241D; color: #3DD68C' : 'background: #262B35; color: #9AA1AD')),
+        labelStyle: 'font-size: 13px; margin-right: 8px; ' + (cur ? 'color: #E8EAEE; font-weight: 600' : 'color: #6C7380') };
+    });
+    const bullets = [
+      tr('Leve: não pesa no FPS', 'Lightweight: no FPS hit', 'Ligero: no afecta los FPS'),
+      tr('Tudo que você usa para correr é grátis', 'Everything you need to race is free', 'Todo lo que usas para correr es gratis'),
+      tr('Só lê a telemetria oficial do jogo', 'Only reads the game\'s official telemetry', 'Solo lee la telemetría oficial del juego')
+    ];
+    const langOpts = [{ v: 'auto', label: tr('Automático (Português)', 'Automatic (Portuguese)', 'Automático (Portugués)'), note: 'Windows' }, { v: 'pt', label: 'Português', note: '' }, { v: 'en', label: 'English', note: '' }, { v: 'es', label: 'Español', note: '' }]
+      .map((o) => Object.assign({ label: o.label, note: o.note, sel: s.lang === o.v, pick: () => this.setState({ lang: o.v }) }, radioCard(s.lang === o.v)));
+
+    /* nome nos exemplos */
+    const raw = (s.name || '').trim() || tr('Seu Nome', 'Your Name', 'Tu Nombre');
+    const parts = raw.split(/\s+/);
+    const first = parts[0], last = parts.length > 1 ? parts.slice(1).join(' ') : '';
+    const fmtName = (fmt) => fmt === 'full' ? raw : (fmt === 'last' ? (last || first) : (fmt === 'abbr' ? (last || first).split(' ').pop().slice(0, 3).toUpperCase() : (last ? first[0] + '. ' + last : first)));
+    const nameFmtOpts = [{ v: 'full', label: raw }, { v: 'initial', label: fmtName('initial') }, { v: 'last', label: fmtName('last') }, { v: 'abbr', label: fmtName('abbr') }]
+      .map((o) => ({ label: o.label, sel: s.nameFmt === o.v, pick: () => this.setState({ nameFmt: o.v }), style: pill(s.nameFmt === o.v) }));
+    const myName = fmtName(s.nameFmt);
+    const rowBase = 'display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; ';
+    const meRow = rowBase + 'background: rgba(245,165,36,0.20); box-shadow: inset 0 0 0 1px rgba(245,165,36,0.55)';
+    const nm = (me) => 'flex: 1 1 auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: \'Barlow\', sans-serif; font-weight: 600; font-size: 14px; color: ' + (me ? '#FFC35C' : '#E8EAEE');
+    const pvStandings = [
+      { pos: '5', num: '3', name: 'T. van Dijk', gap: '+11.204', me: false },
+      { pos: '6', num: '27', name: myName, gap: '+12.460', me: true },
+      { pos: '7', num: '55', name: 'E. Rossi', gap: '+13.381', me: false }
+    ].map((r) => Object.assign({}, r, { rowStyle: r.me ? meRow : rowBase, nameStyle: nm(r.me) }));
+    const pvRelative = [
+      { pos: 'P5', name: 'T. van Dijk', gap: '−1,3', me: false },
+      { pos: 'P6', name: myName, gap: '—', me: true },
+      { pos: 'P7', name: 'E. Rossi', gap: '+0,9', me: false }
+    ].map((r) => Object.assign({}, r, { rowStyle: (r.me ? meRow : rowBase) + '; padding-left: 0', nameStyle: nm(r.me) }));
+
+    /* conjuntos de overlays */
+    const packDefs = [
+      { v: 'minimal', title: tr('Mínimo', 'Minimal', 'Mínimo'), desc: tr('Só o essencial para não bater em ninguém.', 'Just the essentials to stay out of trouble.', 'Solo lo esencial para no chocar.'), list: 'Relative · Radar' },
+      { v: 'essential', title: tr('Essencial', 'Essential', 'Esencial'), desc: tr('O que a maioria usa em corridas normais e multiclasse.', 'What most people use in regular and multiclass races.', 'Lo que la mayoría usa en carreras normales y multiclase.'), list: 'Standings · Relative · ' + tr('Combustível', 'Fuel', 'Combustible') + ' · Radar', rec: true },
+      { v: 'full', title: tr('Completo', 'Complete', 'Completo'), desc: tr('Tudo ligado. Ótimo para conhecer o app e desligar o que não usar.', 'Everything on. Great to explore and turn off what you do not need.', 'Todo activado. Ideal para conocer la app.'), list: tr('Todos os 8 overlays de corrida', 'All 8 racing overlays', 'Los 8 overlays de carrera') }
+    ];
+    const packs = packDefs.map((p) => { const rc = radioCard(s.pack === p.v); return Object.assign({}, p, { rec: !!p.rec, sel: s.pack === p.v, pick: () => this.setState({ pack: p.v }), radio: rc.radio, dot: rc.dot,
+      style: 'display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-height: 160px; padding: 18px; border-radius: 12px; cursor: pointer; color: #E8EAEE; ' + (s.pack === p.v ? 'background: #241F14; border: 1px solid #8A6420' : 'background: #161920; border: 1px solid #2A2F3A') }); });
+
+    /* preferências */
+    const sw = (on) => ({ track: 'flex: 0 0 auto; position: relative; width: 50px; height: 28px; border-radius: 999px; background: ' + (on ? '#F5A524' : '#3A404C'), knob: 'position: absolute; top: 3px; left: ' + (on ? '25px' : '3px') + '; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; transition: left .15s' });
+    const prefSw = [
+      { k: 'startWin', label: tr('Iniciar com o Windows', 'Start with Windows', 'Iniciar con Windows'), desc: tr('Fica pronto quando você abrir o jogo', 'Ready when you open the game', 'Listo cuando abras el juego') },
+      { k: 'startMin', label: tr('Iniciar minimizado na bandeja', 'Start minimized to tray', 'Iniciar minimizado'), desc: tr('Sem janela no caminho, só o ícone perto do relógio', 'No window in the way, just the tray icon', 'Sin ventana, solo el icono junto al reloj') },
+      { k: 'closeTray', label: tr('Fechar para a bandeja', 'Close to tray', 'Cerrar a la bandeja'), desc: tr('O X minimiza em vez de sair', 'The X minimizes instead of quitting', 'La X minimiza en vez de salir') }
+    ].map((d) => { const on = !!s[d.k]; const st = sw(on); return { label: d.label, desc: d.desc, on: on, track: st.track, knob: st.knob, toggle: () => this.setState({ [d.k]: !this.state[d.k] }) }; });
+    const mk = (key, label, opts) => ({ label: label, opts: opts.map((o) => ({ label: o.label, sel: s[key] === o.v, pick: () => this.setState({ [key]: o.v }), style: pill(s[key] === o.v) })) });
+    const prefRows = [
+      mk('temp', tr('Temperatura', 'Temperature', 'Temperatura'), [{ v: 'c', label: '°C' }, { v: 'f', label: '°F' }]),
+      mk('speed', tr('Velocidade', 'Speed', 'Velocidad'), [{ v: 'kmh', label: 'km/h' }, { v: 'mph', label: 'mph' }]),
+      mk('fuel', tr('Combustível', 'Fuel', 'Combustible'), [{ v: 'l', label: tr('Litros', 'Liters', 'Litros') }, { v: 'gal', label: tr('Galões', 'Gallons', 'Galones') }]),
+      mk('theme', tr('Tema do app', 'App theme', 'Tema de la app'), [{ v: 'dark', label: tr('Escuro', 'Dark', 'Oscuro') }, { v: 'light', label: tr('Claro', 'Light', 'Claro') }])
+    ];
+
+    /* pronto */
+    const firstName = ((s.name || '').trim().split(/\s+/)[0]) || '';
+    const doneTitle = firstName ? tr('Bora pra pista, ', 'Let\'s race, ', '¡A la pista, ') + firstName + (L === 'es' ? '!' : '!') : tr('Bora pra pista!', 'Let\'s race!', '¡A la pista!');
+    const keys = [
+      { k: 'Ctrl+Shift+E', d: tr('Modo edição: mover e redimensionar', 'Edit mode: move and resize', 'Modo edición: mover y redimensionar') },
+      { k: 'Ctrl+Shift+H', d: tr('Esconder ou mostrar todos', 'Hide or show all', 'Ocultar o mostrar todos') },
+      { k: 'Ctrl+Shift+P', d: tr('Trocar de perfil', 'Switch profile', 'Cambiar de perfil') }
+    ];
+    const langName = { pt: 'Português', en: 'English', es: 'Español' };
+    const summary = [
+      { k: tr('Idioma', 'Language', 'Idioma'), v: (s.lang === 'auto' ? 'Auto · ' : '') + langName[L] },
+      { k: tr('Nome nos exemplos', 'Name in previews', 'Nombre en ejemplos'), v: myName },
+      { k: 'Overlays', v: packDefs.find((p) => p.v === s.pack).title },
+      { k: tr('Inicialização', 'Startup', 'Inicio'), v: s.startWin ? (s.startMin ? tr('Com o Windows, minimizado', 'With Windows, minimized', 'Con Windows, minimizado') : tr('Com o Windows', 'With Windows', 'Con Windows')) : tr('Manual', 'Manual', 'Manual') },
+      { k: tr('Unidades', 'Units', 'Unidades'), v: (s.temp === 'c' ? '°C' : '°F') + ' · ' + (s.speed === 'kmh' ? 'km/h' : 'mph') + ' · ' + (s.fuel === 'l' ? 'L' : 'gal') }
+    ];
+
+    const last6 = s.step === 6;
+    return {
+      t: t, steps: steps, bullets: bullets, langOpts: langOpts,
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6,
+      name: s.name, setName: (e) => this.setState({ name: e && e.target ? e.target.value : '' }),
+      nameFmtOpts: nameFmtOpts, pvStandings: pvStandings, pvRelative: pvRelative,
+      packs: packs, prefSw: prefSw, prefRows: prefRows,
+      doneTitle: doneTitle, keys: keys, summary: summary,
+      canSkip: s.step < 6, canBack: s.step > 1, notLast: !last6, isLast: last6,
+      nextLabel: s.step === 1 ? tr('Começar', 'Get started', 'Empezar') : (s.step === 5 ? tr('Concluir', 'Finish', 'Terminar') : tr('Continuar', 'Continue', 'Continuar')),
+      next: () => this.setState({ step: Math.min(6, this.state.step + 1) }),
+      back: () => this.setState({ step: Math.max(1, this.state.step - 1) }),
+      skip: () => this.setState({ step: 6 })
+    };
+  }
+}
+</script>
+</body>
+</html>

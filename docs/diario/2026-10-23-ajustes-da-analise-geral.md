@@ -1,0 +1,5 @@
+# Ajustes da análise geral (2026-10-23)
+
+Migrada do `docs/08-roadmap-etapas.md` em 2026-11-02, sem reescrever.
+
+- _Ajustes da análise geral (2026-10-23), um por branch, todos na main: (1) o mapa não gira mais ao trocar o oficial pelo gravado: o encaixe testa os dois sentidos e qualquer deslocamento da linha de chegada e, sem encaixe, o oficial fica (`docs/05` §5.15); (2) o monitor é reconhecido pelo identificador estável do Windows, gravado no perfil, com retângulo, tamanho e nome como reservas (`docs/11`); (3) modo edição: encaixe nas bordas e centros dos outros overlays e da tela com guias, grade fina de 8 px, setas e Ctrl+Z, tamanho na etiqueta e "Padrão", fundo só nos monitores com overlays, e clicar num overlay estreito não o alarga mais (`docs/03` §8); (4) os roteiros de tela moram em `tools/qa` (os de 2026-10-10 foram perdidos fora do repositório) e `tests/PitWall.App.Tests` cobre Ativação e Ajuda; (5) o `SdkSimulator` aceita `--drivers N` e as tabelas mudam o texto do gap em ~2 Hz (Standings) e ~4 Hz (Relative), que era a maior alocação com grids grandes (`docs/01` §Desempenho)._

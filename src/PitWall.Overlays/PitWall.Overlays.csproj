@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Logos dos fabricantes (marcas dos seus donos, imagens do iRacing) e bandeiras (domínio público, flagpedia). -->
+    <Resource Include="Assets\Logos\*.png" />
+    <Resource Include="Assets\Flags\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- A barra de informações (InfoBar) é interna; o teste mede a largura dela contra a da tabela. -->
+    <InternalsVisibleTo Include="PitWall.Overlays.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PitWall.Core\PitWall.Core.csproj" />
+    <ProjectReference Include="..\PitWall.Settings\PitWall.Settings.csproj" />
+    <ProjectReference Include="..\PitWall.UI\PitWall.UI.csproj" />
+  </ItemGroup>
+
+</Project>
